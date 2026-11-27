@@ -16,7 +16,7 @@ Primary users are everyday consumers buying bags for personal use in Kenya, Ugan
 
 ## Product Purpose
 
-Æther Stitches sells ready-made bags and accepts custom commissions across East Africa. The website should help shoppers explore products, understand materials and prices, place ready-made orders, request custom quotes, and contact the brand. Success means a clear, dependable path from discovery to purchase or custom enquiry.
+Æther Stitches sells ready-made bags and accepts customization requests across Kenya, Uganda, and Tanzania. All seven initial catalogue products are available ready-made and may receive customization requests. The current static MVP supports browsing approved catalogue information, product details, variants, market prices, and verified stock. The longer-term product should also support ready-made orders, custom enquiries for discussion and quotation, and contact with the brand. Those operational actions are not implemented in the current site. Custom enquiries remain separate from ready-made purchasing, stock, variants, and listed prices; they are not immediate orders.
 
 ## Positioning
 
@@ -26,22 +26,25 @@ Primary users are everyday consumers buying bags for personal use in Kenya, Ugan
 
 - Core markets are Kenya, Uganda, and Tanzania.
 - KSh is the primary currency; UGX and TSh are also required.
-- Kenya delivery is complimentary. Uganda/Tanzania freight is quoted manually unless a calculated-rate option is chosen later.
-- Kenya payment is M-Pesa. Uganda/Tanzania payment options are undecided and require a regional gateway.
-- Ready-made processing is 3 working days. Custom production is 7 working days after it begins, once schedule, quote, and deposit are confirmed.
+- Delivery is charged separately in Kenya, Uganda, and Tanzania according to destination and arrangements. Doorstep delivery and in-person collection are available for ready-made and customized orders. Collection does not automatically incur delivery charges.
+- Ready-made orders require full (100%) payment before processing begins. The standard 3-working-day processing period starts after payment confirmation and official processing start.
+- Custom orders require discussion, quotation and confirmation. A 50% deposit is due before production; the standard 7-working-day production period starts after the deposit is received and production officially begins. The remaining 50% is due before dispatch, delivery, or collection unless an explicitly agreed exception applies.
+- Processing/production durations exclude delivery transit. There are no fixed transit-time promises; communicate transit individually according to destination and courier. Communicate relevant delays.
+- No payment provider or integration is selected or implemented. Earlier references to M-Pesa and regional gateways are not authorization to connect a provider.
 - Return requests may be submitted within 7 calendar days.
 - Lifetime repairs are promised subject to conditions; intentionally inflicted damage is excluded.
 
 ## Capabilities and Constraints
 
-- Ready-made sales and custom-order enquiries are both in scope.
+- Current static MVP: catalogue browsing, product-detail modal, supported images/galleries, multi-variant selection, market-specific pricing, shared verified stock display, out-of-stock state, English/Swahili content, and draft publication gating.
+- Future commerce/operations: the current static website does not implement ready-made orders, checkout, payment, operational enquiry/contact, uploads, or tracking functionality.
 - Product categories: backpacks, travel duffels, sling bags, tote bags, wallets, caps, crossbody bags, purses, and handbags.
 - Materials: PU leather, genuine leather, canvas, and kitenge.
 - Prices should be shown as ranges when appropriate. Product status must control purchasing: out of stock disables purchase; made to order accepts an enquiry; coming soon is visible without checkout.
 - Admin users must later be able to edit prices and stock quantities without editing code.
-- Future commerce/admin requirements include separate ready-made and custom flows, deposit/balance tracking, manual cross-border freight quotes, return request management, order status tracking, and admin notifications for orders, quotations, and returns.
+- Future commerce/admin requirements include separate ready-made and custom flows, payment milestone records, separately quoted delivery, return request management, order status tracking, and admin notifications for orders, quotations, and returns.
 - Delivery and production timelines must be visible before payment.
-- Payment and shipping integrations are not yet implemented. Regional payment options and product/catalog data remain open.
+- Payment and delivery integrations are not implemented. Payment providers remain undecided; product/catalog details and all required delivery quotes remain data/operational work.
 - Site content must be available in English and Swahili.
 
 ## Brand Commitments
@@ -58,8 +61,8 @@ Primary users are everyday consumers buying bags for personal use in Kenya, Ugan
 ## Evidence on Hand
 
 - Supplied logo and brand story copy are available in the conversation and workspace.
-- Product and workshop photographs will be supplied later; do not invent product photos, catalog prices, product claims, or customer reviews.
-- Product names, SKUs, actual prices/ranges, availability, options, dimensions, photos, and stock quantities are not yet provided.
+- The logo and product photographs for seven product groups are in the workspace; workshop photographs remain to be supplied. Product and variant image associations and bilingual alt text are recorded in the handover/data file. Do not invent product photos, claims, or customer reviews.
+- Seven draft product records contain approved market prices, bilingual descriptions, 15 variants, and 42 physically verified units dated 24 November 2026. Stage 3O confirmed PU leather for all three Tote designs and `Æther Heritage Leather Sling Bag` as the identical English and Swahili name. Stage 3P-1 confirms that the approved Voyager Swahili description omits bag dimensions and that Gray/Black is the Gravel's only configuration currently available. Some dimensions and SKUs are also absent; do not invent them. All records remain unpublished pending explicit authorization.
 
 ## Product Principles
 

@@ -51,9 +51,9 @@
         </div>
         <p class="hero-tagline" data-en="Æther Stitches — You dream it, we stitch it." data-sw="Æther Stitches — Unaota, tunashona.">Æther Stitches — You dream it, we stitch it.</p>
       </div>
-      <div class="hero-image" role="img" aria-label="Product photography will be added when the collection is ready" data-aria-en="Product photography will be added when the collection is ready" data-aria-sw="Picha za bidhaa zitaongezwa mkusanyiko ukiwa tayari">
+      <div class="hero-image" role="img" aria-label="Product images appear with approved listings" data-aria-en="Product images appear with approved listings" data-aria-sw="Picha za bidhaa zitaonekana baada ya bidhaa kuidhinishwa">
         <div class="image-placeholder-brand"><img src="Assets/Æther Stitches Logo.png" alt="" aria-hidden="true"></div>
-        <div class="image-placeholder-copy"><span data-en="THE FIRST COLLECTION" data-sw="MKUSANYIKO WA KWANZA">THE FIRST COLLECTION</span><strong data-en="Product photography coming soon" data-sw="Picha za bidhaa zinakuja hivi karibuni">Product photography coming soon</strong></div>
+        <div class="image-placeholder-copy"><span data-en="THE FIRST COLLECTION" data-sw="MKUSANYIKO WA KWANZA">THE FIRST COLLECTION</span><strong data-en="Product images appear with approved listings" data-sw="Picha za bidhaa zitaonekana baada ya bidhaa kuidhinishwa">Product images appear with approved listings</strong></div>
         <span class="image-placeholder-index">A / 01</span>
       </div>
       <div class="hero-foot"><span data-en="Thoughtful craft, honest detail" data-sw="Ufundi makini, maelezo ya kweli">Thoughtful craft, honest detail</span><span>KENYA · UGANDA · TANZANIA</span></div>
@@ -61,14 +61,14 @@
 
     <section class="service-bar" id="service" aria-label="Delivery and service details" data-aria-en="Delivery and service details" data-aria-sw="Maelezo ya usafirishaji na huduma">
       <div><span class="service-label" data-en="Ready-made" data-sw="Bidhaa zilizopo">Ready-made</span><strong data-en="3 working days processing" data-sw="Hushughulikiwa ndani ya siku 3 za kazi">3 working days processing</strong></div>
-      <div><span class="service-label" data-en="Kenya delivery" data-sw="Usafirishaji Kenya">Kenya delivery</span><strong data-en="Complimentary" data-sw="Bila malipo">Complimentary</strong></div>
-      <div><span class="service-label" data-en="Uganda & Tanzania" data-sw="Uganda na Tanzania">Uganda &amp; Tanzania</span><strong data-en="Freight quoted manually" data-sw="Gharama ya usafirishaji hutajwa">Freight quoted manually</strong></div>
+      <div><span class="service-label" data-en="Delivery" data-sw="Usafirishaji">Delivery</span><strong data-en="Charged separately in all markets" data-sw="Hulipiwa kando katika masoko yote">Charged separately in all markets</strong></div>
+      <div><span class="service-label" data-en="Collection" data-sw="Kuchukua bidhaa">Collection</span><strong data-en="Available by arrangement" data-sw="Hupangwa kibinafsi">Available by arrangement</strong></div>
       <div><span class="service-label" data-en="Returns & repairs" data-sw="Marejesho na matengenezo">Returns &amp; repairs</span><strong data-en="Return requests may be submitted within 7 calendar days · lifetime repairs subject to conditions" data-sw="Maombi ya kurejesha bidhaa yanaweza kuwasilishwa ndani ya siku 7 za kalenda · matengenezo ya maisha yote kwa masharti">Return requests may be submitted within 7 calendar days · lifetime repairs subject to conditions</strong></div>
     </section>
 
     <div class="market-notice" role="status" aria-live="polite">
       <span class="market-notice-label" data-en="Your market" data-sw="Soko lako">Your market</span>
-      <p id="market-message" data-market-note>Kenya orders: complimentary delivery · M-Pesa payments are not connected yet · KSh prices</p>
+      <p id="market-message" data-market-note>Kenya: delivery charged separately · KSh prices · payment options are not connected</p>
     </div>
 
     <section class="section shop-section" id="shop" aria-labelledby="shop-title">
@@ -87,13 +87,17 @@
         <button type="button" class="category-option" data-category="wallets" aria-pressed="false" data-en="Wallets" data-sw="Pochi">Wallets</button>
         <button type="button" class="category-option" data-category="caps" aria-pressed="false" data-en="Caps" data-sw="Kofia">Caps</button>
       </div>
-      <div class="catalog-empty" aria-live="polite">
-                <h3 id="catalog-message" data-en="Product details and prices are being prepared." data-sw="Maelezo na bei za bidhaa zinaandaliwa.">Product details and prices are being prepared.</h3>
-        <p data-en="We’ll add real product photos, options, price ranges and availability here. In the meantime, explore materials or see how a custom order works." data-sw="Tutaongeza picha halisi za bidhaa, chaguo, bei na upatikanaji hapa. Kwa sasa, angalia vifaa au jinsi oda maalum inavyofanya kazi.">We’ll add real product photos, options, price ranges and availability here. In the meantime, explore materials or see how a custom order works.</p>
-        <a class="underlined-link" href="#custom" data-en="How custom orders work" data-sw="Jinsi oda maalum zinavyofanya kazi">How custom orders work</a>
+      <p class="catalog-state-note" id="catalog-state" role="status" aria-live="polite" data-en="Loading approved listings…" data-sw="Inapakia bidhaa zilizoidhinishwa…">Loading approved listings…</p>
+      <div class="product-grid" id="catalog-grid" aria-label="Product listings" data-aria-en="Product listings" data-aria-sw="Bidhaa zilizoorodheshwa"></div>
+      <div class="catalog-empty" id="catalog-empty" hidden>
+        <h3 id="catalog-message" data-en="Product listings are being prepared." data-sw="Orodha za bidhaa zinaandaliwa.">Product listings are being prepared.</h3>
+        <p id="catalog-empty-copy" data-en="Approved product details will appear here when ready." data-sw="Maelezo ya bidhaa yaliyoidhinishwa yataonekana hapa yakiwa tayari.">Approved product details will appear here when ready.</p>
       </div>
-      <p class="catalog-state-note" id="catalog-state" aria-live="polite" data-en="No ready-made products have been entered yet." data-sw="Hakuna bidhaa zilizowekwa bado.">No ready-made products have been entered yet.</p>
     </section>
+
+    <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+      <div id="product-detail-content"></div>
+    </dialog>
 
     <section class="custom-section" id="custom" aria-labelledby="custom-title">
       <div class="custom-copy">
@@ -104,8 +108,8 @@
       <div class="custom-details">
         <div class="custom-step"><span>01</span><div><strong data-en="Share the idea" data-sw="Shiriki wazo">Share the idea</strong><p data-en="A form, a sketch or a conversation." data-sw="Fomu, mchoro au mazungumzo.">A form, a sketch or a conversation.</p></div></div>
         <div class="custom-step"><span>02</span><div><strong data-en="Review the quote" data-sw="Pitisha bei">Review the quote</strong><p data-en="Confirm design, quotation and deposit." data-sw="Thibitisha muundo, bei na amana.">Confirm design, quotation and deposit.</p></div></div>
-        <div class="custom-step"><span>03</span><div><strong data-en="We begin stitching" data-sw="Tunaanza kushona">We begin stitching</strong><p data-en="7 working days after production begins." data-sw="Siku 7 za kazi baada ya uzalishaji kuanza.">7 working days after production begins.</p></div></div>
-        <p class="custom-footnote" data-en="Production begins when the design, deposit and schedule are confirmed." data-sw="Uzalishaji huanza baada ya muundo, amana na ratiba kuthibitishwa.">Production begins when the design, deposit and schedule are confirmed.</p>
+        <div class="custom-step"><span>03</span><div><strong data-en="We begin stitching" data-sw="Tunaanza kushona">We begin stitching</strong><p data-en="7 working days after the deposit is received and production officially begins." data-sw="Siku 7 za kazi baada ya amana kupokelewa na uzalishaji kuanza rasmi.">7 working days after the deposit is received and production officially begins.</p></div></div>
+        <p class="custom-footnote" data-en="A 50% deposit is required before production. The remaining 50% is due before dispatch, delivery or collection unless an exception is explicitly agreed." data-sw="Amana ya 50% inahitajika kabla ya uzalishaji. Salio la 50% hulipwa kabla ya kutuma au kukabidhi bidhaa isipokuwa makubaliano tofauti yafanywe wazi.">A 50% deposit is required before production. The remaining 50% is due before dispatch, delivery or collection unless an exception is explicitly agreed.</p>
       </div>
     </section>
 
@@ -136,7 +140,7 @@
 
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title" data-en="Your idea deserves a good stitch." data-sw="Wazo lako linastahili kushonwa vizuri.">Your idea deserves a good stitch.</h2>
-      <p data-en="The custom enquiry form, WhatsApp link and collaboration contact will be connected before launch." data-sw="Fomu ya maombi maalum, WhatsApp na mawasiliano ya ushirikiano yataunganishwa kabla ya uzinduzi.">The custom enquiry form, WhatsApp link and collaboration contact will be connected before launch.</p>
+      <p data-en="Customization requests are discussed and quoted separately. Enquiry forms and direct contact details are not connected on this preview yet." data-sw="Maombi ya ubinafsishaji hujadiliwa na kupewa bei kando. Fomu za maombi na mawasiliano ya moja kwa moja bado hayajaunganishwa kwenye ukurasa huu wa majaribio.">Customization requests are discussed and quoted separately. Enquiry forms and direct contact details are not connected on this preview yet.</p>
     </section>
   </main>
 

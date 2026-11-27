@@ -5,7 +5,7 @@
 ## How to use this document
 
 1. Start with the **Product inventory summary** below. Add one row for each product you want considered.
-2. Copy the **Product entry** section once for each product. If there are no variants, mark **No variants** and leave the repeatable variant entries blank.
+2. Copy the **Product entry** section once for each product. Each product must have at least one variant record; if it has one configuration, record it as the default variant.
 3. Fill in what you know. Use `NOT DECIDED` when a business choice is pending, `UNKNOWN` when you do not know a fact, and `NOT APPLICABLE` when a field does not apply. Do not guess or leave a blank that could be mistaken for “not applicable.”
 4. Enter prices only when approved by Æther Stitches. Keep KES, UGX, and TZS separate. Do not convert one currency to another.
 5. Add image filenames or references when genuine product photos are ready. Do not create or edit photos to fill a gap.
@@ -38,7 +38,7 @@ Copy everything from **Product entry** through **Product handover checklist** on
 | Short description — English |  | Required. Brief and factual; avoid claims that have not been verified. |
 | Short description — Swahili |  | Required for the proposed bilingual publication standard. Enter reviewed wording or mark `NOT DECIDED`. |
 | Product category |  | Required. See the category choices and pending decisions below. |
-| Product type / fulfilment |  | Required choice: `READY-MADE`, `MADE TO ORDER`, `CUSTOM COMMISSION`, `COMING SOON`, `OTHER (explain)`, or `NOT DECIDED`. These describe different customer paths; if more than one seems applicable, explain in notes rather than guessing. |
+| Product type / fulfilment |  | All seven initial products are currently available as `READY-MADE` and accept customization requests through a separate enquiry/quote path. Do not treat a customization request as a ready-made variant or order. Other lifecycle states remain available for future products only when owner-confirmed. |
 | Unique product identifier / SKU |  | Optional if already assigned. Otherwise write `NOT DECIDED` for later assignment. |
 | Brand/product collection |  | Optional. Enter an existing name only; otherwise `NOT APPLICABLE` or `NOT DECIDED`. |
 | Additional owner notes |  | Optional. |
@@ -79,17 +79,17 @@ Fill in measured or verified facts only. Add units to measurements. If a color o
 
 Does this product have separately offered choices such as a confirmed colour or size?
 
-- [ ] No variants. This product is offered as one configuration.
+- [ ] One default variant. This product is offered as a single configuration.
 - [ ] Yes. I have listed each real variant below.
-- [ ] `NOT DECIDED` whether variants apply.
+- [ ] `NOT DECIDED` whether this product has additional selectable configurations beyond its required default variant.
 
-Copy the **Variant entry** table once for each variant. If there are no variants, do not fill variant rows with invented choices.
+Copy the **Variant entry** table at least once for each product. For a single-configuration product, use one default variant; do not invent selectable options.
 
 #### Variant entry (repeat as needed)
 
 | Variant information | Owner's details | Requirement / guidance |
 | --- | --- | --- |
-| Variant name |  | Required if variants exist. Use a clear name for the actual choice. |
+| Variant name |  | Required for every variant, including the default configuration. Use a clear owner-approved name. |
 | Colour or other variant attribute |  | Required if it distinguishes this variant. |
 | Size |  | If applicable; otherwise `NOT APPLICABLE`. |
 | Variant SKU |  | Optional if already assigned; otherwise `NOT DECIDED`. |
@@ -97,45 +97,46 @@ Copy the **Variant entry** table once for each variant. If there are no variants
 | Other verified variant details |  | Optional. |
 | Additional notes |  | Optional. |
 
-If each variant is purchased or stocked separately, the price and stock information below belongs to that variant. Do not enter competing parent and variant amounts or quantities. A parent total may be calculated later from variant records; the owner does not need to calculate it here.
+Every product must have at least one variant record. Use one default variant for a single-configuration product. Each variant owns its stock; do not enter a competing product-level quantity. Product-level market prices are the default and variants inherit them unless a deliberate, explicitly approved market-specific override is recorded.
 
 ### E. Prices by market
 
-Enter an approved amount in the appropriate currency, or mark it `NOT DECIDED`. Leave no amount implied by another currency. Record the scope of each price: one product with no separately offered variants, or one named variant. If the amount is the same for several variants, list the variants it covers; do not create conflicting parent and variant prices.
+Enter each explicitly approved product price by market and currency, or mark it `NOT DECIDED`. Do not convert currencies. Variants inherit the product price for that market; record only deliberate, explicitly approved variant price overrides.
 
-| Applies to: product or exact variant name | Kenya price (KES) | Uganda price (UGX) | Tanzania price (TZS) | Owner approval / notes |
+| Applies to: parent price or exact variant override | Kenya price (KES) | Uganda price (UGX) | Tanzania price (TZS) | Owner approval / notes |
 | --- | --- | --- | --- | --- |
 |  |  |  |  |  |
 |  |  |  |  |  |
 |  |  |  |  |  |
 
-For each cell, enter the approved amount or `NOT DECIDED`. Use `NOT APPLICABLE` only when the product/variant is not offered in that market and the owner has confirmed that choice. If a market price is missing, the catalogue specification treats the item as **not purchasable in that market**. An enquiry/contact option in that situation still needs owner approval.
+For each market, enter an explicitly approved parent price or `NOT DECIDED`. When a product intentionally has no parent price, record explicit approved market prices for every sellable variant. Use `NOT APPLICABLE` only when the owner confirms the product is not offered in that market. If neither an approved parent price nor approved prices for every sellable variant exist for the selected market, hide the product entirely there; do not show another market's price, an estimated/converted price, or an enquiry-for-pricing fallback. Do not treat calculated amounts as approved unless the owner explicitly approves them.
 
 ### F. Stock and availability
 
-This section asks what the owner knows about the product. It does not require technical inventory setup.
+Stock is shared across Kenya, Uganda, and Tanzania and tracked per variant. Every product requires at least one variant record; use one default variant for a single-configuration product. The owner manually updates stock whenever physical inventory changes, including sales through any channel, restocking, damage, loss, removal from sale, and confirmed resaleable returns. Do not claim automatic deduction, reservation, or real-time synchronization.
 
-**Stock quantity ownership:** if the product has no separately stocked variants, enter its quantity against the product. If variants are stocked separately, complete the stock table for each variant and do not also enter an independent parent quantity. Use `UNKNOWN` when you do not know the count.
+Physical verification is mandatory before exact quantities appear publicly. For each variant, record product, variant, physically confirmed quantity, and verification date. Unverified quantities are not current stock and must not be represented as such.
 
-| Stock / availability information | Owner's details | Guidance |
-| --- | --- | --- |
-| Stock applies to |  | `PRODUCT` (no separately stocked variants), exact variant name(s), or `NOT DECIDED`. |
-| Quantity on hand |  | Optional. Enter a count only if known; otherwise `UNKNOWN`. Do not estimate. |
-| Current availability |  | `AVAILABLE`, `OUT OF STOCK`, `COMING SOON`, `NOT AVAILABLE FOR SALE`, `NOT DECIDED`, or `OTHER (explain)`. Availability must agree with the product type and publication status. |
-| Stock arrangement across markets |  | `SHARED ACROSS MARKETS`, `MARKET-SPECIFIC`, `UNKNOWN`, or `NOT DECIDED`. Shared stock is only a proposed default in the specification and requires owner approval; choose market-specific only if that arrangement already exists or is confirmed. |
-| If market-specific, quantity by market |  | Optional if the business already tracks it: Kenya / Uganda / Tanzania. Do not split a shared count across markets. |
-| Owner notes |  | Optional. |
+| Variant | Physically verified quantity | Verification date | Availability / notes |
+| --- | ---: | --- | --- |
+|  |  |  |  |
+|  |  |  |  |
 
-**Remember:** Out of stock means purchasing is disabled. Made to order routes to an enquiry/quote. Coming soon is displayed without checkout. A custom commission is a separate quoted request. Do not use one label as a substitute for another.
+Enter `UNVERIFIED` instead of a quantity until a physical count is completed. Do not estimate or treat old, undated counts as currently verified. Stock is not allocated by market.
+
+**Remember:** Verified stock above zero is available for ready-made sale and its exact quantity is shown. Verified zero stock means out of stock and ready-made purchasing is disabled. Unverified variants are hidden from public listings and cannot be selected or ordered. All seven initial products accept customization enquiries independently of ready-made stock; zero stock does not enable or disable that already-approved enquiry path. A customization request routes to discussion and quotation, never immediate checkout. Coming soon rules remain applicable to other products if owner-approved.
 
 ### G. Fulfilment and customization
 
 | Information | Owner's details | Requirement / guidance |
 | --- | --- | --- |
-| Fulfilment description |  | Required. Explain in plain language whether this is ready-made, made to order, a custom commission, or another owner-approved arrangement. |
-| Processing-time note |  | Optional product-specific note. Documented general durations are 3 working days for ready-made processing and 7 working days for custom production after production begins; final owner confirmation is still requested. Do not add transit times. |
-| Custom order eligibility |  | Required choice: `CUSTOM ENQUIRIES ACCEPTED`, `NOT ACCEPTED`, or `NOT DECIDED`. If accepted, explain what kinds of requests are actually considered. |
-| Customization details |  | Optional. List confirmed options and any known product-specific limits. Do not promise unapproved options, costs, or timing. |
+| Fulfilment description |  | All seven initial products are available ready-made. Customization requests are accepted separately and require discussion and quotation; they are not immediate orders and are not priced by the ready-made listing. |
+| Processing-time note |  | Ready-made processing is 3 working days after full payment confirmation and official processing start. Custom production is 7 working days after receipt of the 50% deposit and official production start. These exclude transit; communicate delays and do not add fixed transit times. |
+| Custom order eligibility |  | Confirmed for all seven initial products. Record the specific request; accepting an enquiry does not guarantee feasibility. |
+| Customization details |  | Record only the requested changes and any owner-confirmed options/limits. Final feasibility, quotation and schedule require discussion; do not promise unapproved options or prices. |
+| Enquiry information |  | Product-page enquiry includes product name, customization description, multiple reference/design images, contact preference/details, preferred contact time, country, town/city, and doorstep delivery or in-person collection preference. WhatsApp: number; email: address; phone: number plus email for acknowledgement. |
+| Payment milestones |  | Ready-made: 100% before processing. Custom: 50% deposit before production; remaining 50% before dispatch, delivery or collection unless explicitly agreed otherwise. Record quotations and payment confirmations separately from the customer-facing enquiry status. No provider is selected here. |
+| Delivery and collection |  | Delivery is charged separately in Kenya, Uganda and Tanzania, based on destination/arrangements. Collection can be agreed individually and does not automatically incur delivery charges. No fixed transit time; communicate individually by destination and courier. |
 | Special customer instructions |  | Optional. Include only verified, useful handling or selection notes. |
 
 ### H. Publication readiness
@@ -164,11 +165,11 @@ Before handing this product entry over, check:
 - [ ] Swahili name and short description are supplied and reviewed, or the English-only exception has owner approval.
 - [ ] Category uses the owner's current decision; unresolved taxonomy is marked `NOT DECIDED`.
 - [ ] Product type and current sale availability are recorded separately and consistently.
-- [ ] Variants are either clearly marked “No variants” or each real variant has its own entry.
+- [ ] Every product has one or more variant records; a single-configuration product uses one default variant.
 - [ ] Every price is owner-approved, labelled with its market currency, and linked to the product or exact variant it covers.
 - [ ] No exchange rate, price, stock count, dimension, translation, option, image, or policy has been guessed.
-- [ ] Stock quantity is linked to the product or to each separately stocked variant, without competing duplicate quantities.
-- [ ] Market stock is marked shared, market-specific, unknown, or not decided; no technical inventory decision was forced.
+- [ ] Every variant stock value has a physical verification date before its exact quantity can appear publicly.
+- [ ] Stock is per variant in one shared pool; market selection never splits or changes its quantity.
 - [ ] Image filenames/references match genuine photos that Æther may use, or image readiness is marked honestly.
 - [ ] Processing-time notes do not imply a transit time or an unconfirmed promise.
 - [ ] Publication approval and remaining owner decisions are recorded.
@@ -180,7 +181,7 @@ Before the collected entries move to the next project stage, confirm that:
 - Each product has its own entry and appears once in the summary inventory.
 - Every unknown or undecided fact is visibly marked for follow-up.
 - Prices have not been converted between KES, UGX, and TZS.
-- The proposed shared-stock default has not been treated as approved without owner confirmation.
+- The confirmed shared stock pool is not divided by market selection.
 - The unresolved category choices have not been settled by assumption.
 - No unapproved product content or imagery has been added to the website.
 

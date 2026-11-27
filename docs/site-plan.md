@@ -16,24 +16,24 @@ Create a bilingual online storefront and custom-order channel for Æther Stitche
 
 | Area | Confirmed direction |
 | --- | --- |
-| Sales model | Sell ready-made bags and accept custom orders |
+| Sales model | All seven initial products are available ready-made and may receive customization requests; custom requests require discussion and quotation and are separate from ready-made sales. |
 | Markets | Kenya, Uganda, Tanzania |
 | Languages | English and Swahili |
 | Display currencies | KSh as primary; UGX and TSh also available |
-| Delivery | Complimentary in Kenya; Uganda and Tanzania freight is quoted manually (or a calculated rate can be evaluated later) |
-| Payments | Kenya: M-Pesa. Uganda/Tanzania: regional payment gateway to be confirmed |
+| Delivery | Charged separately in Kenya, Uganda and Tanzania according to destination and arrangements. Doorstep delivery and in-person collection are available; collection does not automatically incur delivery charges. |
+| Payments | No provider or integration is selected. Ready-made requires 100% before processing; custom requires 50% before production and the remaining 50% before fulfilment unless explicitly agreed otherwise. |
 | Product families | Backpacks, travel duffels, sling bags, tote bags, wallets, caps, crossbody bags, purses, handbags |
 | Materials | PU leather, genuine leather, canvas, kitenge |
 | Product pricing | Show product price ranges and customization options |
-| Custom sales channels | Enquiry form, quote, and WhatsApp conversation |
-| Ready-made timing | 3 working days processing |
-| Custom timing | Quotation and deposit; production takes 7 working days after production begins |
+| Custom sales channels | Product-page enquiry, quotation, and customer-selected follow-up by WhatsApp, phone, or email |
+| Ready-made timing | 3 working days from full payment confirmation and official processing start; excludes transit |
+| Custom timing | 7 working days from receipt of the 50% deposit and official production start; remaining 50% due before fulfilment unless explicitly agreed otherwise; excludes transit |
 | Returns | Request period: 7 calendar days |
 | Repairs | Lifetime repair promise, excluding intentionally inflicted damage |
 | Admin operations | Admin can edit product prices and stock quantities without code; live stock management |
-| Order operations | Separate ready-made/custom flows; deposit/balance tracking; manual Uganda/Tanzania freight quotes; returns submission/management; order status tracking; admin notices for new orders, quotes, and returns |
+| Order operations | Separate ready-made/custom flows; separate payment milestone records; separately quoted delivery in all markets; returns submission/management; limited customer status lookup; staff enquiry/order status management and notifications (all future service/manual operations) |
 | Brand palette | Gold from the logo, off-white, black |
-| Brand assets | Logo exists at `Assets/Æther Stitches Logo.png`; product and workshop photos will be supplied later |
+| Brand assets | Logo and product photos for the seven initial product groups are present in `Assets/` and mapped in the catalogue handover; workshop photos remain to be supplied |
 | Collaboration | Dedicated collaboration page for like-minded creators and brands |
 
 ## 3. Brand and messaging direction
@@ -79,34 +79,34 @@ This is a clean-room pattern audit for Aether’s own site. It records public in
    - Handbags & Purses
    - Wallets
    - Caps
-3. **Custom Made** — what can be customized, materials/options, how quoting works, lead times, enquiry form, WhatsApp CTA.
+3. **Custom Made** — explain that product customization requests require discussion and quotation; collect a request from the relevant product page and support the approved contact choices.
 4. **Our Story** — Aether’s story, the full “Why Choose Æther Stitches?” commitment, workshop/maker photos when available.
 5. **Collaborate** — creator/brand collaboration introduction and enquiry form.
 
 ### Supporting pages and utilities
 
-- Product detail pages: photos, current price, price range/variant pricing where applicable, material, dimensions/capacity, colors, availability, customization, dispatch timing, delivery note, care, repair promise, add-to-cart, WhatsApp question.
-- Cart and checkout: delivery country, currency, delivery charge disclosure, M-Pesa payment handoff/integration, order confirmation.
-- Custom order form: contact details, country, bag type/use, material, size, colors/pattern, quantity, budget band, target date, inspiration upload/link, notes, and preferred response channel.
+- Product detail pages: photos, current price/range, variant, material, dimensions/capacity, availability, customization enquiry, processing/production timing, separate delivery charge, collection option and transit communication. Ready-made checkout is future work.
+- Ready-made checkout (future): destination, delivery or collection, separately stated delivery charges, full payment before processing, order confirmation and processing updates. No provider is selected.
+- Product customization enquiry (future): product name prefilled; requested customization; multiple reference/design image uploads; preferred channel and suitable contact details; contact time; country; town/city; doorstep delivery or in-person collection choice. WhatsApp requires a number; email requires an address; phone requires a number and email for acknowledgement.
 - **Materials & Care** — explain PU leather, genuine leather, canvas, and kitenge; care guidance and repair request path.
 - **Repairs** — lifetime repair promise, coverage boundary, assessment and shipping process.
 - **Delivery, Returns & Exchanges** — country-specific delivery terms, time estimates, charges, eligibility, and how to get help.
-- **FAQ** — ordering, custom quotes, materials, M-Pesa, currency, delivery, returns, repairs, and collaborations.
+- **FAQ** — ordering, custom quotes, materials, currency, separately charged delivery, returns, repairs, and collaborations; do not imply a payment provider is connected.
 - **Contact / WhatsApp** — direct customer support.
 - Privacy policy and terms.
 - Optional later: journal/updates, customer gallery, gift cards, order tracking, wholesale/corporate orders.
 
 ## 6. Main customer journeys
 
-### Ready-made purchase
+### Ready-made order (future)
 
-Home or category → product detail → choose available options → add to cart → choose destination → see delivery charge and currency → Kenya M-Pesa or regionally configured payment → confirmation with processing and delivery timeline. Out-of-stock items cannot be purchased; coming-soon items are visible without checkout; made-to-order items route to enquiry/quote.
+Home/category → product detail → select available variant → choose doorstep delivery or collection → delivery charge communicated separately → 100% payment → processing after payment confirmation and official start → standard 3 working days → dispatch/collection after processing and fulfilment arrangements are confirmed. Processing excludes transit; no fixed transit time is promised. Out-of-stock items cannot be purchased; the current seven are ready-made and may also receive separate customization enquiries.
 
-### Custom order
+### Customization enquiry and order (future)
 
-Home/custom page → review customization and timing → submit brief with photos or inspiration → Aether reviews feasibility/schedule → quote and deposit terms sent → customer approves and pays deposit → production start confirmed → 7 working day production window → balance tracked → dispatch/delivery update.
+Individual product page → submit customization request and references → review and discussion → quotation with delivery cost separate → customer accepts/declines → order/payment arrangement confirmed → 50% deposit received and production officially starts → standard 7 working days → remaining 50% before dispatch/delivery/collection unless explicitly agreed otherwise → individualized transit communication. Enquiry is not an immediate order and ready-made prices do not set custom prices. Communicate delays.
 
-Production begins only after the design, quote, deposit, and schedule are confirmed. Track deposit and balance separately.
+After successful submission the future service displays an on-site confirmation and unique reference and acknowledges via the preferred contact channel (email acknowledgement for phone preference). The customer may use the reference alone to check status; show only reference, submission date, current public status and brief progress updates. Never expose contact details, images, private discussion, staff notes or another customer's enquiry. Use the exact ten statuses in the catalogue specification. Reference-only lookup requires sufficiently unpredictable references and future abuse protections/rate limiting. Payment records remain separate from enquiry status. These functions are not present in the static site.
 
 ### Collaboration
 
@@ -127,27 +127,29 @@ Repair page/FAQ → submit order/contact details and issue photos → Aether ass
 
 ## 8. Remaining decisions before production checkout
 
-1. **Catalog data:** provide real product names, SKUs, statuses, price ranges per market/currency, options, photos, dimensions, and stock quantities. Decide which items are in stock, out of stock, made to order, or coming soon.
-2. **Regional pricing:** provide KSh, UGX, and TSh prices or confirm that the latter currencies should be calculated from KSh with a specified exchange-rate policy.
-3. **Regional payments:** choose the Uganda/Tanzania gateway and confirm which local options to offer.
-4. **Delivery detail:** define shipping coverage and expected transit times by country/region, and how international freight quotes are obtained and accepted. Processing remains 3 working days for ready-made items.
-5. **Returns:** the request window is 7 calendar days; confirm condition requirements, exclusions, remedies, and return-shipping responsibility.
-6. **Lifetime repairs:** clarify whether labor is covered, which parts/materials are excluded, assessment turnaround, and who pays shipping. Keep the intentional-damage exclusion explicit.
-7. **Custom terms:** confirm quote validity, deposit amount, balance due date, revisions, cancellation rules, and how the 7 working days are counted.
-8. **Contact details:** WhatsApp number, email, social accounts, business address/pickup availability, and support hours.
-9. **Collaboration intake:** partnership types you want (co-designed collections, creator features, corporate gifting, wholesale, other) and preferred contact route.
-10. **Production platform:** the approved first stage is a static HTML/CSS/JS prototype. Select an ecommerce platform or custom stack later for live checkout, payment integrations, and no-code admin.
+1. **Catalogue publication:** the seven products, market prices, bilingual descriptions, image mappings, and verified stock are recorded in the draft catalogue. Stage 3O confirmed PU leather for all Tote designs and selected `Æther Heritage Leather Sling Bag` as the English and Swahili name. Stage 3P-1 confirms that the Voyager Swahili description omits bag dimensions and Gray/Black is the Gravel's only configuration currently available. Publication is not authorized; explicit product-by-product authorization is still required.
+2. **Payments:** select payment provider(s) and operational integration for the supported markets. No provider is selected or connected; do not imply M-Pesa or another method is available.
+3. **Delivery detail:** define operational handling for separately charged delivery in all three markets. No fixed transit times are approved; communicate individually by destination and courier. Collection arrangements are agreed individually.
+4. **Returns:** the request window is 7 calendar days; confirm condition requirements, exclusions, remedies, and return-shipping responsibility.
+5. **Lifetime repairs:** clarify whether labor is covered, which parts/materials are excluded, assessment turnaround, and who pays shipping. Keep the intentional-damage exclusion explicit.
+6. **Custom terms:** 50% deposit and remaining 50% balance milestones, with the seven-working-day start condition, are confirmed. Quote validity, revisions and cancellation rules remain unresolved.
+7. **Enquiry operations and privacy:** define the manual/service process, access controls, upload validation/limits, privacy notice, and retention/deletion policy before implementing persistent enquiries or uploads. The confirmed retention principle is only as long as needed for enquiry handling, accepted orders and legitimate business records; no period is set.
+8. **Contact details:** WhatsApp number, email, social accounts, collection arrangements, and support hours.
+9. **Collaboration intake:** partnership types (co-designed collections, creator features, corporate gifting, wholesale, other) and preferred contact route.
+10. **Production platform:** select an ecommerce platform or custom stack later for live checkout, payment integrations, enquiry handling, and no-code admin.
 
-## 9. Refined build prompt
+## 9. Historical refined build prompt
+
+The following prompt records the earlier project brief. Statements that product/workshop photos and catalogue data will be provided later are superseded by the current product assets and populated draft records. Use the current MVP state and handover above as the source of truth for implementation status.
 
 > Build a mobile-first, bilingual (English and Swahili) storefront for Æther Stitches, a bag brand serving Kenya, Uganda, and Tanzania. The site must support both ready-made bag sales and custom-order enquiries. Use the supplied logo and a gold, off-white, and black palette. Organize products into backpacks, travel duffels, sling bags, tote bags, wallets, caps, crossbody bags, purses, and handbags. Product pages should show clear prices or price ranges, materials (PU leather, genuine leather, canvas, kitenge), available options, lead time, and a purchase or enquiry action.
 >
-> Provide separate ready-made and custom-order journeys. Ready-made processing takes 3 working days. Custom orders require a quotation and deposit; production takes 7 working days after it begins. Kenya delivery is complimentary. Uganda and Tanzania delivery uses a manual freight quotation. Display KSh as primary, with UGX and TSh available. Use M-Pesa in Kenya; regional payment options for Uganda and Tanzania remain to be selected. Provide an admin dashboard for no-code price and stock updates, live inventory states, deposit/balance tracking, manual international freight quotes, return request management, order status tracking, and admin notifications for orders, quotes, and returns. Show delivery and production timelines before payment. These requirements do not imply that payment or freight integrations are already connected.
+> Provide separate ready-made and customization enquiry journeys for the seven confirmed products. Ready-made requires 100% payment before processing; 3-working-day processing begins after payment confirmation and official processing start. A custom request requires discussion and quotation, then 50% deposit before production; the 7-working-day period starts after deposit receipt and official production start. The remaining 50% is due before dispatch, delivery, or collection unless explicitly agreed otherwise. Both durations exclude transit. Delivery is charged separately in Kenya, Uganda, and Tanzania; communicate charges according to destination and arrangements. Doorstep delivery and in-person collection are available; collection does not automatically incur delivery charges. No fixed transit times or payment providers are approved. Future acknowledgement, unique enquiry reference, reference-only limited status lookup, secure uploads, payment/order records, and staff workflows require appropriate service infrastructure or a defined manual process; they are not current site functionality.
 >
 > Include Home, Shop/category pages, product details, Custom Made, Our Story, Collaborate, Materials & Care, Repairs, Delivery/Returns, FAQ, Contact/WhatsApp, Privacy, and Terms. Explain the lifetime repair promise with the exclusion for intentionally inflicted damage, using final policy details supplied by Aether. Use the provided “Why Choose Æther Stitches?” message and tagline “You dream it, we stitch it!” Preserve its themes of thoughtful craftsmanship, honest representation, customer-centred service, dependability, and personal expression. Product and workshop photography will be provided later; use replaceable image placeholders and do not fabricate products, testimonials, or claims. Reference Urban Ranch for maker-story and trust presentation, Home 254 for currency and collaboration patterns, and Denri for bag taxonomy and a clear customization path. Do not copy their text, identity, images, or exact layouts.
 >
 > Before production checkout, resolve the remaining decisions in section 8 and define observable behavior for checkout, quote approval, regional delivery, repairs, and returns. The approved first stage is a static homepage and catalog prototype; checkout and admin systems follow.
 
-## 10. Next step
+## 10. Current next step
 
-The homepage and catalog prototype is built. Before production checkout, resolve catalog data and regional prices, payment handling, transit timing, and the precise repair/returns terms.
+The homepage and static catalogue browsing MVP are built. Resolve the remaining product-specific decisions and obtain explicit publication authorization before any product status changes. Rendered desktop/mobile, keyboard, screen-reader, and contrast verification remains outstanding. Before operational commerce, select payment handling and the eventual platform; define separately charged delivery, custom quotation exceptions, enquiry data retention, and precise repair/returns terms. Checkout, payment processing, operational contact/enquiry, backend, admin, and automatic inventory controls are not implemented. Transit remains destination/courier-specific without a fixed public promise.

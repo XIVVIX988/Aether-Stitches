@@ -1,16 +1,18 @@
 # Æther Stitches — Catalogue Domain and Data Specification
 
-**Status:** Draft for owner review; specification only
+**Status:** Specification reconciled with the implemented static catalogue MVP; future commerce/admin requirements remain proposals
 **Prepared:** 20 November 2026
-**Scope:** Catalogue domain, product data contract, presentation rules, and a staged implementation roadmap. This document does not add catalogue data or functionality.
+**Scope:** Catalogue domain, static MVP publication/display rules, proposed future data fields, and later commerce/admin roadmap. This document records the implementation; it does not itself change data or functionality.
 
 ## 1. Purpose and current state
 
 The catalogue must let shoppers discover real Æther Stitches products, compare verified details and market prices, and understand whether an item can be purchased or needs an enquiry. It must also keep product and inventory data ready for later order, quote, and administration systems.
 
-The current project is a static HTML/CSS/JavaScript prototype. The homepage has category controls and an empty-catalogue message; there are no product records, product detail pages, cart, checkout, payment integration, inventory service, or admin dashboard. The selected market controls delivery guidance and display currency context. The eventual commerce/admin platform has not been selected.
+The current project is a static HTML/CSS/JavaScript catalogue MVP. It reads seven draft product records and supports catalogue browsing, product-detail modals, product and variant images, variant selection when multiple variants exist, selected-market prices, shared per-variant verified stock display, out-of-stock labels, English/Swahili content, and publication gating. The selected market determines the applicable approved price and currency as well as market delivery guidance. All seven records remain drafts and are hidden from public catalogue listings. There is no checkout, payment processing, operational contact/enquiry flow, backend, admin interface, automatic stock reservation or deduction, or transactional inventory guarantee. The future commerce/admin platform has not been selected.
 
-This spec is the source for a future catalogue implementation. Its recommendations are proposals until approved; confirmed business rules remain distinct from unresolved details.
+This spec records the current static MVP contract and separates it from future commerce/admin proposals. Proposals remain proposals until approved; confirmed business rules remain distinct from unresolved details.
+
+The current JavaScript publication gate checks published status and approval flags, unique product/variant IDs, bilingual names and descriptions, a supported category, product images with bilingual alt text, variant labels, and an approved effective price for the selected market. It is a display gate, not publication authorization or a substitute for resolving the remaining product-specific decisions in the handover. The code gate does not validate every business requirement, so do not treat a code-gate pass by itself as product readiness.
 
 ## 2. Evidence and decision labels
 
@@ -19,7 +21,7 @@ This spec is the source for a future catalogue implementation. Its recommendatio
 - **Assumed for planning** — the simplest useful interpretation where a build sequence needs a working boundary.
 - **Unresolved** — requires owner input before affected data or behavior can be finalized.
 
-No product names, SKUs, prices, quantities, imagery, dimensions, material composition, or customization choices are supplied. The catalogue must stay empty until verified records are provided. Do not use competitor content or imagery as catalogue data.
+Seven populated draft records, approved market prices, approved English and Swahili descriptions, 15 unique variants, 42 physically verified units dated 24 November 2026, product/variant image mappings, and bilingual image alt text are recorded in `data/catalogue.json` and `docs/catalogue-handover.md`. Duffel Small/Large prices are approved variant-level overrides. All seven products remain unpublished; blanket approval of existing information is not publication authorization. The unresolved product decisions and any remaining image mapping uncertainty are recorded in the handover.
 
 ## 3. Catalogue domain
 
@@ -30,8 +32,8 @@ No product names, SKUs, prices, quantities, imagery, dimensions, material compos
 | Product | A customer-facing bag or accessory model with verified descriptive information. | Catalogue content owner maintains approved facts. |
 | Variant | A purchasable or selectable configuration of a product, such as a real size or color choice. | Create only where Æther confirms options and whether they affect SKU, price, or stock. |
 | Category | Shopper-facing product grouping. | Use the confirmed categories below; do not silently create new taxonomy. |
-| Market price | Explicit price for a product or variant in one supported market/currency. | Owner supplies amounts; no automatic conversion is defined. |
-| Stock quantity | Count of ready-made units available for sale for a stock-tracked product or variant. | Ownership depends on whether the product has separately stocked variants; future admin/inventory capability only. |
+| Market price | Explicit price for a product in one supported market/currency, optionally overridden by an explicitly approved variant price. | Product prices are the default; no automatic conversion. |
+| Stock quantity | Physically verified count for a product variant. | One shared physical pool across the three markets; owner-maintained in the initial structured data file. |
 | Availability | Customer-facing purchase or enquiry state derived from publication, product type, and stock/status. | Catalogue owns display eligibility; order system later revalidates before accepting an order. |
 | Custom enquiry | Request for an individually scoped and quoted piece. | Separate from direct product checkout; quote and deposit process is later commerce scope. |
 | Collection | A curated set for merchandising (for example, a seasonal edit). | Proposed future capability; no collection names or campaigns are approved. |
@@ -55,7 +57,7 @@ Confirmed material vocabulary: PU leather, genuine leather, canvas, and kitenge.
 
 ## 4. Product lifecycle and availability rules
 
-Publication status and sellability are separate concerns. **Proposed lifecycle:** `draft` (not public), `published` (eligible for public listing), `coming_soon` (public teaser, no purchase), and `discontinued` (not offered; whether it remains publicly visible is an owner decision). A published product also has a fulfilment mode and, where applicable, stock quantity.
+Publication status and sellability are separate concerns. **Proposed lifecycle:** `draft` (not public), `published` (eligible for public listing), `coming_soon` (public teaser, no purchase), and `discontinued` (not offered; whether it remains publicly visible is an owner decision). A published product also has a fulfilment mode and variant records.
 
 | Product state / mode | Listing behavior | Customer action |
 | --- | --- | --- |
@@ -63,56 +65,56 @@ Publication status and sellability are separate concerns. **Proposed lifecycle:*
 | Coming soon | May be shown with a clear “Coming soon” state; omit purchase controls. | No checkout. Enquiry/waitlist is not confirmed. |
 | Ready-made, available stock | Show verified current price and details. | Purchase may be offered only when a future checkout can revalidate availability. |
 | Ready-made, out of stock | Remain visible with out-of-stock status if published. | Disable purchasing. Do not imply restock timing or allow backorder. |
-| Made to order | Show verified information and explain that the customer must enquire. | Accept a custom-order enquiry/quote request; no direct checkout. |
+| Made to order | Show verified information and explain that the customer must enquire. | Accept a custom-order enquiry/quote request only when explicitly enabled; no direct checkout. |
 | Discontinued | Proposed default is hidden from active browsing, with any historical order references retained by the future commerce system. | No new order. Confirm whether a public archive is wanted. |
 
-**Confirmed business rule:** “Out of stock” disables purchasing; “Made to order” accepts a custom order/enquiry; “Coming soon” is displayed without checkout. These states must not be conflated. “Made to order” is not the same as a customer-designed custom commission.
+**Confirmed business rules:** “Out of stock” disables ready-made purchasing; “Made to order” accepts a custom order/enquiry; “Coming soon” is displayed without checkout. These states must not be conflated. Zero stock does not enable customization enquiries. By owner decision, all seven initial products are currently offered ready-made and may receive customization requests. Customization remains a separate enquiry and quotation path; it does not change ready-made stock, variants, or displayed ready-made prices.
 
-**Proposed invariants:**
+**Confirmed inventory model:** every product has at least one variant record. A product with one configuration uses one default variant. Stock is recorded per variant only; do not maintain a competing product-level quantity. Stock is shared across Kenya, Uganda, and Tanzania, and market selection does not change stock. The owner manually updates the initial structured data file whenever physical inventory changes, including sales through any channel, restocking, damage, loss, removal from sale, and confirmed resaleable returns. No automatic deduction, reservation, or real-time synchronization is claimed.
 
-1. A product must be published and have a supported availability state to appear publicly.
-2. A ready-made purchase action is enabled only for an orderable product/variant with a valid market price and positive available quantity.
-3. An out-of-stock item has no purchase action; a future waitlist or backorder requires owner approval.
-4. Made-to-order products route to enquiry/quotation and do not enter a ready-made cart.
-5. Coming-soon products have no checkout action, regardless of stock or price fields.
-6. A future order line snapshots the selected product/variant identity, displayed unit price, currency, and descriptive name at order time; later catalogue edits must not rewrite historical orders.
-7. The order system must recheck price and stock at order submission. A static browser catalogue cannot guarantee inventory consistency.
+**Physical verification and public stock:** physical verification is mandatory before displaying exact quantities. For each record, capture product, variant, physically confirmed quantity, and verification date. Unverified quantities must never be represented as current stock. A verified quantity above zero is available for ready-made sale; verified zero is out of stock. Customers see exact verified quantities, such as “3 available” or “0 available / Out of stock.” Unverified variants are hidden entirely: do not show their names, quantities, or ready-made purchase controls. Once verified, show and handle them according to their verified quantity.
 
-**Stock ownership rule (proposed):** a product without separately purchasable or separately stocked variants owns its applicable stock quantity. If variants are separately purchasable or separately stocked, each such variant owns its own stock quantity; do not also maintain a conflicting parent quantity as an independent source of truth. A parent may expose an aggregate derived from its variants for display/reporting, but it is not separately editable stock.
+**Future stock adjustment history:** future stock management must support records of product, variant, previous quantity, new quantity, date/time, and reason. This requirement does not authorize an adjustment-log service in the initial static catalogue.
 
-**Stock allocation across markets (proposed default, requires owner approval):** use one shared stock pool across Kenya, Uganda, and Tanzania unless the owner confirms that inventory is physically or operationally market-specific. This is a planning recommendation, not an approved business rule. If the owner approves market-specific stock, define its ownership and update process before implementation.
-
-**Unresolved:** whether stock is tracked at product or variant level for each product, whether inventory is shared across markets, whether units can be reserved, how simultaneous orders and manual stock corrections are handled, whether stock may go negative, and whether a customer can request notification for restock. A static catalogue cannot authoritatively reserve stock or guarantee transactional inventory.
+The future commerce system must snapshot the selected product/variant identity, displayed unit price, currency, and descriptive name on order lines so catalogue edits do not rewrite order records. It must revalidate current price and stock at submission. A static catalogue cannot authoritatively reserve stock or guarantee transactional inventory.
 
 ## 5. Regional pricing and market display
 
 | Market | Currency label | Delivery context confirmed | Payment state |
 | --- | --- | --- | --- |
-| Kenya | KSh / KES | Complimentary delivery | M-Pesa is the intended payment method; integration is not connected in the current site. |
-| Uganda | UGX | Freight quoted manually / freight charge applies | Payment options to be confirmed. |
-| Tanzania | TSh / TZS | Freight quoted manually / freight charge applies | Payment options to be confirmed. |
+| Kenya | KSh / KES | Delivery charged separately according to destination and arrangements | No provider/integration selected; full prepayment required for ready-made orders. |
+| Uganda | UGX | Delivery charged separately according to destination and arrangements | No provider/integration selected; full prepayment required for ready-made orders. |
+| Tanzania | TSh / TZS | Delivery charged separately according to destination and arrangements | No provider/integration selected; full prepayment required for ready-made orders. |
 
-**Proposed pricing ownership:** a product without separately purchasable or separately stocked variants owns its applicable market prices. If variants are separately purchasable or separately stocked, each variant owns its applicable market price(s), even when the amounts match; do not maintain a conflicting parent price as a second source of truth. A parent-level display value may be derived from its variants, but is not separately editable pricing.
+**Confirmed pricing ownership:** product-level market prices are the default. A variant inherits the parent product's explicitly approved price for the selected market unless a deliberate, explicitly approved market-specific variant price override is recorded. A product without an approved parent price may use variant-level prices when every sellable variant has an explicitly approved price for that market. Small and Large Duffel sizes retain their different prices. Do not store duplicate variant prices just because variants have separate stock. Kenya, Uganda, and Tanzania prices are maintained explicitly; never automatically convert currencies. Market selection changes the applicable price and currency, not stock.
 
-Store explicit owner-approved prices for each market/currency in which the product or variant is offered. Use a currency code internally (`KES`, `UGX`, `TZS`) and the approved display label in the UI. Do not derive UGX or TZS prices from KSh, or substitute another market's price, when the selected market has no approved price.
+**Market visibility:** a product may appear in a selected market when it has an explicitly approved parent price for that market, or when every sellable variant has an explicitly approved price for that market. If neither condition is met, hide the entire product in that market. Do not show another market's price, an estimated or converted price, or an enquiry-for-pricing fallback. An unapproved calculated amount is not an approved price.
 
-**Missing-market-price behavior:** a product/variant without an owner-approved price for the selected market is non-purchasable in that market. Do not show a different market's price or offer checkout. Whether an enquiry/contact action is shown in that case requires owner approval; it is not implied by this rule.
+**Product-card price:** calculate each variant's effective selected-market price from its explicitly approved override, if present, or otherwise from the approved parent price. When all eligible variants have the same effective price, show the fixed price. When eligible variants have different effective prices, show `From [lowest applicable market price]`. Only physically verified variants with stock above zero are eligible; exclude unverified and verified zero-stock variants. If no variants qualify, do not display a starting price. On the product page, update the displayed price when the selected variant or market changes. Never combine markets, invent prices, estimate, or automatically convert.
 
-For a parent product card with differently priced variants, show a price range only when it can be calculated from real, applicable, owner-approved variant prices for the selected market and currency. A single price or “from” price must likewise correspond to a real applicable configuration and follow a rule approved by the owner. Do not combine prices across markets, unavailable configurations, or unapproved options. No price or range may be invented to fill empty catalogue content.
-
-**Unresolved:** actual price lists; whether market prices differ; tax inclusion/display; discount handling; currency formatting/precision rules; the owner-approved parent-card rule when variants differ; whether enquiry is allowed when a market price is missing; and whether market selection represents delivery destination or merely display preference. Cross-border delivery is a manual quote and is not part of product price unless an approved rule says otherwise.
+**Unresolved:** tax inclusion/display, discount handling, currency formatting/precision rules, and whether market selection represents delivery destination or merely display preference. Delivery is charged separately in all three markets and is not automatically included in product prices.
 
 ## 6. Customization and product options
 
-Customization is a capability separate from stock status. The confirmed business model includes customer-led customization and made-to-order enquiries, but no specific selectable option set has been supplied.
+Customization is a capability separate from ready-made stock status and pricing. All seven initial products may receive customization requests, but this does not confirm any specific selectable option, feasibility, added price, or production schedule before discussion and quotation.
 
 **Proposed distinctions:**
 
 - **Fixed variant option:** a predefined choice that Æther actually offers (for example, a confirmed color or size). It can be selected on a product page; if it is stocked or differently priced, it needs its own variant identity and market price/quantity.
 - **Custom request:** a freeform or guided brief that needs feasibility review and quotation. Submit it through the custom enquiry path, not as a ready-made cart line.
-- **Customization availability:** record whether enquiries are accepted for that product. Do not infer that all products can be customized.
+- **Customization availability:** customization requests are accepted for all seven initial products. This is not a promise that every requested change can be made; feasibility and price require discussion and quotation.
 
-**Unresolved owner input:** which products can be customized; available colors, sizes, materials, hardware, linings, dimensions, monograms, or other options; whether embroidery is offered; quantity limits; added costs; lead-time effects; and what reference files customers may submit. Do not advertise embroidery or any unconfirmed option.
+**Unresolved owner input:** available colors, sizes, materials, hardware, linings, dimensions, monograms, or other options; whether embroidery is offered; quantity limits; added costs; lead-time effects; and any limits on reference files. Do not advertise embroidery or any unconfirmed option.
+
+### 6.1 Customization enquiry requirements (future)
+
+Customers may start an enquiry from an individual product page. The product name is included automatically. The form requirements are: requested customization description; multiple reference/design image uploads; preferred contact method; appropriate contact details; preferred contact time; country and town/city; and preferred fulfilment (doorstep delivery or in-person collection). Contact rules: WhatsApp requires a WhatsApp number; email requires an email address; phone discussion requires a phone number and an email address for acknowledgement. Enquiries require discussion and quotation and are never immediate orders; ready-made prices do not determine custom-order prices.
+
+After successful submission, the intended experience shows an on-site confirmation and a unique enquiry reference, then acknowledges via the selected channel (email for phone-call preference). Do not claim reliable submission, persistence, reference generation, or message delivery until suitable service infrastructure or an explicitly defined manual process exists.
+
+The owner-approved customer status lookup uses the unique reference number alone. Its response is limited to the reference number, submission date, current customer-facing status, and brief public-facing progress updates. It must not reveal contact details, reference images, private discussion, internal notes, or other customers' records. Reference-only lookup is security-sensitive: references must be sufficiently unpredictable and future design must consider abuse protection and rate limiting. Preserve the approved lookup method while documenting its privacy/security trade-offs; no lookup is implemented here.
+
+Retain exactly these customer-facing statuses: Enquiry received; Under review; Awaiting customer information; Quotation sent; Awaiting customer decision; Accepted; In production; Ready for collection or dispatch; Completed; Declined or cancelled. Payment milestones are separate records and are not additional statuses.
 
 ## 7. Product information contract
 
@@ -121,23 +123,24 @@ Field requirements below apply to a future catalogue record; they do not authori
 | Field | Requirement | Notes |
 | --- | --- | --- |
 | `id` | Required, stable, internal identifier | Never reuse after discontinuation. |
-| `slug` | Required once published | Unique public URL token; avoid embedding mutable prices or availability. Localized URL strategy is deferred. |
+| `slug` | Future enhancement; not used or enforced by the static MVP | The current catalogue opens product details in a modal and has no product-specific URL route. |
 | `name` | Required to publish | Proposed/required standard: English and Swahili values before publication; Swahili must be owner-reviewed. Owner must confirm whether English-only listings may temporarily be published. |
-| `summary` | Required to publish | Short, factual, bilingual customer-facing description under the proposed bilingual publication standard. English-only temporary publication requires owner approval. |
-| `description` | Recommended | Bilingual, grounded in approved product facts; do not invent translations. |
+| `summary` | Future enhancement; not used or enforced by the static MVP | The current detail modal displays the approved bilingual `description`. |
+| `description` | Required by the current publication gate | Both English and Swahili values must be present and copy-approved. |
 | `primaryCategoryId` | Required to publish | One of the confirmed categories, subject to the handbag/purse decision. |
 | `materials` | Required when known; otherwise block publish pending owner decision | Values must reflect actual product construction. |
-| `fulfilmentMode` | Required | `ready_made` or `made_to_order`; custom enquiry capability is a separate boolean/relationship. |
+| `fulfilmentMode` | Future enhancement; not used or enforced by the static MVP | Current ready-made availability is derived from verified variant stock; custom enquiry capability is a separate boolean. |
 | `publicationStatus` | Required | `draft`, `published`, `coming_soon`, or `discontinued` as proposed above. |
-| `marketPrices[]` | Required for market-specific purchase | Product-owned if there are no separately purchasable/stocked variants; otherwise variant-owned. Do not duplicate parent and variant prices as competing sources. One explicit owner-approved amount/currency per offer; no fabricated conversions. |
-| `variants[]` | Conditional | Only for owner-confirmed selectable configurations. Stable variant ID; variant owns its prices and/or stock when separately purchasable or separately stocked. |
-| `stockQuantity` | Required for stock-tracked ready-made inventory | Owned by product when no separately stocked variants exist; otherwise by each separately stocked variant. Non-negative integer is a proposed validation rule; no stock mechanism exists yet. |
-| `customEnquiryAvailable` | Required boolean | Must be explicitly maintained; does not imply options or quote acceptance for every product. |
-| `images[]` | Required before a photo-led product can publish | Stable asset path/reference, order, and meaningful English/Swahili alt text. No supplied images today. |
+| `marketPrices[]` | Required for market visibility unless every sellable variant has an approved price for that market | Product-owned explicit owner-approved amount/currency per market. Variants inherit unless an explicit approved market-specific variant override is recorded. No fabricated or converted prices. |
+| `variants[]` | Required; at least one per product | Stable variant ID. A single-configuration product uses one default variant. Variant carries selectable options, stock, associated images, and any explicit price overrides. |
+| `stockQuantity` | Required before exact public quantity display | Variant-owned physically verified non-negative integer; record verification date. No duplicate parent quantity. Unverified values are not current public stock. |
+| `stockVerifiedAt` | Required before exact public quantity display | Date the physical quantity for this variant was verified; pair with product, variant, and quantity. |
+| `customEnquiryAvailable` | Required boolean | True for each of the seven initial products by owner decision; does not imply feasibility of every request or a fixed custom price. |
+| `images[]` | Required before a photo-led product can publish | Stable asset path/reference, order, and meaningful English/Swahili alt text. Image-to-variant/size and primary-image mapping remain unresolved where noted in the handover. |
 | `dimensions` / `capacity` / `weight` | Conditional, recommended | Include only when measured and approved, with units. |
 | `careInstructions` | Conditional | Publish only owner-approved care information. |
-| `processingTime` | Derived from documented business requirements, subject to final owner confirmation | Documented durations: ready-made processing is 3 working days; custom production is 7 working days after production begins. Confirm these remain final before implementation. Show custom timing only with the start condition. Transit time is unresolved and must not be inferred. |
-| `createdAt` / `updatedAt` | Optional for interim static data; required if a future admin/audit workflow needs history | Exact operational need and retention are deferred. |
+| `processingTime` | Owner-confirmed standard durations | Ready-made: 3 working days from full payment confirmation and official processing start. Custom: 7 working days from receipt of the 50% deposit and official production start. These durations exclude transit; communicate delays. |
+| `stockAdjustments[]` | Future stock-management capability | Product, variant, previous quantity, new quantity, date/time, and reason. Not part of initial static catalogue implementation. |
 
 **Suggested logical shape (illustrative contract only; no file/data is being created):**
 
@@ -146,13 +149,17 @@ Product
   id, slug, localized name/summary/description
   primaryCategoryId, materials[]
   fulfilmentMode, publicationStatus, customEnquiryAvailable
-  product-owned marketPrices[] and stockQuantity when there are no separately purchasable/stocked variants
-  variants[]? (each with id, SKU?, options; variant-owned marketPrices and/or stockQuantity when separately purchasable/stocked)
+  marketPrices[] (optional explicit parent prices by market/currency)
+  variants[] (at least one; a single configuration uses one default variant)
+    id, SKU?, options, stockQuantity, stockVerifiedAt, images[]
+    marketPriceOverrides[]? (explicitly approved overrides only)
   images[] (asset reference, sort order, localized alt text)
   verified specifications? (dimensions, capacity, weight, care)
 ```
 
-This is a conceptual model, not a committed database schema. A future backend may normalize categories, translations, price records, and inventory into separate tables/collections.
+This is a conceptual model, not a committed database schema. Shared stock has no market key. A future backend may normalize categories, translations, price records, variants, and inventory into separate tables/collections.
+
+The `slug`, bilingual `summary`, and `fulfilmentMode` fields shown in this illustrative future model are not present in the current JSON records and are not read or required by the static MVP renderer or publication gate. They are future enhancements, not static MVP publication prerequisites. Do not add them to current records without a separately approved data change.
 
 ## 8. Catalogue presentation requirements
 
@@ -169,7 +176,7 @@ Display, when available: real image, name, applicable selected-market price or h
 
 ### 8.3 Product detail
 
-Present verified product photos, name, selected-market price, materials, available options, dimensions/specifications where supplied, availability, and appropriate next action. Before a future payment step, show the confirmed ready-made processing time (3 working days), Kenya complimentary delivery, or Uganda/Tanzania manual freight quotation as applicable. State that custom production takes 7 working days after production starts; do not present this as total turnaround. Transit and quote timing remain unresolved.
+Present verified product photos, name, selected-market price, materials, available options, dimensions/specifications where supplied, availability, and appropriate next action. A ready-made order requires full payment (100%) before processing; the 3-working-day period starts after payment confirmation and official processing start. A customization enquiry opens discussion and quotation, not immediate ordering; custom production requires a 50% deposit and takes 7 working days from receipt of the deposit and official production start. The remaining 50% is due before dispatch, delivery, or collection unless an explicitly agreed exception applies. Communicate delays. Delivery is charged separately in Kenya, Uganda, and Tanzania, based on destination and arrangements. Delivery transit has no fixed approved timeline and is communicated individually by destination and courier; never imply processing/production includes transit.
 
 Product detail must distinguish:
 
@@ -199,9 +206,19 @@ checkOrderability(productId, variantId, market, quantity) -> eligible / unavaila
 
 These are conceptual operations, not implemented endpoints. Later checkout must independently validate current price, market, quantity, and orderability on the trusted commerce side. The catalogue must not own payment credentials, payment authorization, customer accounts, orders, deposits, balances, freight quotes, returns, or notifications. Those belong to later commerce/operations domains and must reference stable product/variant IDs. An order line stores a snapshot so catalogue edits do not alter completed or pending order records.
 
+### 9.3 Enquiry, order and fulfilment service boundary
+
+The static website cannot reliably provide persistent enquiry storage/retrieval, unpredictable durable reference generation, secure reference-only status lookup, staff enquiry/status management, email or WhatsApp acknowledgement delivery, upload storage/management, payment milestone records, order confirmations, production status, or dispatch/collection records. These require suitable backend/service infrastructure or an explicitly defined manual operating process. No provider, backend, or integration is selected or implemented by this specification.
+
+Future custom-order record fields must accommodate quotation total, agreed deposit amount, deposit payment confirmation, production-start eligibility, remaining balance, balance payment confirmation, and any explicitly agreed payment exception. Keep these payment records separate from the ten customer-facing enquiry statuses. No payment provider is implied. Ready-made orders require 100% payment before processing; custom orders require a 50% deposit before production, with remaining 50% before fulfilment unless an explicitly agreed exception applies. Quote and order confirmation must explain applicable costs and milestones.
+
+Both ready-made and customized orders support doorstep delivery and in-person collection. Delivery is charged separately throughout Kenya, Uganda, and Tanzania and is not automatically included in product prices. Communicate/quote the cost separately according to destination and arrangements. No fixed transit timeline is approved; communicate it individually according to destination and courier. Collection arrangements are agreed individually and do not automatically incur delivery charges.
+
+Enquiries may contain contact details, location, customization details, and images. Future implementation must define access restrictions, allowed formats and file-size limits, validation/abuse protection, secure storage/access, retention/deletion, and privacy disclosures. Owner-confirmed retention principle: keep enquiry details and reference images only as long as necessary to handle enquiries, fulfil accepted orders, and maintain legitimate business records. Define the retention/deletion policy before backend implementation; no period is set here.
+
 ## 10. Blank product intake template
 
-Complete one record per product; add a separate variant sheet/list only for owner-confirmed configurations. Assign prices and stock to either the product or its separately purchasable/stocked variants according to the ownership rules above; do not create competing parent and variant values.
+Complete one record per product and at least one variant record per product. Use one default variant for a single-configuration product. Product records own explicit market prices; variants inherit unless an explicitly approved market-specific override is recorded. Each variant owns its stock and verification date. Do not create competing parent and variant quantities.
 
 | Intake field | Owner-provided value |
 | --- | --- |
@@ -215,8 +232,8 @@ Complete one record per product; add a separate variant sheet/list only for owne
 | Product summary and factual description (EN/SW) |  |
 | Materials actually used |  |
 | Options and variant definitions, if any |  |
-| Price by market and currency (KES / UGX / TZS), with owner-selected product or variant owner |  |
-| Stock quantity by product/variant; shared or market-specific allocation pending owner decision |  |
+| Explicit parent price by market/currency (KES / UGX / TZS); optional approved variant overrides |  |
+| Per-variant physically verified quantity and verification date; one shared stock pool across markets |  |
 | Custom enquiries accepted? For which requests? |  |
 | Product images and display order |  |
 | Alt text (EN/SW) |  |
@@ -231,17 +248,17 @@ Resolve these before the affected behavior or records are built:
 
 1. Supply the real product inventory: names, IDs/SKUs, categories, verified material/specification facts, market prices, stock quantities, statuses, options, and images.
 2. Resolve the owner-controlled taxonomy decisions: Handbags versus Purses; Sling Bags versus Crossbody Bags; whether to use Men/Women/Kids; and whether to add Chest Bags.
-3. Decide whether market price lists are maintained independently or converted; if converted, specify source, frequency, rounding, and display policy. Also clarify if selected market means delivery destination.
-4. Confirm the proposed shared stock pool across markets or approve market-specific stock. Decide product-vs-variant stock ownership per product, how adjustments/reservations work, and whether any waitlist/backorder is desired.
+3. Maintain explicit market prices without automatic conversion. Clarify whether selected market represents delivery destination or display preference; tax display and discount rules also remain open.
+4. Apply the approved shared stock pool and per-variant stock ownership. Physical verification is required before public quantities. Do not claim reservation or automatic deduction. Future stock-adjustment history is required for later stock management; waitlist/backorder behavior remains unapproved.
 5. Define actual customization options and which products accept custom requests; explicitly confirm whether embroidery is available. Supply any option price and lead-time rules.
-6. Confirm the parent-card display rule when variant prices differ. Missing a price for the selected market means non-purchasable with no price substitution; confirm whether an enquiry/contact action is allowed in that case.
+6. Apply the approved fixed-price/“From” rule using effective selected-market prices for verified in-stock variants. Hide the entire product in a market if its parent lacks an explicitly approved market price; no enquiry-for-pricing fallback.
 7. Confirm whether English-only listings may temporarily be published under the proposed bilingual publication standard. Supply owner-reviewed Swahili product names/descriptions and confirm the translation review owner.
-8. Confirm that the documented processing durations remain final: 3 working days for ready-made processing, and 7 working days for custom production after production begins. No transit duration is specified.
+8. Apply the owner-confirmed processing starts: ready-made 3 working days after full payment confirmation and official processing start; custom 7 working days after the 50% deposit is received and production officially begins. Both exclude transit; no fixed transit duration is approved.
 9. Confirm whether discontinued products are hidden or retained in a public archive.
 10. Confirm which verified specifications (dimensions, capacity, weight, care) are expected for each product.
 11. Later platform gate: choose how the no-code admin edits, live stock, checkout validation, payment integrations, and order/quote workflows will be delivered. No platform is selected by this specification.
 
-Related business-policy questions such as taxes, delivery transit, return eligibility, repair shipping, and deposit percentages remain governed by their own future decisions; this spec does not create new policy.
+Related business-policy questions such as taxes, actual delivery costs, return eligibility, and repair shipping remain governed by their own future decisions; this spec does not create new policy. The custom deposit/balance percentages and payment start conditions are owner-confirmed above.
 
 ## 12. Sequential implementation roadmap (future work)
 
@@ -251,8 +268,8 @@ Every step below is proposed future work and requires its own authorization. Thi
 | --- | --- | --- | --- |
 | 1. Approve catalogue inputs | Owner resolves taxonomy, prices, states, options, translations and supplies genuine product records/photos. | Intake workbook/source materials; no code required. | Every publishable record has required fields and owner verification; unresolved fields stay out of public presentation. |
 | 2. Agree interim data contract | Confirm static JSON suitability vs waiting for commerce platform; define schema and validation rules. | Future `data/catalogue.json`, a schema/validation utility, and a short technical decision if needed. | Invalid states, duplicate IDs/slugs, unsupported currencies, missing locale fields, and orderable records missing price/stock are detected. |
-| 3. Implement catalogue browsing | Render real cards and category collections in current static architecture; preserve bilingual and market behavior. | Likely `index.html`, `JS/script.js` or a focused catalogue module, CSS, data file, supplied assets. | Empty state remains truthful; records render by category and selected market; no unsupported facts appear. |
-| 4. Implement product details and option states | Present verified product facts and route ready-made vs enquiry-only states correctly. | Product-detail template/route, catalogue rendering, styles, accessibility labels. | Acceptance cases cover in-stock, out-of-stock, made-to-order, coming-soon, variants, missing market price, keyboard access, English/Swahili. |
+| 3. Implement catalogue browsing | **Implemented in static MVP.** Render real eligible cards and category collections; preserve bilingual and market behavior. | `index.html`, `JS/script.js`, CSS, `data/catalogue.json`, supplied assets. | Source and focused tests cover market prices, variants, publication gating and draft visibility; rendered browser checks remain outstanding. |
+| 4. Implement product details and option states | **Implemented in static MVP.** Present approved product facts, galleries, variants, prices, and verified availability in a modal. | `index.html`, `JS/script.js`, CSS, data, assets. | Source and focused tests cover price lookup and selection update logic; rendered desktop/mobile and assistive-technology checks remain outstanding. |
 | 5. Select commerce/admin platform | Choose platform/integration path that supports no-code price/stock changes, order workflows, market pricing, and the approved regional payment/shipping plan. | Platform decision and migration/integration plan. | Owner verifies operational fit, total cost, integration availability, data export, and admin permissions before commitment. |
 | 6. Build trusted checkout and operations | Implement ready-made purchase validation and separate custom quote/deposit flow, then inventory/order/shipping/return admin in approved platform. | Selected platform/backend and integrations; not predetermined here. | Payments are verified by trusted integration; stale stock/price is handled; timelines and freight shown before payment; admin workflows match approved policies. |
 
@@ -260,21 +277,21 @@ Every step below is proposed future work and requires its own authorization. Thi
 
 ## 13. Acceptance criteria for this specification
 
-This Stage 3A specification is ready for owner review when:
+This catalogue specification is internally consistent for owner review when:
 
 - Current project state and limitations are accurately recorded.
 - Confirmed categories, materials, markets, currencies, and availability rules match the supplied requirements.
 - Ready-made availability, made-to-order enquiry, custom commission, and coming-soon behavior are distinct and testable.
-- Market pricing avoids invented conversions and unsupported prices; missing-market-price behavior is explicitly non-purchasable.
-- Product- vs variant-level price and stock ownership is unambiguous, including parent-card price presentation.
-- Proposed shared stock allocation across markets is clearly subject to owner approval.
+- Market prices are explicit and never automatically converted; variants inherit an approved parent price or use explicit approved market overrides. A parent price is not required when every sellable variant has an approved price for the selected market.
+- Product-level market prices, explicit-only variant overrides, per-variant stock, and shared stock across markets are unambiguous.
+- Shared stock, per-variant quantities, verification dates, exact public quantities, and hidden-unverified-variant behavior follow the approved rules.
 - Bilingual publication is identified as the proposed/required standard, with English-only publication awaiting owner approval.
 - The product data contract covers bilingual descriptions, verified attributes, price, variants, stock, images, and lifecycle state.
 - Later checkout and admin needs have stable catalogue-reference boundaries without implying they exist now.
 - Intake is possible without fictional sample products.
 - Roadmap steps have prerequisites and observable acceptance evidence.
 - Owner decisions, assumptions, and risks are visible before implementation.
-- Only this specification document is created for Stage 3A.
+- Approved Stage 3G inventory and pricing decisions are represented consistently; implementation remains separately authorized.
 
 ## 14. Risks and safeguards
 
@@ -291,4 +308,4 @@ This Stage 3A specification is ready for owner review when:
 
 ## 15. Scope boundary
 
-This specification does not create catalogue data, product images, prices, a product listing, product detail pages, cart, checkout, payment processing, stock management, admin dashboard, database/backend, new dependencies, platform migration, or policy terms. It does not change the current homepage or other documentation. Any implementation requires a separate approved stage.
+The static catalogue MVP is implemented, but this specification does not implement checkout, payment processing, operational contact/enquiry, backend, admin dashboard, automatic stock management, transactional inventory, new dependencies, platform migration, or policy terms. Any later commerce/admin implementation requires a separate approved stage.

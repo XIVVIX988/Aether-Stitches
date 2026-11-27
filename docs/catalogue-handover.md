@@ -1,30 +1,36 @@
 # Æther Stitches — Catalogue Consolidation & Asset Audit
 
-**Status:** Owner-data handover; pending owner review and missing information
-**Prepared:** 21 November 2026
-**Scope:** Documentation and asset audit only. No catalogue data or functionality has been added to the website.
+**Status:** Blanket owner approval recorded for existing documented information; unresolved product data remain
+**Prepared:** 21 November 2026; owner inventory and image reconciliation updated 24 November 2026
+**Scope:** Catalogue information, assets, and current static MVP reconciliation. Seven product records are populated in `data/catalogue.json`; all remain drafts and are not published on the website.
 
 ## 1. Handover summary
 
-Seven products and their supplied business details have been consolidated from the Stage 3D owner brief. The project contains 24 product-image files in `Assets/`, visually grouped with all seven products. The newly added Gravel and Cross-Body image associations are supported by both filenames and visible contents. The three Duffel images match the Duffel product family, but cannot be reliably assigned to its Small or Large size from the available names and visible content.
+Seven products and their supplied business details have been consolidated from the owner briefs. By the Stage 3G-4 owner decision, all seven are available ready-made and may receive customization requests through separate discussion and quotation; this is business policy, not an operational website enquiry path. Custom requests do not affect ready-made variants, stock, or displayed prices. There are 25 product-image files in `Assets/`, visually associated with all seven product groups. Product and variant IDs are recorded in Section 5.1. Image-to-colour/design mappings are recorded where visual evidence is clear; the three Duffel photos cannot be reliably assigned to Small or Large. The Chocolate/Dust Brown Tote photo is now present and mapped to that design. All 15 variants have owner-confirmed, physically verified quantities recorded for 24 November 2026. Stock remains shared across Kenya, Uganda, and Tanzania.
 
-Product titles, categories, prices, dimensions, features, stock counts, and options below are owner-supplied unless specifically labelled as a calculation or unresolved. English and Swahili product descriptions have **not** been drafted; both remain pending as requested. No product is declared ready for publication by this document.
+The current static catalogue MVP has seven populated draft records, 15 unique variants, 42 physically verified units dated 24 November 2026, approved market prices, approved English and Swahili descriptions, and product/variant image mappings with English and Swahili alt text. Duffel Small and Large use approved variant-level market price overrides. The website supports browsing, a product-detail modal, galleries where images are available, multiple-variant selection, market-specific prices, exact verified stock display, out-of-stock labels, bilingual content, and publication gating. The market selector changes the applicable price and currency as well as the market delivery guidance. All products remain draft and hidden from catalogue listings pending explicit publication authorization.
+
+The website is not an operational online store: checkout and payment processing are not implemented; contact/enquiry functionality is not operational; there is no backend or admin interface; and stock is not automatically reserved or deducted. The catalogue is display-only and makes no transactional inventory guarantee. Rendered desktop/mobile, keyboard, screen-reader, and contrast checks remain outstanding.
+
+In Stage 3O, the owner confirmed that all three Tote designs use PU leather and selected `Æther Heritage Leather Sling Bag` as the exact English and Swahili customer-facing name. These decisions are recorded at the parent-product level and in both Sling name fields; they do not publish either product.
+
+Effective 22 November 2026, the owner granted blanket approval for the existing documented catalogue information for all seven products: Æther Voyager Backpack, Æther Gravel Backpack, Æther Cross-Body Bag, Æther Heritage Travel Duffel Bag, Æther Tote Bags, Æther Vintage Backpack, and Æther Heritage Leather Sling Bag. At that time the Sling's alternative name, Æther Vintage Utility Sling, was unresolved; Stage 3O later selected Æther Heritage Leather Sling Bag as the customer-facing name in both languages. The blanket approval covers the recorded English and Swahili descriptions, recorded product names and facts, owner-supplied prices, supplied stock counts, and image associations already recorded as verified or supplied. It also covers the calculated Duffel regional prices recorded here; their calculated origin remains identified. The three design-specific Tote descriptions in Section 4.5 are separately recorded as owner-approved for publication effective 22 November 2026. This approval does not create missing facts, settle any still-unresolved category or product decisions, assign images to sizes or variants where those mappings remain uncertain, or itself establish physical stock verification. On 24 November 2026, the owner separately confirmed physical counts for all 15 variants; these are recorded in Section 6 and `data/catalogue.json`. Primary-image curation and the clear colour/design mappings in Section 5.1 are recorded from the supplied assets under the current Stage 3I instructions. This approval and curation do not publish products to the website or declare any product publication-ready.
 
 ## 2. Consolidated product table
 
-| # | Product | Category as supplied | Fulfilment supplied | Kenya | Uganda | Tanzania | Stock supplied | Image audit |
+| # | Product | Category as supplied | Fulfilment supplied | Kenya | Uganda | Tanzania | Stock record | Image audit |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| 1 | Æther Voyager Backpack | Backpacks | Ready-made | KSh 3,000 | UGX 82,000* | TZS 63,000* | 9 across 3 colours | 6 matching files; colour names in filenames and visible bags align. |
-| 2 | Æther Gravel Backpack | Backpacks | Ready-made | KSh 2,700 | UGX 74,000* | TZS 57,600* | 4, Gray/Black | 2 matching files; Gray/Black visible. No primary image designated. |
-| 3 | Æther Cross-Body Bag | Cross-Body Bags | Ready-made | KSh 1,800 | UGX 50,600* | TZS 38,800* | 10 across 2 colours | 4 matching files; Gray/Black and Brown/Black visible. No primary image designated. |
-| 4 | Æther Heritage Travel Duffel Bag | Travel Duffel Bags | Not supplied | Small KSh 2,800; Large KSh 3,500 | Small UGX 78,400; Large UGX 98,000† | Small TZS 61,600; Large TZS 77,000† | Not supplied | 3 family images; Small/Large mapping unresolved. |
-| 5 | Æther Tote Bags | Tote Bags | Not supplied | KSh 1,600 | UGX 44,800 | TZS 35,200 | Not supplied | 2 matching product-family files; do not infer colour variants. |
-| 6 | Æther Vintage Backpack | Backpacks | Ready-made | KSh 3,000 | UGX 84,000 | TZS 66,000 | 5 across Grey and Tan/Brown | 4 matching files; colour names and visible bags align. |
-| 7 | Æther Heritage Leather Sling Bag (alternative: Æther Vintage Utility Sling) | Sling Bags | Ready-made | KSh 1,400 | UGX 39,200 | TZS 30,800 | 6 across Brown and Black | 3 matching files; names and visible bags align. |
+| 1 | Æther Voyager Backpack | Backpacks | Ready-made | KSh 3,000 | UGX 82,000* | TZS 63,000* | 9 physically verified: 3 per colourway (24 Nov 2026) | 6 matching files; colour names in filenames and visible bags align. |
+| 2 | Æther Gravel Backpack | Backpacks | Ready-made | KSh 2,700 | UGX 74,000* | TZS 57,600* | 4 physically verified: Gray/Black (24 Nov 2026) | 2 matching files; Gray/Black visible; `Assets/Aether Gravel.jpeg` selected as primary. |
+| 3 | Æther Cross-Body Bag | Crossbody Bags | Ready-made | KSh 1,800 | UGX 50,600* | TZS 38,800* | 10 physically verified: 5 per colourway (24 Nov 2026) | 4 matching files; Gray/Black and Brown/Black visible; `Assets/Aether crosbody grey black.jpeg` selected as product primary. |
+| 4 | Æther Heritage Travel Duffel Bag | Travel Duffel Bags | Ready-made | Small KSh 2,800; Large KSh 3,500 | Small UGX 78,400; Large UGX 98,000† | Small TZS 61,600; Large TZS 77,000† | 5 physically verified: Small 2, Large 3 (24 Nov 2026) | 3 family images; Small/Large mapping unresolved. |
+| 5 | Æther Tote Bags | Tote Bags | Ready-made | KSh 1,600 | UGX 44,800 | TZS 35,200 | 3 physically verified: 1 per design (24 Nov 2026) | 3 design images mapped; Chocolate/Dust Brown: `Assets/choco tote.jpg`. |
+| 6 | Æther Vintage Backpack | Backpacks | Ready-made | KSh 3,000 | UGX 84,000 | TZS 66,000 | 5 physically verified by colour: Grey 3, Tan/Brown 2 (24 Nov 2026) | 4 matching files; colour names and visible bags align. |
+| 7 | Æther Heritage Leather Sling Bag (unselected alternative: Æther Vintage Utility Sling) | Sling Bags | Ready-made | KSh 1,400 | UGX 39,200 | TZS 30,800 | 6 physically verified by colour: Brown 3, Black 3 (24 Nov 2026) | 3 matching files; names and visible bags align. |
 
 \* **Owner-confirmed price override:** the supplied Uganda/Tanzania amounts differ from the general Kenya-price multipliers. Keep the explicit owner prices; do not replace them with recalculated amounts.
 
-† **Calculated only for the Duffel, as explicitly requested:** Uganda = Kenya price × 28; Tanzania = Kenya price × 22. Calculations are shown in Section 3.
+† **Calculated for the Duffel using the owner-stated multipliers and approved under the blanket approval effective 22 November 2026:** Uganda = Kenya price × 28; Tanzania = Kenya price × 22. The values remain identified as calculated. See Section 3.
 
 ## 3. Currency handling and price audit
 
@@ -47,11 +53,11 @@ The comparison amounts above are audit arithmetic only. They are not proposed pr
 | Small | KSh 2,800 | 2,800 × 28 | UGX 78,400 | 2,800 × 22 | TZS 61,600 |
 | Large | KSh 3,500 | 3,500 × 28 | UGX 98,000 | 3,500 × 22 | TZS 77,000 |
 
-These calculations use the owner-stated multipliers only because the Stage 3D brief specifically requests them for both Duffel sizes. Prices for the Tote, Vintage Backpack, and Sling are recorded exactly as supplied; no recalculation is needed for the handover.
+These calculations use the owner-stated multipliers because the Stage 3D brief specifically requested them for both Duffel sizes. The calculated Duffel amounts recorded above are included in the blanket owner approval effective 22 November 2026; they remain calculations, not separately owner-supplied amounts. Prices for the Tote, Vintage Backpack, and Sling are recorded exactly as supplied; no recalculation is needed for the handover.
 
 ## 4. Product records
 
-“Owner-confirmed” below means supplied in the Stage 3D owner brief. It does not imply that the product has received separate final publication approval. Stock totals are arithmetic sums of the supplied colour quantities.
+“Owner-confirmed” below means supplied in the Stage 3D owner brief or covered by the blanket owner approval effective 22 November 2026. Stock quantities explicitly marked physically verified retain their recorded verification dates; blanket confirmation of other supplied counts does not make them physically verified. All 15 current variant/design quantities were separately physically verified on 24 November 2026. Stock totals are arithmetic sums of the recorded variant quantities.
 
 ### 4.1 Æther Voyager Backpack
 
@@ -60,21 +66,21 @@ These calculations use the owner-stated multipliers only because the Stage 3D br
 - Category: Backpacks. Material: PU leather. Fulfilment: ready-made.
 - Prices: Kenya KSh 3,000; Uganda UGX 82,000; Tanzania TZS 63,000. Uganda and Tanzania are explicit overrides of the general multipliers.
 - Dimensions: 18" H × 13" L × 6" W.
-- Variants and stock: Jungle Green/Black — 3; Gray/Black — 3; Blue/Black — 3. **Total: 9.** No color-specific price differences were supplied; the listed owner price applies to the product and should be confirmed as common to all three sellable color variants before implementation.
+- Variants and owner-confirmed physical verification (24 November 2026): Jungle Green/Black — 3 units; Gray/Black — 3 units; Blue/Black — 3 units. **Total: 9 units.** Stock is shared across markets. The product price is inherited by each variant unless an explicit approved override is recorded; no variant override is recorded.
 - Multi-compartment urban/travel backpack; multiple zippered compartments and front bungee storage.
 - Unisex. Intended use: work, school, commuting, travel, outdoor activities, and everyday carry.
 - Padded laptop compartment accommodates laptops up to 13 inches (shared backpack specification confirmed by owner).
-- Customization is handled through separate custom-made requests; this does not define individual product options.
+- Customization requests are accepted separately through discussion and quotation; no specific option or requested change is guaranteed.
 
-**English product copy supplied by owner; publication approval not separately stated**
+**English product copy supplied by owner; approved for publication under blanket owner approval (effective 22 November 2026)**
 
-> Built for everyday movement, the Æther Voyager Backpack combines practical storage with a bold, modern design. Crafted from PU leather, it features multiple compartments, zippered storage and a distinctive front bungee detail for additional storage and style.
+> Meet the Æther Voyager Backpack, designed to keep up with your daily journeys. Crafted from PU leather, it combines practical storage with a versatile design suited for work, school, travel and everyday use.
 >
-> With a padded laptop compartment accommodating laptops up to 13 inches, it's a versatile companion for work, school, commuting, travel and outdoor activities.
+> Featuring multiple compartments, zippered storage pockets and a front bungee section, the Voyager offers convenient space for organizing your essentials. Its padded laptop compartment accommodates laptops up to 13 inches, helping keep your device protected while you're on the move.
 >
-> Designed for everyday convenience without compromising on style.
+> Whether commuting, heading to class or travelling, the Æther Voyager is built to accompany you through the day.
 
-**Features supplied with the copy**
+**Features supplied by owner**
 
 - PU leather construction
 - Padded laptop compartment accommodating laptops up to 13 inches
@@ -85,13 +91,15 @@ These calculations use the owner-stated multipliers only because the Stage 3D br
 
 **Dimensions:** 18" H × 13" L × 6" W.
 
-**Swahili product copy supplied by owner; publication approval not separately stated**
+**Swahili product copy supplied by owner; approved for publication under blanket owner approval (effective 22 November 2026)**
 
-> Imeundwa kwa matumizi ya kila siku, Æther Voyager Backpack inaunganisha nafasi ya kutosha ya kuhifadhi vitu na muundo wa kisasa na wa kuvutia. Imetengenezwa kwa PU leather, ina sehemu nyingi za kuhifadhi vitu, mifuko yenye zipu na muundo wa kamba za mbele unaoongeza mtindo na nafasi ya ziada ya kuhifadhi.
+> Kutana na Æther Voyager Backpack, begi iliyoundwa kuendana na safari zako za kila siku. Imetengenezwa kwa PU leather, ikichanganya nafasi ya kuhifadhi vitu kwa mpangilio na muundo unaofaa kwa kazi, shule, safari na matumizi ya kila siku.
 >
-> Ina sehemu maalum yenye padding ya kuhifadhi laptop zinazofikia ukubwa wa inchi 13, hivyo kuifanya kuwa chaguo bora kwa kazi, shule, safari, shughuli za nje na matumizi ya kila siku.
+> Ikiwa na sehemu nyingi za kuhifadhi vitu, mifuko yenye zipu na sehemu ya mbele yenye kamba za elastic, Voyager hukusaidia kupanga vitu vyako kwa urahisi. Pia ina sehemu ya laptop yenye padding inayoweza kubeba laptop hadi inchi 13, kwa ajili ya kuisaidia kulinda kifaa chako unapokuwa safarini.
+>
+> Iwe unaenda kazini, shuleni au safarini, Æther Voyager imeundwa kuambatana na shughuli zako za kila siku.
 
-**Vipengele supplied with the copy**
+**Vipengele supplied by owner**
 
 - Imetengenezwa kwa PU leather
 - Sehemu yenye padding ya kuhifadhi laptop zinazofikia inchi 13
@@ -100,7 +108,7 @@ These calculations use the owner-stated multipliers only because the Stage 3D br
 - Inapatikana kwa rangi Jungle Green/Black, Gray/Black na Blue/Black
 - Muundo unaofaa kwa wanaume na wanawake
 
-**Vipimo as supplied:** Urefu 18" × Longitudinal 13" × Upana 6". Confirm the intended Swahili term for the middle dimension before publication; the source wording is preserved here.
+Per Stage 3P-1, the approved Swahili product description omits the bag dimensions. The numerical measurements remain in the structured specifications and in the English dimensions line above, unchanged; no translated H/L terminology is added to the Swahili copy.
 
 **Image association — high confidence by filename and visual content.** The image files depict the Voyager-style backpack and their color names align with the owner-supplied variants. Two views are available per named color:
 
@@ -111,7 +119,7 @@ These calculations use the owner-stated multipliers only because the Stage 3D br
 - `Assets/Aether Voyager J BLUE-BLACK.jpeg`
 - `Assets/Aether Voyager J BLUE-BLACK (2).jpeg`
 
-**Pending:** owner review/approval of the supplied English and Swahili copy and product listing; confirmation of the dimension wording (“Longitudinal”); product/variant identifier; confirmation that prices are identical for each color; product-specific market stock arrangement. No image filename identifies a specific primary-image choice.
+**Resolved in Stage 3P-1:** the Swahili product description intentionally omits bag dimensions; the numerical measurements remain unchanged in the structured specification and English dimensions line. No Swahili H/L terminology is supplied. IDs and primary/variant image associations are recorded in Section 5.1. This decision does not publish the product or establish full publication readiness.
 
 ### 4.2 Æther Gravel Backpack
 
@@ -120,21 +128,21 @@ These calculations use the owner-stated multipliers only because the Stage 3D br
 - Category: Backpacks. Material: PU leather. Fulfilment: ready-made.
 - Prices: Kenya KSh 2,700; Uganda UGX 74,000; Tanzania TZS 57,600. Uganda and Tanzania are explicit overrides of the general multipliers.
 - Dimensions: 18" H × 13" L × 6" W.
-- One supplied color: Gray/Black. Stock: 4. Whether this is represented as a product-level configuration or a separate variant remains to be confirmed for the catalogue structure.
+- Configuration: Gray/Black is the only configuration currently available, as owner-confirmed in Stage 3P-1. This describes current availability and does not imply permanent exclusivity. Owner-confirmed physical verification (24 November 2026): Gray/Black — 4 units, currently available for sale. **Total: 4 units.** Stock is shared across markets.
 - Multi-compartment design, multiple zippered compartments, and front bungee storage.
 - Unisex. Intended use: work, school, commuting, travel, outdoor activities, and everyday carry.
 - Padded laptop compartment accommodates laptops up to 13 inches (shared backpack specification confirmed by owner).
-- Customization is handled through separate custom-made requests; this does not define individual product options.
+- Customization requests are accepted separately through discussion and quotation; no specific option or requested change is guaranteed.
 
-**English product copy supplied by owner; publication approval not separately stated**
+**English product copy supplied by owner; approved for publication under blanket owner approval (effective 22 November 2026)**
 
-> Designed for life on the move, the Æther Gravel Backpack brings together practical storage, everyday functionality and a modern look. Crafted from PU leather, it features multiple compartments, zippered storage and a front bungee detail for added convenience.
+> The Æther Gravel Backpack is a rugged everyday backpack made from PU leather, designed to combine practical storage with a versatile style. Whether you're heading to school, work, travelling or going about your daily routine, it's built to carry your essentials with convenience.
 >
-> Its padded laptop compartment accommodates laptops up to 13 inches, making it a practical companion for work, school, commuting, travel and outdoor activities.
+> Featuring multiple compartments, zippered storage and a front bungee section, the Gravel helps you keep your belongings organized. Its padded laptop compartment accommodates laptops up to 13 inches, making it a practical companion for carrying your device on the go.
 >
-> A dependable everyday backpack designed to keep your essentials organised wherever you go.
+> With its functional design and everyday versatility, the Æther Gravel Backpack is ready to accompany you wherever the day takes you.
 
-**Features supplied with the English copy**
+**Features supplied by owner**
 
 - PU leather construction
 - Padded laptop compartment accommodating laptops up to 13 inches
@@ -146,15 +154,15 @@ These calculations use the owner-stated multipliers only because the Stage 3D br
 
 **Dimensions:** 18" H × 13" L × 6" W.
 
-**Swahili product copy supplied by owner; publication approval not separately stated**
+**Swahili product copy supplied by owner; approved for publication under blanket owner approval (effective 22 November 2026)**
 
-> Æther Gravel Backpack imeundwa kwa ajili ya maisha yenye shughuli nyingi, ikichanganya nafasi ya kuhifadhi vitu, matumizi rahisi na muundo wa kisasa. Imetengenezwa kwa PU leather, ina sehemu mbalimbali za kuhifadhi vitu, mifuko yenye zipu na kamba za mbele zinazoongeza nafasi ya kuhifadhi vitu vidogo.
+> Æther Gravel Backpack ni begi la matumizi ya kila siku lililotengenezwa kwa PU leather, likichanganya nafasi ya kuhifadhi vitu kwa mpangilio na muundo unaofaa kwa shughuli mbalimbali. Iwe unaenda shuleni, kazini, safarini au unashughulikia shughuli zako za kila siku, begi hili limeundwa kukusaidia kubeba vitu vyako kwa urahisi.
 >
-> Ina sehemu yenye padding ya kuhifadhi laptop zinazofikia ukubwa wa inchi 13, hivyo kuifanya kuwa rafiki mzuri kwa kazi, shule, safari, shughuli za nje na matumizi ya kila siku.
+> Begi hili lina sehemu nyingi za kuhifadhi vitu, mifuko yenye zipu na sehemu ya mbele yenye kamba za elastic, zinazokusaidia kupanga vitu vyako. Pia lina sehemu ya laptop yenye padding inayoweza kubeba laptop hadi inchi 13, kwa ajili ya kuisaidia kulinda kifaa chako unapokuwa safarini.
 >
-> Ni backpack inayokusaidia kupanga na kubeba vitu vyako muhimu kwa urahisi popote unapoenda.
+> Kwa muundo wake unaozingatia matumizi na urahisi, Æther Gravel Backpack ni begi linalofaa kuambatana na shughuli zako za kila siku.
 
-**Vipengele supplied with the Swahili copy**
+**Vipengele supplied by owner**
 
 - Imetengenezwa kwa PU leather
 - Sehemu yenye padding ya kuhifadhi laptop zinazofikia inchi 13
@@ -171,24 +179,24 @@ These calculations use the owner-stated multipliers only because the Stage 3D br
 - `Assets/Aether Gravel.jpeg`
 - `Assets/Aether Gravel (2).jpeg`
 
-No primary image is assigned; the owner has not designated one.
+`Assets/Aether Gravel.jpeg` is the selected primary image because it clearly shows the complete Gray/Black Gravel Backpack. The second view remains in the same Gray/Black variant gallery. See Section 5.1 for IDs and data-file mapping.
 
-**Pending:** owner review/approval of the supplied English and Swahili copy and product listing; product/variant identifier; stock-market arrangement. The image association is recorded, but this does not mark the product publication-ready.
+**Resolved in Stage 3P-1:** Gray/Black is the only configuration currently available. The existing one-variant record is retained; the UI continues to show a single configuration without a selector. This does not state that Gray/Black is permanently exclusive. The product and configuration IDs and image association are in Section 5.1. This decision does not publish the product or establish full publication readiness.
 
 ### 4.3 Æther Cross-Body Bag
 
 **Confirmed from owner brief**
 
-- Category supplied as “Cross-Body Bags”; the current catalogue taxonomy lists “Crossbody Bags.” Preserve this naming difference for owner confirmation rather than silently normalizing it.
+- Category supplied as “Cross-Body Bags”; use the existing canonical catalogue category label “Crossbody Bags” (the current data/UI key is `crossbody`). This normalizes hyphenation only and does not merge the product with Sling Bags.
 - Material: PU leather. Fulfilment: ready-made.
 - Prices: Kenya KSh 1,800; Uganda UGX 50,600; Tanzania TZS 38,800. Both regional prices are explicit overrides.
 - Dimensions: 13" H × 10" L × 3.5" W.
-- Variants and stock: Gray/Black — 5; Brown/Black — 5. **Total: 10.** No color-specific price differences were supplied; confirm that the stated product price applies equally to both separately stocked color variants.
+- Variants and owner-confirmed physical verification (24 November 2026): Gray/Black — 5 units; Brown/Black — 5 units. Both variants are currently available for sale. **Total: 10 units.** Stock is shared across markets. Both variants inherit the product price unless an explicit approved override is recorded; no variant override is recorded.
 - Dedicated laptop compartment, front flap pocket, and bungee storage.
 - Unisex. Intended use: work, school, commuting, travel, and everyday carry.
-- Customization is handled through separate custom-made requests.
+- Customization requests are accepted separately through discussion and quotation; no specific option or requested change is guaranteed.
 
-**English product copy supplied by owner; publication approval not separately stated**
+**English product copy supplied by owner; approved for publication under blanket owner approval (effective 22 November 2026)**
 
 > Carry your essentials in style with the Æther Cross-Body Bag. Crafted from PU leather, this versatile bag combines a modern design with practical storage, making it a great companion for work, school, commuting and everyday outings.
 >
@@ -205,7 +213,7 @@ No primary image is assigned; the owner has not designated one.
 
 **Dimensions:** 13" H × 10" L × 3.5" W.
 
-**Swahili product copy supplied by owner; publication approval not separately stated**
+**Swahili product copy supplied by owner; approved for publication under blanket owner approval (effective 22 November 2026)**
 
 > Beba vitu vyako muhimu kwa mtindo ukitumia Æther Cross-Body Bag. Imetengenezwa kwa PU leather, bag hii ina muundo wa kisasa unaochanganya mtindo na matumizi rahisi, hivyo kuifanya kuwa chaguo zuri kwa kazi, shule, safari za kila siku na shughuli mbalimbali.
 >
@@ -229,9 +237,9 @@ No primary image is assigned; the owner has not designated one.
 - Brown/Black: `Assets/Aether crosbody brown black.jpeg`
 - Brown/Black: `Assets/Aether crosbody brown black (2).jpeg`
 
-No primary image is assigned; the owner has not designated one. Sling Bag images remain assigned only to the Sling product.
+The Gray/Black full-front view, `Assets/Aether crosbody grey black.jpeg`, is selected as product primary. The Brown/Black full-front view and each colourway's second view are mapped to their matching variants. Sling Bag photos remain assigned only to the Sling product.
 
-**Pending:** owner review/approval of the supplied English and Swahili copy and product listing; identifier; confirmation of common price across colors; category naming and relationship to Sling Bags; market stock arrangement. The image association is recorded, but this does not mark the product publication-ready.
+**Pending:** broader owner-controlled taxonomy choices concerning Sling Bags versus Crossbody Bags remain open for the catalogue, but this product uses the existing `Crossbody Bags` category. Its IDs and primary/colour image mappings are recorded in Section 5.1. This product is not declared publication-ready by this handover.
 
 ### 4.4 Æther Heritage Travel Duffel Bag
 
@@ -239,13 +247,13 @@ No primary image is assigned; the owner has not designated one. Sling Bag images
 
 - Category: Travel Duffel Bags. Material: PU leather.
 - Sizes and dimensions:
-  - Small: 19" L × 11" H × 11" W; Kenya KSh 2,800; Uganda UGX 78,400 calculated; Tanzania TZS 61,600 calculated.
-  - Large: 22" L × 13.5" H × 11.5" W; Kenya KSh 3,500; Uganda UGX 98,000 calculated; Tanzania TZS 77,000 calculated.
+  - Small: 19" L × 11" H × 11" W; Kenya KSh 2,800; Uganda UGX 78,400 calculated and blanket-approved; Tanzania TZS 61,600 calculated and blanket-approved.
+  - Large: 22" L × 13.5" H × 11.5" W; Kenya KSh 3,500; Uganda UGX 98,000 calculated and blanket-approved; Tanzania TZS 77,000 calculated and blanket-approved.
 - The owner clarified that the earlier dimensions first given for the Small bag actually belonged to the Large. The dimensions recorded above are the final supplied dimensions and supersede those earlier dimensions.
 - Intended use: weekend trips and travelling.
-- No stock, color variants, or additional features were supplied. Fulfilment classification was not stated.
+- The owner confirmed that the Small and Large are the same design in different sizes. Owner-confirmed physical verification (24 November 2026): Small — 2 units; Large — 3 units (**total: 5**). Stock is shared across markets. Ready-made availability and customization enquiry eligibility are confirmed.
 
-**English product copy supplied by owner; publication approval not separately stated**
+**English product copy supplied by owner; approved for publication under blanket owner approval (effective 22 November 2026)**
 
 > Travel in style with the Æther Heritage Travel Duffel Bag. Crafted from PU leather, this bag combines a timeless look with practical space for your travel essentials. Designed for weekend getaways, short trips and everyday travel, it offers a stylish way to carry your belongings.
 >
@@ -262,7 +270,7 @@ No primary image is assigned; the owner has not designated one. Sling Bag images
 
 **Large:** 22" L × 13.5" H × 11.5" W
 
-**Swahili product copy supplied by owner; publication approval not separately stated**
+**Swahili product copy supplied by owner; approved for publication under blanket owner approval (effective 22 November 2026)**
 
 > Safiri kwa mtindo ukitumia Æther Heritage Travel Duffel Bag. Imetengenezwa kwa PU leather, bag hii ina muundo wa kuvutia unaochanganya mwonekano wa kipekee na nafasi ya kubeba vitu vyako muhimu wakati wa safari. Inafaa kwa safari za wikendi, safari fupi na matumizi mbalimbali ya kusafiri.
 >
@@ -285,7 +293,7 @@ No primary image is assigned; the owner has not designated one. Sling Bag images
 - `Assets/Aether Heritage Duffel (2).jpeg`
 - `Assets/Aether Heritage Duffel (3).jpeg`
 
-**Pending:** owner review/approval of the supplied English and Swahili copy and product listing; owner mapping of images to Small/Large (if identifiable); fulfilment/current sale status; stock; color/variant status; product identifier; confirmation of calculated regional prices.
+`Assets/Aether Heritage Duffel.jpeg` is selected as the product primary because it shows the complete Duffel. The other two images remain product-family gallery images; available evidence does not distinguish Small from Large. Size-specific stock is physically verified as recorded above, but size-to-image mapping remains unresolved unless stronger evidence becomes available. The size-specific IDs are in Section 5.1. Calculated regional prices are covered by blanket owner approval. This product is not declared publication-ready by this handover.
 
 ### 4.5 Æther Tote Bags
 
@@ -294,9 +302,9 @@ No primary image is assigned; the owner has not designated one. Sling Bag images
 - Category: Tote Bags.
 - Prices: Kenya KSh 1,600; Uganda UGX 44,800; Tanzania TZS 35,200. These are recorded as supplied, without recalculation.
 - A purse is included as a complimentary item. It is not a separately priced product.
-- Material, dimensions, weight, stock, color variants, and additional specifications were not confirmed. Fulfilment/current sale status was not stated.
+- **Material: PU leather, owner-confirmed in Stage 3O for the parent Tote product and all three designs.** No separate material differences are recorded. Dimensions and weight remain unconfirmed. The owner physically verified one unit of each of the three distinct Tote designs on 24 November 2026 (3 total). Stock is shared across markets. The three complimentary purses and shared interior features are recorded below. Current ready-made availability and customization enquiry eligibility are confirmed.
 
-**English product copy supplied by owner; publication approval not separately stated**
+**English product copy supplied by owner; approved for publication under blanket owner approval (effective 22 November 2026)**
 
 > Carry your everyday essentials with effortless style using the Æther Tote Bag. Designed for everyday convenience, this tote offers a simple and versatile way to carry your belongings, whether you're heading out shopping, running errands or going about your daily routine.
 >
@@ -308,7 +316,7 @@ No primary image is assigned; the owner has not designated one. Sling Bag images
 - Includes a complimentary purse
 - Suitable for shopping, errands and everyday use
 
-**Swahili product copy supplied by owner; publication approval not separately stated**
+**Swahili product copy supplied by owner; approved for publication under blanket owner approval (effective 22 November 2026)**
 
 > Beba vitu vyako muhimu vya kila siku kwa mtindo ukitumia Æther Tote Bag. Iliyoundwa kwa ajili ya matumizi ya kila siku, tote bag hii inakupa njia rahisi na ya kuvutia ya kubeba vitu vyako, iwe unaenda kufanya shopping, shughuli mbalimbali au unahitaji bag ya matumizi ya kawaida.
 >
@@ -320,12 +328,85 @@ No primary image is assigned; the owner has not designated one. Sling Bag images
 - Inakuja na purse ya zawadi
 - Inafaa kwa shopping, shughuli mbalimbali na matumizi ya kila siku
 
-**Image association — product family high confidence.** Both files visually depict a Tote-style bag. One also visibly shows a small purse; that visual is consistent with the owner-confirmed complimentary purse. The filenames and images do not establish approved color names or purchasable color variants:
+**Design-specific descriptions and stock — each English and Swahili description approved for publication by the owner, effective 22 November 2026**
+
+#### Design 1 — Æther Red & Black Diagonal Tote Bag
+
+- Diagonal red-and-black design.
+- Complimentary matching red-and-black purse.
+- Owner-confirmed physical verification (24 November 2026): 1 unit.
+
+**English description — approved**
+
+Make a statement with the Æther Red & Black Diagonal Tote Bag, a stylish tote featuring a striking diagonal combination of red and black. Designed to bring bold colour and practicality together, this tote comes with a complimentary matching red-and-black purse for a coordinated look.
+
+Its spacious interior provides room for your everyday essentials, while the padded interior section adds an extra layer of functionality. An internal pocket keeps smaller items such as keys and loose change conveniently organized, and the built-in flask holder gives your bottle its own place inside the bag.
+
+Whether you're heading out for the day, shopping, working or meeting friends, this tote offers a blend of distinctive design and everyday convenience.
+
+**Swahili description — approved**
+
+Jitokeze kwa mtindo ukitumia Æther Red & Black Diagonal Tote Bag, begi lenye muundo wa kipekee unaochanganya rangi nyekundu na nyeusi kwa mpangilio wa diagonal. Limeundwa kuleta pamoja mwonekano wa kuvutia na matumizi ya kila siku, na huja na purse ya zawadi inayolingana na rangi za begi.
+
+Begi hili lina nafasi kubwa ya kubeba vitu vyako muhimu vya kila siku, pamoja na sehemu ya ndani yenye padding kwa matumizi zaidi. Pia lina mfuko mdogo wa ndani wa kuhifadhi vitu kama funguo na chenji, pamoja na sehemu maalum ya kuweka flask ndani ya begi.
+
+Iwe unaenda shopping, kazini, unakutana na marafiki au unashughulikia shughuli zako za kila siku, begi hili linakupa mchanganyiko wa mtindo wa kipekee na urahisi wa matumizi.
+
+#### Design 2 — Æther Black & White African Hut Tote Bag
+
+- Black-and-white design with an African traditional thatched hut motif on a white surface.
+- Complimentary matching black-and-white purse.
+- Owner-confirmed physical verification (24 November 2026): 1 unit.
+
+**English description — approved**
+
+Celebrate a touch of African-inspired artistry with the Æther Black & White African Hut Tote Bag. Featuring a distinctive African traditional thatched hut motif against a white surface, complemented by black detailing, this tote brings a unique artistic character to an everyday accessory. It also comes with a complimentary matching black-and-white purse.
+
+Beyond its distinctive artwork, this tote is designed for everyday functionality. Its spacious interior provides room for your essentials, while the padded interior section offers additional convenience. A small internal pocket helps keep keys, loose change and other smaller belongings together, and an integrated flask holder provides a dedicated space for your bottle.
+
+A distinctive design with practical storage, made to accompany you through your everyday activities.
+
+**Swahili description — approved**
+
+Ongeza mguso wa sanaa yenye msukumo wa utamaduni wa Kiafrika katika mtindo wako kwa kutumia Æther Black & White African Hut Tote Bag. Begi hili lina mchoro wa nyumba ya jadi ya Kiafrika yenye paa la nyasi, ukiwa kwenye sehemu nyeupe na kukamilishwa na rangi nyeusi. Muundo wake wa kipekee unalifanya kuwa begi lenye mwonekano wa kuvutia, na huja na purse ya zawadi inayolingana na rangi za begi.
+
+Mbali na muundo wake wa kisanii, begi hili limeundwa kwa matumizi ya kila siku. Lina nafasi kubwa ya kuhifadhi vitu vyako muhimu, sehemu ya ndani yenye padding, mfuko mdogo wa ndani wa kuweka funguo, chenji na vitu vingine vidogo, pamoja na sehemu maalum ya kuweka flask.
+
+Ni begi linalochanganya muundo wenye utambulisho wa kipekee na matumizi ya vitendo, likiambatana nawe katika shughuli zako za kila siku.
+
+#### Design 3 — Æther Chocolate & Dust Brown Tote Bag
+
+- Chocolate-brown and dust-brown design.
+- Complimentary contemporary brown purse.
+- Owner-confirmed physical verification (24 November 2026): 1 unit.
+
+**English description — approved**
+
+Discover understated elegance with the Æther Chocolate & Dust Brown Tote Bag. Its combination of chocolate brown and dusty brown creates a warm, contemporary look that blends effortlessly with a variety of everyday styles. The tote comes with a complimentary contemporary brown purse to complete the set.
+
+Designed with everyday organization in mind, the bag features a spacious interior for carrying your essentials, along with a padded interior section. A small internal pocket provides a convenient place for keys, loose change and other small items, while the built-in flask holder keeps your bottle neatly accommodated inside.
+
+From everyday errands to work, shopping and casual outings, this brown-toned tote brings practicality and understated style together.
+
+**Swahili description — approved**
+
+Furahia mtindo wa kisasa na wa kuvutia kwa kutumia Æther Chocolate & Dust Brown Tote Bag. Mchanganyiko wa rangi ya chocolate brown na dust brown huipa begi hili mwonekano wa joto, wa kisasa na unaoweza kuendana na mitindo mbalimbali ya mavazi ya kila siku. Begi hili pia huja na purse ya zawadi yenye muundo wa kisasa na rangi ya brown.
+
+Begi hili limeundwa kukusaidia kubeba na kupanga vitu vyako kwa urahisi. Lina nafasi kubwa ya ndani, sehemu yenye padding, mfuko mdogo wa ndani wa kuhifadhi funguo, chenji na vitu vingine vidogo, pamoja na sehemu maalum ya kuweka flask.
+
+Iwe unaenda shopping, kazini, unashughulikia shughuli zako za kila siku au unatembea kwa burudani, begi hili linakupa urahisi wa matumizi pamoja na mtindo wa kisasa usio na kelele.
+
+**Shared interior features for all three designs:** spacious interior; padded interior section; small internal pocket for keys, loose change and other small items; internal flask holder. Each design includes its design-specific complimentary purse listed above.
+
+**Image associations — all three designs visually mapped.** `Aether Tote.jpeg` visibly depicts the Black/White African Hut design and matching purse. `Aether Tote (2).jpeg` visibly depicts the Red/Black Diagonal design and matching purse. The owner-supplied `Assets/choco tote.jpg` visibly depicts the Chocolate/Dust Brown Tote:
 
 - `Assets/Aether Tote.jpeg`
 - `Assets/Aether Tote (2).jpeg`
+- `Assets/choco tote.jpg`
 
-**Pending:** owner review/approval of the supplied English and Swahili copy and product listing; material, dimensions, stock, whether color choices are actual variants, fulfilment/current sale status, identifier, and image-to-option mapping. Do not create a separate product or price for the complimentary purse.
+The Chocolate/Dust Brown image is mapped to its existing variant in `data/catalogue.json`; the two previous mappings are unchanged.
+
+**Resolved in Stage 3O:** the parent Tote material is PU leather for all three designs. Dimensions and weight remain unconfirmed. Preserve the three designs as distinct choices and do not create separate product listings or separate prices for the included purses. This confirmation does not publish the product.
 
 ### 4.6 Æther Vintage Backpack
 
@@ -334,13 +415,13 @@ No primary image is assigned; the owner has not designated one. Sling Bag images
 - Category: Backpacks. Material: PU leather. Fulfilment: ready-made.
 - Prices: Kenya KSh 3,000; Uganda UGX 84,000; Tanzania TZS 66,000 (all supplied by owner).
 - Dimensions: 18" H × 13" L × 6" W.
-- Variants and stock: Grey — 3; Tan/Brown — 2. **Total: 5.** No color-specific price differences were supplied; confirm the stated product price applies equally to both separately stocked colors.
+- Owner-confirmed physical verification by variant (24 November 2026): Grey — 3; Tan/Brown — 2 (**5 total**). Stock is shared across markets. Both variants inherit the product price unless an explicit approved override is recorded; no variant override is recorded.
 - Vintage-inspired textured design; multiple storage pockets; spacious main compartment; front pockets; buckle-style detailing; zippered main compartment; shoulder straps.
 - Padded laptop compartment accommodates laptops up to 13 inches (shared backpack specification confirmed by owner).
 - Intended use: school, work, travel, commuting, and casual outings.
-- Unisex status is not explicitly confirmed. Customization availability is not confirmed for this product.
+- Unisex status is not explicitly confirmed. Customization requests are accepted; specific requested changes remain subject to discussion and quotation.
 
-**English product copy supplied by owner; publication approval not separately stated**
+**English product copy supplied by owner; approved for publication under blanket owner approval (effective 22 November 2026)**
 
 > Bring timeless style to your everyday journeys with the Æther Vintage Backpack. Crafted from PU leather with a vintage-inspired textured finish, this backpack combines classic detailing with practical storage for work, school, commuting, travel and everyday use.
 >
@@ -360,7 +441,7 @@ No primary image is assigned; the owner has not designated one. Sling Bag images
 
 **Dimensions:** 18" H × 13" L × 6" W.
 
-**Swahili product copy supplied by owner; publication approval not separately stated**
+**Swahili product copy supplied by owner; approved for publication under blanket owner approval (effective 22 November 2026)**
 
 > Ongeza mvuto wa mtindo wa zamani kwenye safari zako za kila siku ukitumia Æther Vintage Backpack. Imetengenezwa kwa PU leather yenye muundo wa texture unaoleta mwonekano wa vintage, backpack hii inachanganya mtindo wa kipekee na nafasi ya kuhifadhi vitu kwa matumizi ya kazi, shule, safari na shughuli za kila siku.
 >
@@ -385,22 +466,22 @@ No primary image is assigned; the owner has not designated one. Sling Bag images
 - Grey: `Assets/Gray Aether vintage.png`; `Assets/Gray Aether vintage (2).png`
 - Tan/Brown: `Assets/Tan Brown Aether vintage.jpeg`; `Assets/Tan Brown Aether vintage (2).jpeg`
 
-**Pending:** owner review/approval of the supplied English and Swahili copy and product listing; identifier; unisex status; product-specific customization status; confirmation of common price across both color variants; market stock arrangement.
+**Pending:** unisex status. Grey 3 and Tan/Brown 2 were physically verified by variant on 24 November 2026. IDs and primary/colour image mappings are recorded in Section 5.1. This product is not declared publication-ready by this handover.
 
 ### 4.7 Æther Heritage Leather Sling Bag
 
-**Alternative name supplied:** Æther Vintage Utility Sling. Owner confirmation is needed on which customer-facing name to use.
+**Historical note — superseded by Stage 3O:** Æther Vintage Utility Sling was supplied as an alternative name. The owner has selected Æther Heritage Leather Sling Bag as the final customer-facing name in both languages; the alternative is not selected.
 
 **Confirmed from owner brief**
 
 - Category: Sling Bags. Material: PU leather. Fulfilment: ready-made.
 - Prices: Kenya KSh 1,400; Uganda UGX 39,200; Tanzania TZS 30,800 (all supplied by owner).
-- Variants and stock: Brown — 3; Black — 3. **Total: 6.** No color-specific price differences were supplied; confirm the stated product price applies equally to both separately stocked colors.
+- Owner-confirmed physical verification by variant (24 November 2026): Brown — 3; Black — 3 (**6 total**). Stock is shared across markets. Both variants inherit the product price unless an explicit approved override is recorded; no variant override is recorded.
 - Vintage-inspired textured PU leather; front flap pocket with gold-tone clasp; additional vertical zippered compartment; compact design; adjustable shoulder strap; metallic accents.
 - Intended use: travel, errands, casual outings, and everyday carry.
-- Customization availability is not explicitly confirmed.
+- Customization requests are accepted; specific requested changes remain subject to discussion and quotation.
 
-**English product copy supplied by owner; publication approval not separately stated**
+**English product copy supplied by owner; approved for publication under blanket owner approval (effective 22 November 2026)**
 
 > Add a touch of vintage character to your everyday style with the Æther Heritage Leather Sling Bag. Crafted from PU leather with a textured finish and metallic accents, this compact sling bag combines distinctive style with practical storage for your everyday essentials.
 >
@@ -417,7 +498,7 @@ No primary image is assigned; the owner has not designated one. Sling Bag images
 - Metallic accents
 - Available in Brown and Black
 
-**Swahili product copy supplied by owner; publication approval not separately stated**
+**Swahili product copy supplied by owner; approved for publication under blanket owner approval (effective 22 November 2026)**
 
 > Ongeza mvuto wa mtindo wa vintage kwenye muonekano wako wa kila siku ukitumia Æther Heritage Leather Sling Bag. Imetengenezwa kwa PU leather yenye texture na mapambo ya metallic, sling bag hii ina muundo compact unaochanganya mtindo wa kipekee na nafasi ya kuhifadhi vitu vyako muhimu.
 >
@@ -440,7 +521,7 @@ No primary image is assigned; the owner has not designated one. Sling Bag images
 - Brown: `Assets/Æther Heritage Leather Sling Bag Tan Brown (2).jpeg`
 - Black: `Assets/Æther Heritage Leather Sling Bag black.png`
 
-**Pending:** final customer-facing name; owner review/approval of the supplied English and Swahili copy and product listing; identifier; product-specific customization status; confirmation of common price across both colors; market stock arrangement.
+**Customer-facing name — owner-confirmed in Stage 3O:** `Æther Heritage Leather Sling Bag` in both English and Swahili, with identical wording. The alternative `Æther Vintage Utility Sling` is not selected. Brown 3 and Black 3 were physically verified by variant on 24 November 2026. IDs and primary/colour image mappings are recorded in Section 5.1. This confirmation does not publish the product or establish full publication readiness.
 
 ## 5. Asset audit
 
@@ -450,45 +531,86 @@ All paths below are exact relative paths from the project root. Visual associati
 
 | Product group | Files | Association result |
 | --- | --- | --- |
-| Voyager Backpack | `Assets/Aether Voyager J BLUE-BLACK.jpeg`; `Assets/Aether Voyager J BLUE-BLACK (2).jpeg`; `Assets/Aether Voyager J GREEN-BLACK.jpeg`; `Assets/Aether Voyager J GREEN-BLACK (2).jpeg`; `Assets/Aether Voyager J GREY-BLACK.jpeg`; `Assets/Aether Voyager J GREY-BLACK (2).jpeg` | High confidence; filenames and visible colorways align with owner-supplied Voyager colors. |
-| Gravel Backpack | `Assets/Aether Gravel.jpeg`; `Assets/Aether Gravel (2).jpeg` | High confidence; both visibly show Gray/Black backpacks matching the owner-described Gravel product and colorway. No primary image designated. |
-| Cross-Body Bag | `Assets/Aether crosbody grey black.jpeg`; `Assets/Aether crosbody grey black (2).jpeg`; `Assets/Aether crosbody brown black.jpeg`; `Assets/Aether crosbody brown black (2).jpeg` | High confidence; visible cross-body bag form and Gray/Black and Brown/Black colors align with the owner brief. No primary image designated. |
-| Heritage Duffel | `Assets/Aether Heritage Duffel.jpeg`; `Assets/Aether Heritage Duffel (2).jpeg`; `Assets/Aether Heritage Duffel (3).jpeg` | High confidence for Duffel family; Small/Large assignment uncertain. |
-| Tote Bags | `Assets/Aether Tote.jpeg`; `Assets/Aether Tote (2).jpeg` | High confidence for Tote family; visible color appearance does not confirm variants. |
-| Vintage Backpack | `Assets/Gray Aether vintage.png`; `Assets/Gray Aether vintage (2).png`; `Assets/Tan Brown Aether vintage.jpeg`; `Assets/Tan Brown Aether vintage (2).jpeg` | High confidence; filenames and visible backpack form/color align with the supplied Vintage Backpack variants. |
-| Heritage Leather Sling Bag | `Assets/Æther Heritage Leather Sling Bag Tan Brown.jpeg`; `Assets/Æther Heritage Leather Sling Bag Tan Brown (2).jpeg`; `Assets/Æther Heritage Leather Sling Bag black.png` | High confidence for product and color family. |
-There are **24 product-image files** in these seven identified groups, plus the brand logo `Assets/Æther Stitches Logo.png` (not a product photo). The newly inspected Gravel and Cross-Body candidates match the described products and colors. The Duffel size mapping remains uncertain; no primary image has been assigned to Gravel or Cross-Body.
+| Voyager Backpack | `Assets/Aether Voyager J BLUE-BLACK.jpeg`; `Assets/Aether Voyager J BLUE-BLACK (2).jpeg`; `Assets/Aether Voyager J GREEN-BLACK.jpeg`; `Assets/Aether Voyager J GREEN-BLACK (2).jpeg`; `Assets/Aether Voyager J GREY-BLACK.jpeg`; `Assets/Aether Voyager J GREY-BLACK (2).jpeg` | High confidence; filenames and visible colorways align with owner-supplied Voyager colors. `Assets/Aether Voyager J GREEN-BLACK.jpeg` is the selected product primary; each colour pair is mapped to its matching variant. |
+| Gravel Backpack | `Assets/Aether Gravel.jpeg`; `Assets/Aether Gravel (2).jpeg` | High confidence; both visibly show Gray/Black backpacks matching the owner-described Gravel product and colorway. `Assets/Aether Gravel.jpeg` selected as primary and mapped to Gray/Black. |
+| Cross-Body Bag | `Assets/Aether crosbody grey black.jpeg`; `Assets/Aether crosbody grey black (2).jpeg`; `Assets/Aether crosbody brown black.jpeg`; `Assets/Aether crosbody brown black (2).jpeg` | High confidence; visible cross-body bag form and colors align with owner brief. The Grey/Black pair and Brown/Black pair are mapped to their matching variants; `Assets/Aether crosbody grey black.jpeg` selected as product primary. |
+| Heritage Duffel | `Assets/Aether Heritage Duffel.jpeg`; `Assets/Aether Heritage Duffel (2).jpeg`; `Assets/Aether Heritage Duffel (3).jpeg` | High confidence for Duffel family; `Assets/Aether Heritage Duffel.jpeg` is the selected product primary. Small/Large assignment is not visually supported. |
+| Tote Bags | `Assets/Aether Tote.jpeg`; `Assets/Aether Tote (2).jpeg`; `Assets/choco tote.jpg` | High confidence; Black/White African Hut and Red/Black Diagonal matches remain; `choco tote.jpg` visibly shows the Chocolate/Dust Brown Tote and is mapped to that variant. |
+| Vintage Backpack | `Assets/Gray Aether vintage.png`; `Assets/Gray Aether vintage (2).png`; `Assets/Tan Brown Aether vintage.jpeg`; `Assets/Tan Brown Aether vintage (2).jpeg` | High confidence; filenames and visible backpack form/color align with supplied variants. Grey pair and Tan/Brown pair are mapped to matching variants; `Assets/Gray Aether vintage.png` selected as product primary. |
+| Heritage Leather Sling Bag | `Assets/Æther Heritage Leather Sling Bag Tan Brown.jpeg`; `Assets/Æther Heritage Leather Sling Bag Tan Brown (2).jpeg`; `Assets/Æther Heritage Leather Sling Bag black.png` | High confidence for product and color family. Brown pair and Black image are mapped to matching variants; `Assets/Æther Heritage Leather Sling Bag Tan Brown.jpeg` selected as product primary. |
+There are **25 product-image files** in these seven identified groups, plus the brand logo `Assets/Æther Stitches Logo.png` (not a product photo). Section 5.1 records the stable IDs and data-file mappings. Only the Duffel size-to-image mapping remains unresolved among the supplied product photos.
+
+### 5.1 Stable identifiers and image mappings
+
+The following IDs are stable internal catalogue identifiers and are unique across the seven products and their variants. They use descriptive lowercase, hyphen-separated identifiers; they are not SKUs, future URL slugs, or customer-facing claims. The first product-level image is the selected catalogue primary; variant image lists provide confirmed colour/design galleries. Assigning an ID does not resolve a public product name or customer-selectable-option decision.
+
+| Product | Product ID | Variant IDs |
+| --- | --- | --- |
+| Æther Voyager Backpack | `aether-voyager-backpack` | Jungle Green/Black: `aether-voyager-backpack-jungle-green-black`; Gray/Black: `aether-voyager-backpack-gray-black`; Blue/Black: `aether-voyager-backpack-blue-black` |
+| Æther Gravel Backpack | `aether-gravel-backpack` | Gray/Black recorded configuration: `aether-gravel-backpack-gray-black` |
+| Æther Cross-Body Bag | `aether-cross-body-bag` | Gray/Black: `aether-cross-body-bag-gray-black`; Brown/Black: `aether-cross-body-bag-brown-black` |
+| Æther Heritage Travel Duffel Bag | `aether-heritage-travel-duffel-bag` | Small: `aether-heritage-travel-duffel-bag-small`; Large: `aether-heritage-travel-duffel-bag-large` |
+| Æther Tote Bags | `aether-tote-bags` | Red/Black Diagonal: `aether-tote-red-black-diagonal`; Black/White African Hut: `aether-tote-black-white-african-hut`; Chocolate/Dust Brown: `aether-tote-chocolate-dust-brown` |
+| Æther Vintage Backpack | `aether-vintage-backpack` | Grey: `aether-vintage-backpack-grey`; Tan/Brown: `aether-vintage-backpack-tan-brown` |
+| Æther Heritage Leather Sling Bag | `aether-heritage-sling-bag` | Brown: `aether-heritage-sling-bag-brown`; Black: `aether-heritage-sling-bag-black` |
+
+Image-to-variant mapping recorded in `data/catalogue.json`: Voyager colour pairs map by matching filenames and visible colours; Gravel's two Gray/Black views map to its recorded Gray/Black configuration; Cross-Body's two Gray/Black and two Brown/Black views map to matching variants; Vintage's Grey and Tan/Brown pairs map to matching variants; Sling's two Tan Brown views and one Black view map to Brown and Black variants. Tote images map to Red/Black Diagonal (`Assets/Aether Tote (2).jpeg`), Black/White African Hut (`Assets/Aether Tote.jpeg`), and Chocolate/Dust Brown (`Assets/choco tote.jpg`). Duffel images remain product-level only because visual evidence does not distinguish sizes. The primary images selected above are the first image in each product's ordered image list. For Voyager and multi-colour products, this is a catalogue-card image choice only; it does not make that colour the default or preferred variant.
+
+**Historical note — superseded:** the earlier Stage 3I record said `data/catalogue.json` contained only draft identity, image, and stock information, and that prices, descriptions, names, and availability had not been transferred. Later approved data-preparation stages populated those fields. The current data file contains the seven draft product records, approved market prices, bilingual descriptions and names where resolved, image mappings, stock quantities, and publication/copy approval flags described in this handover. All seven publication statuses remain `draft` and all publication approval flags remain `false`; copy approval does not publish a product.
 
 ## 6. Completeness and unresolved owner decisions
 
-### Still pending for every product
+### Confirmed inventory, pricing, and visibility rules
 
-- English and Swahili customer-facing descriptions. Voyager, Gravel, Cross-Body, Heritage Travel Duffel, Tote, Vintage Backpack, and Heritage Leather Sling copy have been supplied and are recorded in their product sections, pending owner review/approval. Other products' descriptions and translations remain pending; no translations have been created here.
-- Final product publication approval and product identifiers/SKUs where needed.
-- Whether English-only publication may temporarily be allowed (existing specification decision).
-- Intended market availability and stock allocation. The specification's shared stock pool is only a proposal requiring owner approval; this handover does not declare the inventory shared or market-specific.
-- Owner-approved final color/size variant representation and confirmation of common prices across color variants where the supplied product price is not color-specific.
-- Approved primary image choice and variant-image mapping where relevant.
+- Stock is one shared physical pool across Kenya, Uganda, and Tanzania, tracked per variant. Every product has at least one variant record; a single configuration uses one default variant. The market selector does not create or change stock quantities.
+- Product-level market prices are explicit. Variants inherit the parent price unless a deliberate, explicitly approved market-specific override is recorded. No automatic currency conversion is allowed.
+- All 15 current variants have physically verified quantities dated 24 November 2026; see the individual product records. Future unverified variants must remain hidden. Verified stock above zero is available for ready-made display; verified zero is out of stock and cannot be purchased ready-made.
+- The owner manually updates the structured data file after every physical inventory change, including all-channel sales, restocking, damage, loss, removal from sale, and confirmed resaleable returns. No automatic deduction, reservation, or real-time synchronization is claimed.
+- A product is eligible for a selected market when it has an explicitly approved parent price for that market or every sellable, physically verified in-stock variant has an explicitly approved price for that market. The Duffel uses variant-level overrides for Small and Large; no other market's price is substituted.
+- Cards show a fixed price when eligible variants have the same effective selected-market price, or `From [lowest applicable market price]` when they differ. Only physically verified variants with stock above zero contribute. Product-page price follows selected market and variant.
+- Future stock-adjustment history must record product, variant, previous and new quantities, date/time, and reason; it is not part of the initial static catalogue implementation.
+
+### Remaining catalogue readiness issues
+
+- All 15 variants have owner-confirmed physically verified quantities dated 24 November 2026, totaling 42 units. These are one shared stock pool across Kenya, Uganda, and Tanzania. Exact quantities are associated with their recorded variants/designs.
+- All three Tote designs now have visually matched images, including Chocolate/Dust Brown mapped to `Assets/choco tote.jpg`. Duffel image-to-size mapping remains unresolved because the photos do not distinguish Small from Large.
+- The catalogue convention supports a single configuration as one variant and selectable choices as multiple variants; the current UI shows one variant without a selector and a selector when multiple variants exist. There is no explicit default-variant field. Per Stage 3P-1, Gray/Black is the Gravel's only configuration currently available. The single existing variant record is retained; this does not imply permanent exclusivity.
+- Primary images and visually supported colour/design mappings are recorded in Section 5.1. Duffel size mapping remains unsupported.
+- Final product publication readiness remains unestablished. Blanket approval covers existing documented content but does not itself publish products or establish missing information.
+- Stage 3M identified Cross-Body, Heritage Travel Duffel, and Vintage Backpack as product-level candidates, not publication-approved products. Their records remain drafts; no publication authorization was given.
+- Whether English-only publication may temporarily be allowed remains a general policy question for future listings; all seven current products have approved English and Swahili descriptions.
 
 ### Product-specific unresolved items
 
 | Product | Missing or owner decision needed |
 | --- | --- |
-| Voyager Backpack | Owner review/approval of supplied English and Swahili copy and product listing; confirm Swahili dimension wording “Longitudinal”; identifier; confirm same prices for all three colors; market stock arrangement; image order/primary selection. |
-| Gravel Backpack | Owner review/approval of supplied English and Swahili copy and product listing; identifier; confirm whether Gray/Black is a variant; market stock arrangement. Image association is verified; no primary image is designated. |
-| Cross-Body Bag | Owner review/approval of supplied English and Swahili copy and product listing; identifier; confirm same prices for Gray/Black and Brown/Black; market stock arrangement; category spelling and relationship to Sling Bags. Image associations are verified; no primary image is designated. |
-| Heritage Travel Duffel | Owner review/approval of supplied English and Swahili copy and product listing; assign images to Small/Large if possible; identifier; fulfilment and current sale status; stock; color/variant status. Confirm calculated regional prices before use. |
-| Tote Bags | Owner review/approval of supplied English and Swahili copy and product listing; material; dimensions/weight; stock; actual color-variant status; image-to-option mapping; fulfilment/current sale status; identifier. |
-| Vintage Backpack | Owner review/approval of supplied English and Swahili copy and product listing; identifier; unisex status; product-specific customization status; confirm same prices for both colors; market stock arrangement. |
-| Heritage Leather Sling Bag | Choose customer-facing name; owner review/approval of supplied English and Swahili copy and product listing; identifier; product-specific customization status; confirm same prices for both colors; market stock arrangement. |
+| Voyager Backpack | The Swahili description omits bag dimensions per Stage 3P-1; numerical measurements remain unchanged in specifications. IDs and primary/colour mappings are recorded in Section 5.1. All colourway quantities physically verified 24 November 2026. |
+| Gravel Backpack | Gray/Black is the only configuration currently available, as owner-confirmed in Stage 3P-1; this does not imply permanent exclusivity. IDs and primary/image mapping are recorded in Section 5.1. Gray/Black quantity physically verified 24 November 2026. |
+| Cross-Body Bag | Uses the existing `Crossbody Bags` category. The broader Sling/Crossbody taxonomy question is deferred; no taxonomy restructuring is required for this record. IDs and primary/colour mappings are recorded in Section 5.1. Both colourway quantities physically verified 24 November 2026. |
+| Heritage Travel Duffel | Small 2 and Large 3 are physically verified (24 November 2026); size-to-image mapping remains unresolved because the photos do not distinguish the sizes. IDs are recorded in Section 5.1; calculated regional prices are blanket-approved and remain labelled as calculated. |
+| Tote Bags | Material is owner-confirmed as PU leather for the parent product and all three designs. Dimensions/weight remain unconfirmed. All three designs have one physically verified unit each (24 November 2026), and images are mapped in Section 5.1. |
+| Vintage Backpack | Gender classification remains unconfirmed; do not infer it from images. Grey 3 and Tan/Brown 2 physically verified by colour (24 November 2026). IDs and primary/colour mappings are recorded in Section 5.1. |
+| Heritage Leather Sling Bag | The final English and Swahili customer-facing name is owner-confirmed as `Æther Heritage Leather Sling Bag` in both fields. `Æther Vintage Utility Sling` is not selected. Brown 3 and Black 3 were physically verified by colour (24 November 2026); IDs and primary/colour mappings are recorded in Section 5.1. |
+
+Stage 3O resolved the Tote material and Heritage Sling name decisions. Stage 3P-1 resolves the two remaining Stage 3M product-specific decisions: Voyager's Swahili description omits bag dimensions, and Gray/Black is the Gravel's only currently available configuration. Tote dimensions/weight, Duffel size-to-image mapping, Vintage gender classification, and broader taxonomy remain deferred or unconfirmed; they are not represented as newly resolved facts.
 
 ### Decisions relevant across the catalogue
 
-- Category wording: the owner-controlled choices are Handbags versus Purses; Sling Bags versus Crossbody Bags; Men/Women/Kids taxonomy; and Chest Bags taxonomy. The current handover preserves the supplied product/category wording.
-- Confirm the parent/variant price assignment for color options that have separate stock quantities. This handover records one supplied price set per parent and notes where it should apply across those variants, pending confirmation.
-- Confirm the proposed shared stock pool across Kenya, Uganda, and Tanzania, or specify an existing market-specific arrangement.
-- Confirm that ready-made processing remains **3 working days** and custom production remains **7 working days after production begins** before implementation. No transit time is supplied or inferred.
-- No returns, repairs, freight, payment, deposit, warranty, or other policy is added by this catalogue handover.
+- Category wording: Handbags versus Purses, broader Sling Bags versus Crossbody Bags taxonomy, Men/Women/Kids taxonomy, and Chest Bags taxonomy remain owner-controlled and deferred. Preserve the existing `Crossbody Bags` label for the Cross-Body Bag record; no category or taxonomy restructuring is part of this stage.
+- Use product-level market prices inherited by variants unless an explicit, approved variant override exists. No per-colour price confirmation is pending unless an actual override is proposed.
+- Shared stock across Kenya, Uganda, and Tanzania is approved. Variant/design-level physical verification for all 15 variants is recorded for 24 November 2026; the quantities total 42 units.
+- Ready-made processing is **3 working days from full payment confirmation and official processing start**. Custom production is **7 working days from receipt of the 50% deposit and official production start**. Both exclude transit; communicate delays.
+- Delivery is charged separately in Kenya, Uganda, and Tanzania. Doorstep delivery and in-person collection are available for ready-made and customized orders. No fixed transit time is approved; communicate it individually by destination and courier. Collection does not automatically incur delivery charges.
+- Ready-made orders require 100% payment before processing. Custom orders require a 50% deposit before production and the remaining 50% before dispatch, delivery, or collection, unless an explicitly agreed exception applies. Payment milestones are separate from customer-facing enquiry statuses; no provider or payment integration is selected.
+- No returns, repairs, warranty, or other policy is added by this catalogue handover.
+
+### Stage 3G-4 enquiry and fulfilment decisions (future requirements)
+
+All seven products are available ready-made and accept customization requests. Requests are separate from ready-made variants, stock, and displayed prices; they require discussion and quotation and are not immediate orders. Product-page enquiries include the product name, requested changes, multiple reference-image uploads, contact method/details, preferred contact time, country, town/city, and delivery or collection preference. WhatsApp requires a WhatsApp number; email requires an email address; phone discussion requires a phone number and email for acknowledgement.
+
+On successful submission, the intended service displays confirmation and a unique reference and acknowledges via the selected method (email for phone-call preference). Customer status lookup uses the reference number alone and returns only the reference, submission date, current customer-facing status, and brief public progress updates. The exact ten customer-facing statuses are: Enquiry received; Under review; Awaiting customer information; Quotation sent; Awaiting customer decision; Accepted; In production; Ready for collection or dispatch; Completed; Declined or cancelled. Reference-only lookup requires sufficiently unpredictable references and future abuse protections; it must not expose customer details, uploaded images, private discussion, staff notes, or other enquiries.
+
+Enquiry storage/retrieval, durable reference generation, secure lookup, staff management, email/WhatsApp delivery, image storage, payment records, order confirmation, production status, and dispatch/collection records require suitable service infrastructure or an explicitly defined manual process. These are future requirements, not current site capabilities. Future handling must define upload types/limits, validation, access, retention/deletion, and privacy disclosures. Retain enquiry details and reference images only as long as necessary for enquiry handling, accepted orders, and legitimate business records; a defined retention/deletion policy is required before backend implementation. No duration or provider is specified.
 
 ## 7. Future backlog and architectural constraints
 
@@ -497,17 +619,17 @@ These requirements are future work only; nothing in this section is implemented 
 1. Keep `index.html` as the homepage. Each future standalone website page must have its own HTML file; do not place the entire site in `index.html`.
 2. Reuse shared CSS and JavaScript sensibly across pages while keeping page-specific content and behavior understandable.
 3. Build catalogue presentation to accommodate additional products and owner-supplied variants without redesigning the data contract for every addition.
-4. Use the inspected, owner-designated product assets for confirmed associations; confirm any uncertain size/variant mappings before publication and do not assign an unapproved primary image.
+4. Use the inspected image and variant associations recorded in Section 5.1; the Duffel size-to-image association remains unresolved until evidence distinguishes Small from Large.
 5. Defer the homepage Hero redesign. It is a separate future task and is not a prerequisite to documenting this catalogue.
 6. Do not prematurely add a backend, payments, checkout, admin, or inventory service. The current catalogue work remains a static-site stage until a later approved platform decision.
 7. Keep the current site and untracked project work intact. Do not turn this handover into a website change.
 
-## 8. Recommended next implementation stage
+## 8. Current state and next owner decisions
 
-Before building catalogue pages, obtain owner approval for this handover, fill the identified product-image gaps, confirm image/size mapping for the Duffel, decide product names and category questions, and approve English and Swahili descriptions. Confirm price scope across separately stocked color variants and stock-market allocation. Do not interpret pending values as approval.
+All 15 variant/design quantities are physically verified, and the three Tote designs have matching images. Stage 3O confirms PU leather for the parent Tote product and selects `Æther Heritage Leather Sling Bag` for both Sling name fields. Stage 3P-1 confirms that the Swahili Voyager description omits dimensions and Gray/Black is the Gravel's only currently available configuration. The Duffel size-to-image mapping, Tote dimensions/weight, Vintage Backpack gender classification, and broader taxonomy remain deferred or unconfirmed. Stable IDs and supported primary/variant image associations are recorded in Section 5.1. Existing bilingual descriptions and documented catalogue information are blanket-approved effective 22 November 2026; Duffel regional prices are included in that approval while remaining identified as calculated. Do not treat this handover approval as website publication.
 
-After those inputs are approved, the next implementation stage can add a **static catalogue experience** using the current website architecture: a standalone catalogue page (for example, `shop.html`), reusable shared styling and scripts, and product-detail pages as separate HTML files if included in that stage. Keep `index.html` as the homepage and defer its Hero redesign. Do not add checkout, payment, backend, admin, or transactional inventory as part of that static catalogue stage.
+The static catalogue browsing MVP is implemented in the existing website architecture. The Cross-Body Bag, Heritage Travel Duffel, and Vintage Backpack were product-level candidates in the read-only Stage 3M assessment; that assessment did not approve or publish them. The Stage 3M product-specific decisions have since been resolved as recorded above. Obtain explicit product-by-product publication authorization before changing any publication status. Keep `index.html` as the homepage. Checkout, payment, operational contact/enquiry, backend, admin, automatic stock reservation/deduction, and transactional inventory remain future work and are not current capabilities.
 
 ## 9. Scope and review note
 
-This document consolidates the owner-supplied Stage 3D information and records a visual inspection of project assets. No product records have been entered into the website. No code, image, existing document, dependency, or external service was changed. This is an evidence-based handover for owner review, not independent review or final publication approval.
+This document consolidates owner-supplied information, records the visual asset audit, and reconciles the blanket owner approval effective 22 November 2026 with later stock and data confirmations. Seven draft catalogue records exist in `data/catalogue.json`; all seven remain unpublished. Earlier stage notes describing the data file as identity/image/stock-only are historical and superseded. Stage 3N was documentation-only; Stage 3O and Stage 3P-1 subsequently applied the owner-confirmed material, name, description, and configuration decisions. Those confirmations do not authorize publication.
