@@ -3,11 +3,13 @@ const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 
+// The browser script is a single IIFE, so tests extract pure pricing/publication helpers directly.
 const root = path.resolve(__dirname, "..");
 const script = fs.readFileSync(path.join(root, "JS/script.js"), "utf8");
 const catalogue = JSON.parse(fs.readFileSync(path.join(root, "data/catalogue.json"), "utf8"));
 
 function declaration(name) {
+  // Isolate one named function without evaluating the browser-only module wrapper.
   const start = script.indexOf(`  function ${name}(`);
   assert.notEqual(start, -1, `Expected ${name} in JS/script.js`);
   const end = script.indexOf("\n  }", start);
@@ -16,6 +18,7 @@ function declaration(name) {
 }
 
 function pricingFor(market) {
+  // Supply only the selected market to the extracted price helpers.
   const source = [
     declaration("hasApprovedPrice"),
     declaration("isVerifiedStock"),
@@ -46,6 +49,7 @@ function canPublish(product, market) {
   );
 }
 
+// Minimal records keep each pricing test focused on the rule being exercised.
 function minimalProduct(marketPrices, variants) {
   return {
     id: "test-product",
@@ -74,6 +78,7 @@ test("parent-priced products keep passing and require the selected market price"
   assert.equal(canPublish(minimalProduct({ UG: { amount: 39000, approved: true } }, [variant]), "KE"), false);
 });
 
+// Variant overrides are checked per market; the Duffel is the real size-priced catalogue record.
 test("variant-priced products pass only when every sellable variant has the selected-market price", () => {
   const complete = minimalProduct({}, [testVariant("small", 2800), testVariant("large", 3500)]);
   assert.equal(canPublish(complete, "KE"), true);
@@ -123,6 +128,7 @@ test("variant and market change handlers rerender detail pricing without clearin
   assert.match(script, /const price = selectedVariant \? priceFor\(product, selectedVariant\) : null;/);
 });
 
+// This final fixture still includes a draft-status expectation from before local visibility was enabled.
 test("existing parent-priced products retain their effective prices and all catalogue products remain drafts", () => {
   for (const product of catalogue.products) {
     assert.equal(product.publication.status, "draft", product.id);

@@ -1,4 +1,5 @@
 (() => {
+  // Cache the page controls once; the rest of this module updates these nodes in place.
   const marketSelect = document.querySelector("#market-select");
   const languageToggle = document.querySelector(".language-toggle");
   const marketMessage = document.querySelector("#market-message");
@@ -21,6 +22,7 @@
   let catalogueLoadFailed = false;
   let pageScrollState = null;
 
+  // Market codes connect display copy and currency labels to the matching catalogue prices.
   const markets = {
     KE: { currency: "KES", label: "KSh", en: "Kenya", sw: "Kenya" },
     UG: { currency: "UGX", label: "UGX", en: "Uganda", sw: "Uganda" },
@@ -45,6 +47,7 @@
     caps: { en: "caps", sw: "kofia" },
   };
 
+  // Shared content helpers keep language lookup and DOM text assignment consistent.
   function capitalize(value) {
     return value ? value.charAt(0).toUpperCase() + value.slice(1) : "";
   }
@@ -88,6 +91,7 @@
     return element;
   }
 
+  // Publication checks reject incomplete records before they can reach customer-facing cards.
   function hasApprovedPrice(price) {
     return Boolean(price && price.approved === true && Number.isFinite(price.amount) && price.amount >= 0);
   }
@@ -106,6 +110,7 @@
     if (!stock || !Number.isInteger(stock.quantity) || stock.quantity < 0 || !/^\d{4}-\d{2}-\d{2}$/.test(stock.verifiedAt || "")) return false;
     const [year, month, day] = stock.verifiedAt.split("-").map(Number);
     const date = new Date(Date.UTC(year, month - 1, day));
+    // Round-tripping the UTC date also rejects impossible dates such as February 30.
     return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
   }
 
@@ -149,6 +154,7 @@
   function priceFor(product, variant) {
     const override = variant?.priceOverrides?.[selectedMarket];
     if (hasApprovedPrice(override)) return override.amount;
+    // Variant prices inherit the selected market's parent price when no override is approved.
     const parentPrice = product.marketPrices[selectedMarket];
     return hasApprovedPrice(parentPrice) ? parentPrice.amount : null;
   }
@@ -245,6 +251,7 @@
     return image;
   }
 
+  // Rebuild the visible cards after a market, language, or category change.
   function renderCatalogue(category = selectedCategory()) {
     catalogGrid.replaceChildren();
     const listings = visibleProducts(category);
@@ -296,6 +303,7 @@
     return card;
   }
 
+  // Open a single unambiguous published record and start with its first in-stock variant.
   function openProduct(productId) {
     if (!isText(productId)) return;
     const matches = visibleProducts("all").filter((product) => product.id === productId);
@@ -340,6 +348,7 @@
     window.scrollTo(0, scrollY);
   }
 
+  // Build the modal from the selected record so image, price, stock, and labels stay in sync.
   function renderProductDetail() {
     if (!activeProduct) return;
     const product = activeProduct;
@@ -376,6 +385,7 @@
     };
     const setZoomOrigin = (event) => {
       const bounds = mainImage.getBoundingClientRect();
+      // CSS uses these percentages as the zoom origin, keeping magnification under the pointer.
       const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
       const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
       mainImage.style.setProperty("--zoom-x", `${x * 100}%`);
@@ -438,6 +448,7 @@
 
     if (variants.length > 1) {
       const swatchColors = variants.map(variantSwatchColors);
+      // Duffel sizes and any non-colour choices remain native dropdowns.
       const useColorSwatches = swatchColors.every((colors) => colors.length > 0);
       if (useColorSwatches) {
         const fieldset = makeElement("fieldset", "variant-swatch-fieldset");
@@ -460,6 +471,7 @@
           label.append(input, swatch);
           input.addEventListener("change", () => {
             activeVariantId = input.value;
+            // Each colour can have a different gallery; restart at its first mapped image.
             activeImageIndex = 0;
             renderProductDetail();
             productDialog.querySelector(`#${inputId}`)?.focus();
@@ -532,6 +544,7 @@
     marketMessage.dataset.market = selectedMarket;
   }
 
+  // Swap visible copy and accessibility labels without rebuilding the page shell.
   function applyLanguage(nextLanguage) {
     language = nextLanguage;
     document.documentElement.lang = language;
@@ -555,6 +568,7 @@
     if (activeProduct && productDialog.open) renderProductDetail();
   }
 
+  // Keep selected market in memory even when localStorage is unavailable, then refresh all dependent UI.
   marketSelect.addEventListener("change", () => {
     selectedMarket = marketSelect.value;
     try {
@@ -574,6 +588,7 @@
     }
   });
 
+  // Header actions update language, mobile navigation, and the selected catalogue category.
   languageToggle.addEventListener("click", () => applyLanguage(language === "en" ? "sw" : "en"));
 
   menuToggle.addEventListener("click", () => {
@@ -610,6 +625,7 @@
     unlockPageScroll();
   });
 
+  // Load static catalogue data; on failure the empty-state copy explains that listings did not load.
   async function loadCatalogue() {
     try {
       const response = await fetch("data/catalogue.json", { cache: "no-store" });
@@ -623,6 +639,7 @@
     renderCatalogue();
   }
 
+  // Restore a saved market when available, then load product records for the current session.
   let savedMarket = null;
   try {
     savedMarket = localStorage.getItem("aether-market");

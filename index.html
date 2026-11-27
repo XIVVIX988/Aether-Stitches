@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <!-- Page metadata, brand typography, global styles, and the deferred interaction script. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171714">
@@ -13,12 +14,15 @@
   <script src="JS/script.js" defer></script>
 </head>
 <body>
+  <!-- Keyboard users can skip repeated site navigation and go straight to the page content. -->
   <a class="skip-link" href="#main" data-en="Skip to content" data-sw="Ruka hadi kwenye maudhui">Skip to content</a>
+  <!-- Compact brand message and shortcut to delivery and care information. -->
   <div class="announcement">
     <p data-en="Made with intention. Made to be yours." data-sw="Imetengenezwa kwa umakini. Iwe yako. ">Made with intention. Made to be yours.</p>
     <a href="#service" data-en="See delivery and care" data-sw="Tazama usafirishaji na huduma">See delivery and care</a>
   </div>
 
+  <!-- Shared header: brand link, section navigation, market selector, and language toggle. -->
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Æther Stitches home" data-aria-en="Æther Stitches home" data-aria-sw="Ukurasa wa mwanzo wa Æther Stitches">
       <img src="Assets/Æther Stitches Logo.png" alt="" aria-hidden="true">
@@ -42,7 +46,9 @@
     </div>
   </header>
 
+  <!-- All primary destinations are sections on this single homepage. -->
   <main id="main">
+    <!-- Brand introduction with a product photograph and links into the catalogue/custom flow. -->
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="hero-context hero-eyebrow" data-en="Crafted with intention" data-sw="Imetengenezwa kwa umakini">Crafted with intention</p>
@@ -59,18 +65,49 @@
       </div>
     </section>
 
+    <!-- At-a-glance processing, delivery, collection, returns, and repair information. -->
     <section class="service-bar" id="service" aria-label="Delivery and service details" data-aria-en="Delivery and service details" data-aria-sw="Maelezo ya usafirishaji na huduma">
-      <div><span class="service-label" data-en="Ready-made" data-sw="Bidhaa zilizopo">Ready-made</span><strong data-en="3 working days processing" data-sw="Hushughulikiwa ndani ya siku 3 za kazi">3 working days processing</strong></div>
-      <div><span class="service-label" data-en="Delivery" data-sw="Usafirishaji">Delivery</span><strong data-en="Charged separately in all markets" data-sw="Hulipiwa kando katika masoko yote">Charged separately in all markets</strong></div>
-      <div><span class="service-label" data-en="Collection" data-sw="Kuchukua bidhaa">Collection</span><strong data-en="Available by arrangement" data-sw="Hupangwa kibinafsi">Available by arrangement</strong></div>
-      <div><span class="service-label" data-en="Returns & repairs" data-sw="Marejesho na matengenezo">Returns &amp; repairs</span><strong data-en="Return requests may be submitted within 7 calendar days · lifetime repairs subject to conditions" data-sw="Maombi ya kurejesha bidhaa yanaweza kuwasilishwa ndani ya siku 7 za kalenda · matengenezo ya maisha yote kwa masharti">Return requests may be submitted within 7 calendar days · lifetime repairs subject to conditions</strong></div>
+      <div class="service-item">
+        <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5"/><ellipse cx="17.2" cy="6.8" rx="1" ry="2.4" transform="rotate(45 17.2 6.8)"/><path d="M4 20c2-1 3-.5 4-2s2-2 3-2"/></svg></span>
+        <div class="service-text">
+          <span class="service-label" data-en="Ready-made" data-sw="Bidhaa zilizopo">Ready-made</span>
+          <strong data-en="3 working days" data-sw="Siku 3 za kazi">3 working days</strong>
+          <span class="service-detail" data-en="Processing starts after payment is confirmed" data-sw="Maandalizi huanza baada ya malipo kuthibitishwa">Processing starts after payment is confirmed</span>
+        </div>
+      </div>
+      <div class="service-item">
+        <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 10h4l3 3v3.5h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+        <div class="service-text">
+          <span class="service-label" data-en="Delivery" data-sw="Usafirishaji">Delivery</span>
+          <strong data-en="Charged separately" data-sw="Hulipiwa kando">Charged separately</strong>
+          <span class="service-detail" data-en="Kenya, Uganda and Tanzania, by destination" data-sw="Kenya, Uganda na Tanzania, kulingana na eneo">Kenya, Uganda and Tanzania, by destination</span>
+        </div>
+      </div>
+      <div class="service-item">
+        <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 12H4z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+        <div class="service-text">
+          <span class="service-label" data-en="Collection" data-sw="Kuchukua bidhaa">Collection</span>
+          <strong data-en="By arrangement" data-sw="Hupangwa kibinafsi">By arrangement</strong>
+          <span class="service-detail" data-en="Collect in person, with no automatic delivery charge" data-sw="Chukua mwenyewe, bila malipo ya usafirishaji kiotomatiki">Collect in person, with no automatic delivery charge</span>
+        </div>
+      </div>
+      <div class="service-item">
+        <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h11a5 5 0 0 1 0 10h-4"/><path d="M8 5 4 9l4 4"/></svg></span>
+        <div class="service-text">
+          <span class="service-label" data-en="Returns &amp; repairs" data-sw="Marejesho na matengenezo">Returns &amp; repairs</span>
+          <strong data-en="7-day return requests" data-sw="Maombi ya kurejesha ndani ya siku 7">7-day return requests</strong>
+          <span class="service-detail" data-en="Lifetime repairs, subject to conditions" data-sw="Matengenezo ya maisha yote, kwa masharti">Lifetime repairs, subject to conditions</span>
+        </div>
+      </div>
     </section>
 
+    <!-- JavaScript updates this notice when the visitor changes market or language. -->
     <div class="market-notice" role="status" aria-live="polite">
       <span class="market-notice-label" data-en="Your market" data-sw="Soko lako">Your market</span>
       <p id="market-message" data-market-note>Kenya: delivery charged separately · KSh prices · payment options are not connected</p>
     </div>
 
+    <!-- Catalogue shell: category controls and status nodes are filled from catalogue.json. -->
     <section class="section shop-section" id="shop" aria-labelledby="shop-title">
       <div class="section-heading">
         <div><h2 id="shop-title" data-en="Shop bags" data-sw="Nunua mifuko">Shop bags</h2></div>
@@ -95,10 +132,12 @@
       </div>
     </section>
 
+    <!-- The dialog shell is static; JavaScript inserts the selected product's detail content. -->
     <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
       <div id="product-detail-content"></div>
     </dialog>
 
+    <!-- Overview of the custom-order conversation and production sequence. -->
     <section class="custom-section" id="custom" aria-labelledby="custom-title">
       <div class="custom-copy">
         <h2 id="custom-title" data-en="You dream it.<br>We stitch it." data-sw="Unaota.<br>Tunashona.">You dream it.<br>We stitch it.</h2>
@@ -113,6 +152,7 @@
       </div>
     </section>
 
+    <!-- Materials overview shared across custom work and product listings. -->
     <section class="materials-section" aria-labelledby="materials-title">
       <div class="materials-heading"><h2 id="materials-title" data-en="Choose a starting point." data-sw="Chagua pa kuanzia.">Choose a starting point.</h2></div>
       <div class="materials-list">
@@ -124,6 +164,7 @@
       <p class="materials-note" data-en="Available materials and finishes vary by design. Product details will list the materials used." data-sw="Vifaa na miundo hutofautiana kulingana na bidhaa. Maelezo yataonyesha vifaa vilivyotumika.">Available materials and finishes vary by design. Product details will list the materials used.</p>
     </section>
 
+    <!-- Brand story and service commitments. -->
     <section class="story-section" id="story" aria-labelledby="story-title">
       <div class="story-heading"><h2 id="story-title" data-en="More than a purchase.<br>A promise of value." data-sw="Zaidi ya ununuzi.<br>Ahadi ya thamani.">More than a purchase.<br>A promise of value.</h2></div>
       <div class="story-copy"><p data-en="A great product should do more than look good. It should serve its purpose, reflect thoughtful design and offer value worth appreciating. We believe trust is earned through honest communication, careful work and every promise we keep." data-sw="Bidhaa nzuri inapaswa kufanya zaidi ya kupendeza. Inapaswa kutimiza kusudi lake, kuonyesha ubunifu makini na kutoa thamani. Tunaamini uaminifu hupatikana kwa mawasiliano ya kweli, kazi makini na kutimiza ahadi zetu.">A great product should do more than look good. It should serve its purpose, reflect thoughtful design and offer value worth appreciating. We believe trust is earned through honest communication, careful work and every promise we keep.</p>
@@ -131,19 +172,23 @@
       </div>
     </section>
 
+    <!-- After-sales care wording is separate from the main brand story for easy scanning. -->
     <section class="care-band" aria-label="After-sales care" data-aria-en="After-sales care" data-aria-sw="Huduma baada ya mauzo"><div><h2 data-en="A promise that stays with the bag." data-sw="Ahadi inayoendelea pamoja na mkoba.">A promise that stays with the bag.</h2></div><p data-en="Lifetime repairs are available subject to conditions. Damage intentionally inflicted is not covered. Full assessment, shipping and repair terms will be published before launch." data-sw="Matengenezo ya maisha yote yanapatikana kwa masharti. Uharibifu uliofanywa kwa makusudi haujumuishwi. Masharti kamili ya ukaguzi, usafirishaji na matengenezo yatawekwa kabla ya uzinduzi.">Lifetime repairs are available subject to conditions. Damage intentionally inflicted is not covered. Full assessment, shipping and repair terms will be published before launch.</p></section>
 
+    <!-- Invitation for collaborations with aligned creators and brands. -->
     <section class="collab-section" id="collaborate" aria-labelledby="collab-title">
       <div><h2 id="collab-title" data-en="For creators and brands with a shared point of view." data-sw="Kwa wabunifu na chapa zenye mtazamo wa pamoja.">For creators and brands with a shared point of view.</h2></div>
       <div class="collab-copy"><p data-en="We welcome thoughtful collaborations with people and brands who value craft, culture and making things with purpose." data-sw="Tunakaribisha ushirikiano na watu na chapa zinazothamini ufundi, utamaduni na kutengeneza vitu vyenye kusudi.">We welcome thoughtful collaborations with people and brands who value craft, culture and making things with purpose.</p><a class="underlined-link" href="#contact" data-en="Talk about a collaboration" data-sw="Zungumzia ushirikiano">Talk about a collaboration</a></div>
     </section>
 
+    <!-- Contact destination currently explains that enquiry channels are not connected. -->
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title" data-en="Your idea deserves a good stitch." data-sw="Wazo lako linastahili kushonwa vizuri.">Your idea deserves a good stitch.</h2>
       <p data-en="Customization requests are discussed and quoted separately. Enquiry forms and direct contact details are not connected on this preview yet." data-sw="Maombi ya ubinafsishaji hujadiliwa na kupewa bei kando. Fomu za maombi na mawasiliano ya moja kwa moja bado hayajaunganishwa kwenye ukurasa huu wa majaribio.">Customization requests are discussed and quoted separately. Enquiry forms and direct contact details are not connected on this preview yet.</p>
     </section>
   </main>
 
+  <!-- Footer repeats the main in-page destinations and the brand/location signature. -->
   <footer class="site-footer">
     <a class="footer-brand" href="#home"><img src="Assets/Æther Stitches Logo.png" alt="" aria-hidden="true"><span>ÆTHER STITCHES<small data-en="You dream it, we stitch it." data-sw="Unaota, tunashona.">You dream it, we stitch it.</small></span></a>
     <nav aria-label="Footer navigation" data-aria-en="Footer navigation" data-aria-sw="Menyu ya chini"><a href="#shop" data-en="Shop bags" data-sw="Nunua mifuko">Shop bags</a><a href="#custom" data-en="Custom made" data-sw="Utengenezaji maalum">Custom made</a><a href="#story" data-en="Our story" data-sw="Kuhusu sisi">Our story</a><a href="#collaborate" data-en="Collaborate" data-sw="Shirikiana nasi">Collaborate</a><a href="#service" data-en="Delivery & care" data-sw="Usafirishaji na huduma">Delivery &amp; care</a></nav>

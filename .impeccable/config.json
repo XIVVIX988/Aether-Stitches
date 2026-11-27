@@ -36,6 +36,24 @@
         ],
         "createdAt": "2026-11-18T00:58:04.986Z",
         "reason": "User confirmed off-white as a core brand color, paired with black and logo gold"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-27T17:54:05.457Z",
+        "reason": "Agent: the single emphasized word in the restrained serif hero supports the site's editorial, handcrafted leather-goods presentation alongside product photography"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-27T17:54:10.445Z",
+        "reason": "Agent: this is plain editorial kicker text with a divider, not a pill; its 'Crafted with intention' wording is specific to the handmade leather-goods brand"
       }
     ]
   }
