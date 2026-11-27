@@ -184,6 +184,37 @@
       : `${variant.stock.quantity} inapatikana`;
   }
 
+  function variantSwatchColors(variant) {
+    const label = variant?.label?.en?.toLowerCase() || "";
+    const palette = [
+      ["jungle green", "#315343"],
+      ["dust brown", "#76513c"],
+      ["chocolate", "#65402d"],
+      ["gray", "#8b8b85"],
+      ["grey", "#8b8b85"],
+      ["brown", "#80543d"],
+      ["black", "#171717"],
+      ["blue", "#315b83"],
+      ["red", "#9b3434"],
+      ["white", "#fffdf8"],
+      ["tan", "#b58a5d"],
+    ];
+    return palette
+      .filter(([name]) => new RegExp(`(^|[^a-z])${name}([^a-z]|$)`).test(label))
+      .map(([, color]) => color)
+      .filter((color, index, colors) => colors.indexOf(color) === index);
+  }
+
+  function swatchBackground(colors) {
+    if (colors.length === 1) return colors[0];
+    const stops = colors.map((color, index) => {
+      const start = (index / colors.length) * 100;
+      const end = ((index + 1) / colors.length) * 100;
+      return `${color} ${start}% ${end}%`;
+    });
+    return `conic-gradient(${stops.join(", ")})`;
+  }
+
   function allVariantsVerified(product) {
     return product.variants.every((variant) => isVerifiedStock(variant.stock));
   }
@@ -282,7 +313,6 @@
     if (pageScrollState) return;
 
     const bodyStyle = document.body.style;
-    const rootStyle = document.documentElement.style;
     pageScrollState = {
       scrollY: window.scrollY,
       body: {
@@ -291,9 +321,7 @@
         left: bodyStyle.left,
         right: bodyStyle.right,
         width: bodyStyle.width,
-        overflow: bodyStyle.overflow,
       },
-      rootOverflow: rootStyle.overflow,
     };
 
     bodyStyle.position = "fixed";
@@ -301,16 +329,13 @@
     bodyStyle.left = "0";
     bodyStyle.right = "0";
     bodyStyle.width = "100%";
-    bodyStyle.overflow = "hidden";
-    rootStyle.overflow = "hidden";
   }
 
   function unlockPageScroll() {
     if (!pageScrollState) return;
 
-    const { scrollY, body, rootOverflow } = pageScrollState;
+    const { scrollY, body } = pageScrollState;
     Object.assign(document.body.style, body);
-    document.documentElement.style.overflow = rootOverflow;
     pageScrollState = null;
     window.scrollTo(0, scrollY);
   }
@@ -333,6 +358,8 @@
     topbar.append(backButton, closeButton);
 
     const layout = makeElement("div", "product-detail-layout");
+    layout.tabIndex = 0;
+    layout.setAttribute("aria-label", language === "en" ? "Product details" : "Maelezo ya bidhaa");
     const gallery = makeElement("div", "product-gallery");
     const galleryImages = selectedVariant?.images?.length ? selectedVariant.images : product.images;
     const mainImage = makeElement("button", "product-gallery-main");
@@ -410,22 +437,59 @@
     details.querySelector(".product-detail-title").id = "product-dialog-title";
 
     if (variants.length > 1) {
-      const label = makeElement("label", "variant-label", language === "en" ? "Choose a colour or size" : "Chagua rangi au ukubwa");
-      const select = makeElement("select", "variant-select");
-      select.id = "product-variant-select";
-      label.htmlFor = select.id;
-      for (const variant of variants) {
-        const option = makeElement("option", "", `${localized(variant.label)} — ${stockLabel(variant)}`);
-        option.value = variant.id;
-        option.selected = variant.id === activeVariantId;
-        select.append(option);
+      const swatchColors = variants.map(variantSwatchColors);
+      const useColorSwatches = swatchColors.every((colors) => colors.length > 0);
+      if (useColorSwatches) {
+        const fieldset = makeElement("fieldset", "variant-swatch-fieldset");
+        fieldset.append(makeElement("legend", "variant-label", language === "en" ? "Choose a colour" : "Chagua rangi"));
+        const swatches = makeElement("div", "variant-swatches");
+        variants.forEach((variant, index) => {
+          const inputId = `product-variant-${index}`;
+          const label = makeElement("label", "variant-swatch-option");
+          const input = makeElement("input", "variant-swatch-input");
+          input.type = "radio";
+          input.name = "product-variant";
+          input.id = inputId;
+          input.value = variant.id;
+          input.checked = variant.id === activeVariantId;
+          input.setAttribute("aria-label", `${localized(variant.label)}, ${stockLabel(variant)}`);
+          const swatch = makeElement("span", "variant-swatch");
+          swatch.setAttribute("aria-hidden", "true");
+          swatch.style.background = swatchBackground(swatchColors[index]);
+          label.htmlFor = inputId;
+          label.append(input, swatch);
+          input.addEventListener("change", () => {
+            activeVariantId = input.value;
+            activeImageIndex = 0;
+            renderProductDetail();
+            productDialog.querySelector(`#${inputId}`)?.focus();
+          });
+          swatches.append(label);
+        });
+        const selectedLabel = variants.find((variant) => variant.id === activeVariantId);
+        const selectedName = selectedLabel ? localized(selectedLabel.label) : "";
+        const selectedCopy = language === "en" ? `Selected colour: ${selectedName}` : `Rangi iliyochaguliwa: ${selectedName}`;
+        fieldset.append(swatches, makeElement("p", "variant-selected-name", selectedCopy));
+        details.append(fieldset);
+      } else {
+        const label = makeElement("label", "variant-label", language === "en" ? "Choose a colour or size" : "Chagua rangi au ukubwa");
+        const select = makeElement("select", "variant-select");
+        select.id = "product-variant-select";
+        label.htmlFor = select.id;
+        for (const variant of variants) {
+          const option = makeElement("option", "", `${localized(variant.label)} — ${stockLabel(variant)}`);
+          option.value = variant.id;
+          option.selected = variant.id === activeVariantId;
+          select.append(option);
+        }
+        select.addEventListener("change", () => {
+          activeVariantId = select.value;
+          activeImageIndex = 0;
+          renderProductDetail();
+          productDialog.querySelector("#product-variant-select")?.focus();
+        });
+        details.append(label, select);
       }
-      select.addEventListener("change", () => {
-        activeVariantId = select.value;
-        renderProductDetail();
-        productDialog.querySelector("#product-variant-select")?.focus();
-      });
-      details.append(label, select);
     } else if (variants.length === 1) {
       details.append(makeElement("p", "product-variant-single", localized(variants[0].label)));
     }

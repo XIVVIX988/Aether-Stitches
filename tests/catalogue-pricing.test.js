@@ -117,7 +117,8 @@ test("missing selected-market prices do not fall back to another market", () => 
 });
 
 test("variant and market change handlers rerender detail pricing without clearing the selected variant", () => {
-  assert.match(script, /select\.addEventListener\("change", \(\) => \{\s*activeVariantId = select\.value;\s*renderProductDetail\(\);/);
+  assert.match(script, /input\.addEventListener\("change", \(\) => \{\s*activeVariantId = input\.value;\s*activeImageIndex = 0;\s*renderProductDetail\(\);/);
+  assert.match(script, /select\.addEventListener\("change", \(\) => \{\s*activeVariantId = select\.value;\s*activeImageIndex = 0;\s*renderProductDetail\(\);/);
   assert.match(script, /marketSelect\.addEventListener\("change", \(\) => \{\s*selectedMarket = marketSelect\.value;[\s\S]*?if \(activeProduct && productDialog\.open\) \{[\s\S]*?renderProductDetail\(\);/);
   assert.match(script, /const price = selectedVariant \? priceFor\(product, selectedVariant\) : null;/);
 });
