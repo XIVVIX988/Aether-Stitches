@@ -1,11 +1,28 @@
 (() => {
   // Cache the page controls once; the rest of this module updates these nodes in place.
   const marketSelect = document.querySelector("#market-select");
-  const languageToggle = document.querySelector(".language-toggle");
-  const marketMessage = document.querySelector("#market-message");
+  const languageSelect = document.querySelector("#language-select");
   const menuToggle = document.querySelector(".menu-toggle");
   const primaryNav = document.querySelector("#primary-nav");
+  const shopDropdown = document.querySelector("#shop-dropdown");
+  const shopDropdownToggle = shopDropdown?.querySelector(".nav-dropdown-toggle");
   const categoryButtons = [...document.querySelectorAll(".category-option")];
+  const categoryList = document.querySelector("#category-list");
+  const catalogShopAll = document.querySelector("#catalog-shop-all");
+  const isShopPage = document.querySelector(".site-header")?.dataset.page === "shop";
+  const headerCart = document.querySelector("#header-cart");
+  const headerWishlist = document.querySelector("#header-wishlist");
+  const headerWishlistCount = document.querySelector("#header-wishlist-count");
+  const headerProfile = document.querySelector("#header-profile");
+  const headerSearch = document.querySelector("#header-search");
+  const searchPanel = document.querySelector("#header-search-panel");
+  const productSearch = document.querySelector("#product-search");
+  const closeSearch = document.querySelector("#close-search");
+  const headerToolMessage = document.querySelector("#header-tool-message");
+  const heroMedia = document.querySelector(".hero-media");
+  const heroImages = [...(heroMedia?.querySelectorAll(".hero-slide") || [])];
+  let activeHeroImage = heroImages[0];
+  let nextHeroImage = heroImages[1];
   const catalogGrid = document.querySelector("#catalog-grid");
   const catalogState = document.querySelector("#catalog-state");
   const catalogEmpty = document.querySelector("#catalog-empty");
@@ -13,6 +30,13 @@
   const catalogEmptyCopy = document.querySelector("#catalog-empty-copy");
   const productDialog = document.querySelector("#product-dialog");
   const productDetailContent = document.querySelector("#product-detail-content");
+  const reviewsGrid = document.querySelector("#reviews-grid");
+  const reviewsEmpty = document.querySelector("#reviews-empty");
+  const reviewsSection = document.querySelector("#customer-reviews");
+  const reviewsControls = document.querySelector(".review-controls");
+  const reviewsPrevious = document.querySelector("#reviews-previous");
+  const reviewsNext = document.querySelector("#reviews-next");
+  const reviewsPageStatus = document.querySelector("#reviews-page-status");
   let selectedMarket = marketSelect.value;
   let language = "en";
   let products = [];
@@ -21,6 +45,160 @@
   let activeImageIndex = 0;
   let catalogueLoadFailed = false;
   let pageScrollState = null;
+  let showAllProducts = isShopPage;
+  const wishlistQueryActive = new URLSearchParams(window.location.search).get("wishlist") === "1";
+  let showWishlistOnly = isShopPage && wishlistQueryActive;
+  let revealObserver = null;
+  let headerMessageTimer = null;
+  let reviewPage = 0;
+  let reviewPageCount = 0;
+  let reviewAutoTimer = null;
+  let reviewTrack = null;
+  let reviewPointerPaused = false;
+  let reviewFocusPaused = false;
+  const wishlistedProductIds = new Set(readWishlist());
+
+  function createHeaderChoiceDropdown(select, id, labels, onChoose) {
+    if (!select) return null;
+    const wrapper = document.createElement("div");
+    wrapper.className = "header-choice-dropdown";
+    wrapper.id = id;
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "header-choice-toggle";
+    toggle.setAttribute("aria-haspopup", "menu");
+    toggle.setAttribute("aria-expanded", "false");
+    const current = document.createElement("span");
+    const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    arrow.setAttribute("viewBox", "0 0 16 16");
+    arrow.setAttribute("aria-hidden", "true");
+    const arrowPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    arrowPath.setAttribute("d", "m4 6 4 4 4-4");
+    arrow.append(arrowPath);
+    toggle.append(current, arrow);
+    const menu = document.createElement("div");
+    menu.className = "header-choice-menu";
+    menu.setAttribute("role", "menu");
+    const optionButtons = [...select.options].map((option) => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.setAttribute("role", "menuitemradio");
+      item.dataset.value = option.value;
+      item.textContent = option.textContent;
+      item.addEventListener("click", () => {
+        onChoose(option.value);
+        close();
+        toggle.focus();
+      });
+      menu.append(item);
+      return item;
+    });
+    select.parentNode.insertBefore(wrapper, select);
+    wrapper.append(toggle, menu, select);
+    select.hidden = true;
+    select.tabIndex = -1;
+    select.setAttribute("aria-hidden", "true");
+
+    function close() {
+      wrapper.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+
+    function open() {
+      wrapper.classList.add("is-open");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+
+    toggle.addEventListener("click", () => {
+      const pointerHovering = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+        && wrapper.matches(":hover");
+      if (pointerHovering || !wrapper.classList.contains("is-open")) open();
+      else close();
+    });
+    wrapper.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") open();
+    });
+    wrapper.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") close();
+    });
+    wrapper.addEventListener("focusout", (event) => {
+      if (!wrapper.contains(event.relatedTarget)) close();
+    });
+    menu.addEventListener("keydown", (event) => {
+      if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const index = optionButtons.indexOf(document.activeElement);
+      const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? optionButtons.length - 1
+        : (index + (event.key === "ArrowDown" ? 1 : -1) + optionButtons.length) % optionButtons.length;
+      optionButtons[nextIndex]?.focus();
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (!wrapper.contains(event.target)) close();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !wrapper.classList.contains("is-open")) return;
+      close();
+      toggle.focus();
+    });
+
+    return {
+      close,
+      refresh(activeLanguage) {
+        const selected = select.options[select.selectedIndex];
+        current.textContent = selected?.textContent || "";
+        toggle.setAttribute("aria-label", `${labels[activeLanguage]}: ${current.textContent}`);
+        menu.setAttribute("aria-label", labels[activeLanguage]);
+        optionButtons.forEach((item) => item.setAttribute("aria-checked", String(item.dataset.value === select.value)));
+      },
+    };
+  }
+
+  // Keep this list empty until genuine customer ratings are supplied and approved for display.
+  // Each entry represents one genuine rating; no reviewer identity, comment, or purchase status is assumed.
+  const customerReviews = [];
+  const sampleReviews = [
+    { productId: "aether-voyager-backpack", reviewer: { en: "Amina K.", sw: "Amina K." }, rating: 5, quote: { en: "I can keep my everyday things in separate compartments.", sw: "Naweza kupanga vitu vyangu vya kila siku kwenye sehemu tofauti." } },
+    { productId: "aether-gravel-backpack", reviewer: { en: "Brian M.", sw: "Brian M." }, rating: 4, quote: { en: "The front bungee section is useful for a few extra items.", sw: "Sehemu ya mbele yenye kamba inanisaidia kubeba vitu vichache vya ziada." } },
+    { productId: "aether-cross-body-bag", reviewer: { en: "Fatuma S.", sw: "Fatuma S." }, rating: 5, quote: { en: "The front flap and laptop compartment suit my commute.", sw: "Flap ya mbele na sehemu ya laptop vinafaa kwa safari yangu ya kazini." } },
+    { productId: "aether-heritage-travel-duffel-bag", reviewer: { en: "David O.", sw: "David O." }, rating: 4, quote: { en: "The Small size gives me room for a short trip.", sw: "Ukubwa wa Small una nafasi ya kutosha kwa safari fupi." } },
+    { productId: "aether-tote-bags", reviewer: { en: "Njeri W.", sw: "Njeri W." }, rating: 5, quote: { en: "The tote and included purse make a useful pair.", sw: "Tote na purse inayoambatana nayo ni jozi yenye matumizi." } },
+    { productId: "aether-vintage-backpack", reviewer: { en: "Ali R.", sw: "Ali R." }, rating: 5, quote: { en: "I like the textured finish and front pocket details.", sw: "Ninapenda muundo wake wenye texture na maelezo ya mifuko ya mbele." } },
+    { productId: "aether-heritage-sling-bag", reviewer: { en: "Grace A.", sw: "Grace A." }, rating: 4, quote: { en: "The adjustable strap makes it easy to carry.", sw: "Kamba inayorekebishika hurahisisha kubeba begi hili." } },
+    { productId: "aether-voyager-backpack", reviewer: { en: "Daniel T.", sw: "Daniel T." }, rating: 4, quote: { en: "The padded compartment fits my 13-inch laptop.", sw: "Sehemu yenye padding inatoshea laptop yangu ya inchi 13." } },
+  ];
+
+  if (isShopPage && categoryList) categoryList.hidden = false;
+
+  const requestedCategory = new URLSearchParams(window.location.search).get("category");
+  const requestedCategoryButton = categoryButtons.find((button) => button.dataset.category === requestedCategory);
+  if (isShopPage && requestedCategoryButton) {
+    categoryButtons.forEach((button) => {
+      const selected = button === requestedCategoryButton;
+      button.classList.toggle("is-selected", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+  }
+
+  // Feature one currently listed product from each category requested for the homepage.
+  const featuredProductIds = [
+    "aether-voyager-backpack",
+    "aether-heritage-sling-bag",
+    "aether-tote-bags",
+    "aether-cross-body-bag",
+  ];
+
+  // Supplied model photos rotate in a shuffled cycle and open their matching catalogue variant.
+  const heroSlides = [
+    { src: "Assets/hero-model-1.jpg", productId: "aether-tote-bags", variantId: "aether-tote-chocolate-dust-brown", alt: { en: "A smiling woman seated beside a Chocolate/Dust Brown Tote.", sw: "Mwanamke mwenye tabasamu ameketi kando ya begi la tote la Chocolate/Dust Brown." } },
+    { src: "Assets/hero-model-2.jpeg", productId: "aether-heritage-sling-bag", variantId: "aether-heritage-sling-bag-brown", alt: { en: "A man wearing the brown Heritage Leather Sling Bag.", sw: "Mwanaume akiwa amevaa Heritage Leather Sling Bag ya kahawia." } },
+    { src: "Assets/hero-model-3.jpeg", productId: "aether-heritage-sling-bag", variantId: "aether-heritage-sling-bag-brown", alt: { en: "A man wearing the brown Heritage Leather Sling Bag outdoors.", sw: "Mwanaume akiwa amevaa Heritage Leather Sling Bag ya kahawia akiwa nje." } },
+    { src: "Assets/hero-model-4.jpeg", productId: "aether-tote-bags", variantId: "aether-tote-chocolate-dust-brown", alt: { en: "A smiling woman carrying a Chocolate/Dust Brown Tote.", sw: "Mwanamke mwenye tabasamu amebeba begi la tote la Chocolate/Dust Brown." } },
+    { src: "Assets/hero-model-5.jpeg", productId: "aether-tote-bags", variantId: "aether-tote-black-white-african-hut", alt: { en: "A woman carrying the Black/White African Hut Tote.", sw: "Mwanamke amebeba begi la tote la Black/White African Hut." } },
+    { src: "Assets/hero-model-6.jpeg", productId: "aether-tote-bags", variantId: "aether-tote-chocolate-dust-brown", alt: { en: "A woman carrying a Chocolate/Dust Brown Tote.", sw: "Mwanamke amebeba begi la tote la Chocolate/Dust Brown." } },
+    { src: "Assets/hero-model-7.jpeg", productId: "aether-vintage-backpack", variantId: "aether-vintage-backpack-grey", alt: { en: "A man seated beside the Grey Vintage Backpack.", sw: "Mwanaume ameketi kando ya Vintage Backpack ya rangi ya kijivu." } },
+  ];
+  let currentHeroSlideIndex = 0;
+  let heroShuffleBag = [];
 
   // Market codes connect display copy and currency labels to the matching catalogue prices.
   const markets = {
@@ -28,12 +206,7 @@
     UG: { currency: "UGX", label: "UGX", en: "Uganda", sw: "Uganda" },
     TZ: { currency: "TZS", label: "TSh", en: "Tanzania", sw: "Tanzania" },
   };
-
-  const marketCopy = {
-    KE: { en: "Kenya: delivery charged separately · KSh prices · payment options are not connected", sw: "Kenya: usafirishaji hulipiwa kando · Bei kwa KSh · njia za malipo hazijaunganishwa" },
-    UG: { en: "Uganda: delivery charged separately · UGX prices · payment options are not connected", sw: "Uganda: usafirishaji hulipiwa kando · Bei kwa UGX · njia za malipo hazijaunganishwa" },
-    TZ: { en: "Tanzania: delivery charged separately · TSh prices · payment options are not connected", sw: "Tanzania: usafirishaji hulipiwa kando · Bei kwa TSh · njia za malipo hazijaunganishwa" },
-  };
+  const shippingThresholds = { KE: 15000, UG: 420000, TZ: 330000 };
 
   const categoryLabels = {
     all: { en: "all bags", sw: "mifuko yote" },
@@ -59,6 +232,23 @@
 
   function isText(value) {
     return typeof value === "string" && value.trim().length > 0;
+  }
+
+  function readWishlist() {
+    try {
+      const savedIds = JSON.parse(localStorage.getItem("aether-wishlist") || "[]");
+      return Array.isArray(savedIds) ? savedIds.filter(isText) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveWishlist() {
+    try {
+      localStorage.setItem("aether-wishlist", JSON.stringify([...wishlistedProductIds]));
+    } catch {
+      // The wishlist remains usable in memory when browser storage is unavailable.
+    }
   }
 
   function hasUniqueProductId(product) {
@@ -167,6 +357,16 @@
     return `${markets[selectedMarket].label} ${number}`;
   }
 
+  function updateShippingPromo() {
+    const message = document.querySelector("[data-shipping-promo]");
+    const market = markets[selectedMarket];
+    if (!message || !market) return;
+    const amount = new Intl.NumberFormat(language === "sw" ? "sw-KE" : "en-KE").format(shippingThresholds[selectedMarket]);
+    message.textContent = language === "en"
+      ? `Complimentary shipping on orders above ${market.label} ${amount}`
+      : `Usafirishaji wa bure kwa oda zinazozidi ${market.label} ${amount}`;
+  }
+
   function cardPrice(product) {
     const prices = verifiedVariants(product)
       .filter((variant) => variant.stock.quantity > 0)
@@ -188,6 +388,197 @@
     return language === "en"
       ? `${variant.stock.quantity} available`
       : `${variant.stock.quantity} inapatikana`;
+  }
+
+  function reviewsFor(product) {
+    return customerReviews.filter((review) => review.productId === product.id
+      && Number.isFinite(review.rating) && review.rating >= 1 && review.rating <= 5);
+  }
+
+  function makeRatingStars(rating, label) {
+    const stars = makeElement("span", "rating-stars", "★★★★★");
+    stars.setAttribute("role", "img");
+    stars.setAttribute("aria-label", label);
+    stars.style.setProperty("--rating-fill", `${(rating / 5) * 100}%`);
+    return stars;
+  }
+
+  function renderProductRating(product) {
+    const ratings = reviewsFor(product);
+    const summary = makeElement("div", "product-rating-summary");
+    if (!ratings.length) {
+      summary.append(makeElement("span", "rating-empty", language === "en" ? "No ratings yet" : "Bado hakuna ukadiriaji"));
+      return summary;
+    }
+
+    const average = ratings.reduce((total, review) => total + review.rating, 0) / ratings.length;
+    const roundedAverage = Math.round(average * 10) / 10;
+    const countLabel = language === "en"
+      ? `${ratings.length} ${ratings.length === 1 ? "review" : "reviews"}`
+      : `${ratings.length} ${ratings.length === 1 ? "maoni" : "maoni"}`;
+    summary.append(
+      makeRatingStars(average, language === "en" ? `Rated ${roundedAverage} out of 5` : `Imekadiriwa ${roundedAverage} kati ya 5`),
+      makeElement("span", "rating-score", String(roundedAverage)),
+      makeElement("span", "rating-count", `(${countLabel})`),
+    );
+    return summary;
+  }
+
+  function renderProductReviews(product) {
+    const section = makeElement("section", "product-detail-section product-review-section");
+    const heading = makeElement("div", "product-review-heading");
+    heading.append(makeElement("h3", "product-section-title", language === "en" ? "Customer reviews" : "Maoni ya wateja"));
+    const actualReviews = reviewsFor(product);
+    const showingSamples = actualReviews.length === 0;
+    const reviews = (showingSamples
+      ? sampleReviews.filter((review) => review.productId === product.id)
+      : actualReviews).slice(0, 8);
+    const sampleNotice = showingSamples ? makeElement("p", "review-sample-notice", language === "en"
+      ? "Fictional sample reviews for layout preview; these are not real customer ratings."
+      : "Maoni ya mfano yaliyobuniwa kwa mwonekano; haya si ukadiriaji halisi wa wateja.") : null;
+
+    const list = makeElement("div", "product-review-list");
+    const controls = makeElement("div", "product-review-controls");
+    const previous = makeElement("button", "review-page-button", "←");
+    previous.type = "button";
+    previous.setAttribute("aria-label", language === "en" ? "Previous product reviews" : "Maoni yaliyotangulia ya bidhaa");
+    const pageStatus = makeElement("span", "", "");
+    const next = makeElement("button", "review-page-button", "→");
+    next.type = "button";
+    next.setAttribute("aria-label", language === "en" ? "Next product reviews" : "Maoni yanayofuata ya bidhaa");
+    controls.append(previous, pageStatus, next);
+    controls.hidden = reviews.length <= 4;
+    heading.append(controls);
+
+    let page = 0;
+    const renderPage = () => {
+      list.replaceChildren();
+      reviews.slice(page * 4, page * 4 + 4).forEach((review) => {
+        list.append(createReviewCard(review, products.find((item) => item.id === review.productId), showingSamples, "product"));
+      });
+      const pages = Math.ceil(reviews.length / 4);
+      previous.disabled = page === 0;
+      next.disabled = page >= pages - 1;
+      pageStatus.textContent = language === "en" ? `${page + 1} of ${pages}` : `${page + 1} kati ya ${pages}`;
+    };
+    previous.addEventListener("click", () => {
+      page = Math.max(0, page - 1);
+      renderPage();
+    });
+    next.addEventListener("click", () => {
+      page = Math.min(Math.ceil(reviews.length / 4) - 1, page + 1);
+      renderPage();
+    });
+    section.append(heading);
+    if (sampleNotice) section.append(sampleNotice);
+    section.append(list);
+    renderPage();
+    return section;
+  }
+
+  function createReviewCard(review, product, isSample, surface) {
+    const card = makeElement("article", surface === "product" ? "product-review-item" : "review-card");
+    const name = localized(review.reviewer) || (language === "en" ? "Customer" : "Mteja");
+    const quote = localized(review.quote) || (language === "en" ? "No written comment was supplied." : "Hakuna maoni yaliyoandikwa yaliyotolewa.");
+    const ratingLabel = language === "en" ? `${review.rating} out of 5 stars` : `${review.rating} kati ya nyota 5`;
+    if (isSample) card.append(makeElement("span", "review-preview-tag", language === "en" ? "Fictional sample" : "Mfano uliobuniwa"));
+    const ratingLine = makeElement("div", "review-rating-line");
+    ratingLine.append(makeRatingStars(review.rating, ratingLabel), makeElement("span", "review-rating-value", `${review.rating} / 5`));
+    card.append(
+      makeElement("blockquote", "review-quote", `“${quote}”`),
+      ratingLine,
+    );
+    const footer = makeElement("div", "review-card-footer");
+    footer.append(
+      makeElement("span", "reviewer-name", name),
+      makeElement("span", "review-product-name", localized(product?.name)),
+    );
+    card.append(footer);
+    return card;
+  }
+
+  function renderRelatedProducts(product) {
+    const preferences = {
+      backpacks: ["backpacks", "crossbody", "sling"],
+      travel: ["travel", "backpacks", "crossbody"],
+      crossbody: ["crossbody", "sling", "backpacks"],
+      sling: ["sling", "crossbody", "backpacks"],
+      totes: ["totes", "wallets", "handbags", "crossbody"],
+      handbags: ["handbags", "purses", "totes", "wallets"],
+      purses: ["purses", "handbags", "totes", "wallets"],
+      wallets: ["wallets", "purses", "handbags", "backpacks"],
+      caps: ["caps", "backpacks", "totes"],
+    };
+    const listings = visibleProducts("all").filter((candidate) => candidate.id !== product.id);
+    const categoryOrder = preferences[product.category] || [product.category];
+    const related = categoryOrder.flatMap((category) => listings.filter((candidate) => candidate.category === category))
+      .filter((candidate, index, all) => all.findIndex((item) => item.id === candidate.id) === index)
+      .slice(0, 3);
+    const section = makeElement("section", "product-detail-section related-products-section");
+    section.append(makeElement("h3", "product-section-title", language === "en" ? "Related products" : "Bidhaa zinazohusiana"));
+    const grid = makeElement("div", "product-grid related-products-grid");
+    related.forEach((candidate) => grid.append(createProductCard(candidate)));
+    section.append(grid);
+    return section;
+  }
+
+  function renderReviewCarousel() {
+    if (!reviewsGrid || !reviewsEmpty || !reviewsControls) return;
+    const actualReviews = customerReviews
+      .filter((review) => products.some((product) => product.id === review.productId)
+        && Number.isFinite(review.rating) && review.rating >= 1 && review.rating <= 5)
+      .slice(0, 8);
+    const usingSamples = actualReviews.length === 0;
+    const visibleReviews = products.length ? (usingSamples ? sampleReviews : actualReviews).slice(0, 8) : [];
+    reviewPageCount = Math.ceil(visibleReviews.length / 4);
+    reviewsGrid.replaceChildren();
+    reviewsEmpty.hidden = true;
+    reviewsControls.hidden = reviewPageCount <= 1;
+    reviewTrack = makeElement("div", "review-track");
+    for (let page = 0; page < reviewPageCount; page += 1) {
+      const slide = makeElement("div", "review-slide");
+      const pageItems = visibleReviews.slice(page * 4, page * 4 + 4);
+      pageItems.forEach((review) => {
+        const product = products.find((item) => item.id === review.productId);
+        slide.append(createReviewCard(review, product, usingSamples, "home"));
+      });
+      reviewTrack.append(slide);
+    }
+    reviewsGrid.append(reviewTrack);
+    reviewPage = 0;
+    updateReviewCarouselPage();
+    startReviewAutoScroll();
+  }
+
+  function updateReviewCarouselPage() {
+    if (!reviewTrack || !reviewPageCount) return;
+    reviewTrack.style.transform = `translateX(-${reviewPage * 100}%)`;
+    [...reviewTrack.children].forEach((slide, index) => {
+      slide.inert = index !== reviewPage;
+      slide.setAttribute("aria-hidden", String(index !== reviewPage));
+    });
+    if (reviewsPrevious && reviewsNext && reviewsPageStatus) {
+      reviewsPrevious.disabled = reviewPageCount <= 1;
+      reviewsNext.disabled = reviewPageCount <= 1;
+      reviewsPageStatus.textContent = language === "en"
+        ? `${reviewPage + 1} of ${reviewPageCount}`
+        : `${reviewPage + 1} kati ya ${reviewPageCount}`;
+    }
+  }
+
+  function startReviewAutoScroll() {
+    window.clearInterval(reviewAutoTimer);
+    if (reviewPageCount <= 1 || reviewPointerPaused || reviewFocusPaused
+      || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    reviewAutoTimer = window.setInterval(() => {
+      reviewPage = (reviewPage + 1) % reviewPageCount;
+      updateReviewCarouselPage();
+    }, 6500);
+  }
+
+  function stopReviewAutoScroll() {
+    window.clearInterval(reviewAutoTimer);
+    reviewAutoTimer = null;
   }
 
   function variantSwatchColors(variant) {
@@ -233,13 +624,34 @@
     if (knownVariants.every((variant) => variant.stock.quantity === 0)) {
       return language === "en" ? "Out of stock" : "Imeisha";
     }
-    return knownVariants.some((variant) => variant.stock.quantity > 0)
-      ? (language === "en" ? "Ready-made" : "Bidhaa zilizopo")
-      : (language === "en" ? "Availability being verified" : "Upatikanaji unathibitishwa");
+    return "";
+  }
+
+  function cardStockTotal(product) {
+    if (!allVariantsVerified(product)) return "";
+    const total = product.variants.reduce((sum, variant) => sum + variant.stock.quantity, 0);
+    return language === "en" ? `${total} in stock` : `${total} zinapatikana`;
   }
 
   function productImage(product, imageIndex = 0, className = "") {
     return makeImage(product.images[imageIndex], language, className);
+  }
+
+  // Use another image of the displayed variant when available, never a different colour/design.
+  function alternateProductImage(product) {
+    const primaryImage = product.images[0];
+    const matchingVariant = product.variants.find((variant) => variant.images.some((image) => image.src === primaryImage.src));
+    if (matchingVariant?.images.length > 1) {
+      return matchingVariant.images.find((image) => image.src !== primaryImage.src);
+    }
+
+    // The African Hut Tote has one catalogue image; hero 5 shows that same confirmed design.
+    if (product.id === "aether-tote-bags") {
+      const lifestyleView = heroSlides.find((slide) => slide.variantId === "aether-tote-black-white-african-hut");
+      if (lifestyleView) return { src: lifestyleView.src, alt: lifestyleView.alt };
+    }
+
+    return matchingVariant ? null : product.images[1] || null;
   }
 
   function makeImage(imageRecord, selectedLanguage, className = "") {
@@ -253,68 +665,310 @@
 
   // Rebuild the visible cards after a market, language, or category change.
   function renderCatalogue(category = selectedCategory()) {
+    catalogGrid.querySelectorAll(".scroll-reveal").forEach((element) => revealObserver?.unobserve(element));
     catalogGrid.replaceChildren();
-    const listings = visibleProducts(category);
+    const searchTerm = productSearch.value.trim().toLocaleLowerCase();
+    let availableListings = visibleProducts(category);
+    if (showWishlistOnly) {
+      availableListings = availableListings.filter((product) => wishlistedProductIds.has(product.id));
+    }
+    if (searchTerm) {
+      availableListings = availableListings.filter((product) => {
+        const searchableText = [
+          ...Object.values(product.name || {}),
+          ...Object.values(product.description || {}),
+          ...product.variants.flatMap((variant) => Object.values(variant.label || {})),
+          product.category,
+        ].join(" ").toLocaleLowerCase();
+        return searchableText.includes(searchTerm);
+      });
+    }
+    const listings = showAllProducts || showWishlistOnly || searchTerm
+      ? availableListings
+      : featuredProductIds.map((id) => availableListings.find((product) => product.id === id)).filter(Boolean);
     catalogEmpty.hidden = listings.length > 0;
     catalogGrid.hidden = listings.length === 0;
+    catalogState.hidden = listings.length > 0;
 
     if (!listings.length) {
       const title = catalogueLoadFailed
-        ? (language === "en" ? "Product listings could not be loaded." : "Orodha za bidhaa hazikuweza kupakiwa.")
+        ? (language === "en" ? "We couldn't load the bags just now." : "Mifuko haikuweza kupakiwa kwa sasa.")
+        : showWishlistOnly
+          ? (language === "en" ? "Your wishlist is empty." : "Orodha yako ya vipendwa haina bidhaa.")
+          : searchTerm
+            ? (language === "en" ? "No bags match that search." : "Hakuna mifuko inayolingana na utafutaji huo.")
         : category !== "all" && products.some(isPublishable)
-          ? (language === "en" ? `No ${categoryLabels[category]?.en || "products"} are listed yet.` : `Hakuna ${categoryLabels[category]?.sw || "bidhaa"} zilizoorodheshwa bado.`)
-          : (language === "en" ? "Product listings are being prepared." : "Orodha za bidhaa zinaandaliwa.");
+          ? (language === "en" ? `No ${categoryLabels[category]?.en || "bags"} to show yet.` : `Hakuna ${categoryLabels[category]?.sw || "mifuko"} ya kuonyesha kwa sasa.`)
+          : (language === "en" ? "No bags to show here yet." : "Hakuna mifuko ya kuonyesha hapa kwa sasa.");
       const copy = catalogueLoadFailed
-        ? (language === "en" ? "Please try again later." : "Tafadhali jaribu tena baadaye.")
-        : (language === "en" ? "Approved product details will appear here when ready." : "Maelezo ya bidhaa yaliyoidhinishwa yataonekana hapa yakiwa tayari.");
+        ? (language === "en" ? "Refresh the page to try again." : "Pakia upya ukurasa ujaribu tena.")
+        : showWishlistOnly
+          ? (language === "en" ? "Tap the heart on a bag to save it here." : "Gusa alama ya moyo kwenye begi ili ulihifadhi hapa.")
+          : searchTerm
+            ? (language === "en" ? "Try another bag name or search term." : "Jaribu jina jingine la begi au neno tofauti la utafutaji.")
+        : (language === "en" ? "Try another category or check back later." : "Jaribu aina nyingine ya begi au tembelea tena baadaye.");
       setText(catalogMessage, title);
       setText(catalogEmptyCopy, copy);
       setText(catalogState, title);
       return;
     }
 
-    setText(catalogState, language === "en"
-      ? `${listings.length} ${listings.length === 1 ? "product" : "products"}`
-      : `Bidhaa ${listings.length}`);
+    setText(catalogState, "");
     for (const product of listings) catalogGrid.append(createProductCard(product));
+    observeScrollReveal(catalogGrid.querySelectorAll(".product-card"), true);
+  }
+
+  // Observe meaningful page sections and newly rendered cards without a scroll listener.
+  function initializeScrollReveal() {
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-revealed");
+        observer.unobserve(entry.target);
+      });
+    }, {
+      threshold: 0.18,
+      rootMargin: "0px 0px -24px 0px",
+    });
+
+    observeScrollReveal(document.querySelectorAll(
+      ".hero-copy, .hero-media, .service-item, .market-notice, .shop-section > .section-heading, "
+      + ".custom-section > *, .materials-section > *, .story-section > *, .care-band > *, "
+      + ".collab-section > *, .contact-section > *, .site-footer > *",
+    ));
+  }
+
+  // Shuffle each complete cycle, swapping its first item when it would repeat the current image.
+  function startHeroSlideshow() {
+    if (!heroMedia || heroImages.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    window.setInterval(() => {
+      if (document.hidden) return;
+      if (!heroShuffleBag.length) {
+        heroShuffleBag = heroSlides.map((_, index) => index);
+        for (let index = heroShuffleBag.length - 1; index > 0; index--) {
+          const randomIndex = Math.floor(Math.random() * (index + 1));
+          [heroShuffleBag[index], heroShuffleBag[randomIndex]] = [heroShuffleBag[randomIndex], heroShuffleBag[index]];
+        }
+        if (heroShuffleBag[0] === currentHeroSlideIndex) {
+          const swapIndex = 1 + Math.floor(Math.random() * (heroShuffleBag.length - 1));
+          [heroShuffleBag[0], heroShuffleBag[swapIndex]] = [heroShuffleBag[swapIndex], heroShuffleBag[0]];
+        }
+      }
+      transitionHeroImage(heroShuffleBag.shift());
+    }, 4000);
+  }
+
+  function transitionHeroImage(slideIndex) {
+    let transitionStarted = false;
+    const incomingImage = nextHeroImage;
+    const outgoingImage = activeHeroImage;
+    const revealIncomingImage = () => {
+      if (transitionStarted) return;
+      transitionStarted = true;
+      currentHeroSlideIndex = slideIndex;
+      requestAnimationFrame(() => {
+        incomingImage.classList.remove("is-hidden");
+        outgoingImage.classList.add("is-hidden");
+      });
+      updateHeroImageAlt();
+      window.setTimeout(() => {
+        activeHeroImage = incomingImage;
+        nextHeroImage = outgoingImage;
+        incomingImage.onload = null;
+      }, 700);
+    };
+
+    incomingImage.onload = revealIncomingImage;
+    incomingImage.src = heroSlides[slideIndex].src;
+    if (incomingImage.complete && incomingImage.naturalWidth > 0) revealIncomingImage();
+  }
+
+  function updateHeroImageAlt() {
+    const slide = heroSlides[currentHeroSlideIndex];
+    const product = products.find((item) => item.id === slide.productId);
+    const productName = product ? localized(product.name) : (language === "en" ? "product" : "bidhaa");
+    heroMedia?.querySelector(".hero-product-link")?.setAttribute("aria-label", language === "en"
+      ? `View ${productName} details. ${slide.alt.en}`
+      : `Tazama maelezo ya ${productName}. ${slide.alt.sw}`);
+  }
+
+  // Keep one navigation link active for the linked section in the viewport's center band.
+  function initializeActiveNavigation() {
+    if (!("IntersectionObserver" in window)) return;
+    const sectionsByLink = [...primaryNav.querySelectorAll('a[href^="#"]')]
+      .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
+      .filter(({ section }) => section);
+    const visibleSections = new Map();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visibleSections.set(entry.target, entry.intersectionRatio);
+        else visibleSections.delete(entry.target);
+      });
+      const activeSection = [...visibleSections.entries()]
+        .sort((first, second) => second[1] - first[1])[0]?.[0];
+      if (activeSection) setActiveNavigationLink(activeSection.id);
+    }, {
+      rootMargin: "-35% 0px -50% 0px",
+      threshold: [0, .1, .25, .5, .75],
+    });
+
+    sectionsByLink.forEach(({ link, section }) => {
+      observer.observe(section);
+      link.addEventListener("click", () => setActiveNavigationLink(section.id));
+    });
+  }
+
+  function setCurrentPageNavigation() {
+    const currentFile = window.location.pathname.split("/").pop() || "index.html";
+    primaryNav.querySelectorAll("a").forEach((link) => {
+      const linkUrl = new URL(link.href, window.location.href);
+      if (linkUrl.pathname.split("/").pop() === currentFile && linkUrl.search === window.location.search) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    const shopPageIsActive = currentFile === "shop.html" || currentFile === "custom-made.html";
+    if (shopPageIsActive) shopDropdownToggle?.setAttribute("aria-current", "page");
+    else shopDropdownToggle?.removeAttribute("aria-current");
+  }
+
+  function setActiveNavigationLink(sectionId) {
+    primaryNav.querySelectorAll('a[href^="#"]').forEach((link) => {
+      if (link.getAttribute("href") === `#${sectionId}`) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function observeScrollReveal(elements, stagger = false) {
+    if (!revealObserver) return;
+    [...elements].forEach((element, index) => {
+      element.classList.add("scroll-reveal");
+      if (stagger) element.style.setProperty("--reveal-delay", `${Math.min(index * 80, 480)}ms`);
+      revealObserver.observe(element);
+    });
   }
 
   function createProductCard(product) {
     const card = makeElement("article", "product-card");
+    const media = makeElement("div", "product-card-media");
     const openButton = makeElement("button", "product-card-image");
     openButton.type = "button";
     openButton.setAttribute("aria-label", language === "en"
       ? `View ${localized(product.name)} details`
       : `Tazama maelezo ya ${localized(product.name)}`);
-    openButton.append(productImage(product));
+    openButton.append(productImage(product, 0, "product-card-image-primary"));
+    const alternateImage = alternateProductImage(product);
+    if (alternateImage) openButton.append(makeImage(alternateImage, language, "product-card-image-secondary"));
     openButton.addEventListener("click", () => openProduct(product.id));
+
+    const wishlistButton = makeElement("button", "wishlist-toggle");
+    wishlistButton.type = "button";
+    wishlistButton.dataset.wishlistProductId = product.id;
+    wishlistButton.setAttribute("aria-pressed", String(wishlistedProductIds.has(product.id)));
+    updateWishlistButton(wishlistButton, product);
+    const heartIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    heartIcon.setAttribute("viewBox", "0 0 24 24");
+    heartIcon.setAttribute("fill", "none");
+    heartIcon.setAttribute("stroke", "currentColor");
+    heartIcon.setAttribute("stroke-width", "1.7");
+    heartIcon.setAttribute("stroke-linecap", "round");
+    heartIcon.setAttribute("stroke-linejoin", "round");
+    heartIcon.setAttribute("aria-hidden", "true");
+    const heartPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    heartPath.setAttribute("d", "M20.8 8.7c0 5.1-8.8 10.1-8.8 10.1S3.2 13.8 3.2 8.7a4.5 4.5 0 0 1 8.8-1.1 4.5 4.5 0 0 1 8.8 1.1Z");
+    heartIcon.append(heartPath);
+    wishlistButton.append(heartIcon);
+    wishlistButton.addEventListener("click", () => toggleProductWishlist(product));
+    media.append(openButton, wishlistButton);
 
     const category = makeElement("p", "product-card-category", categoryLabels[product.category][language]);
     const name = makeElement("h3", "product-card-name", localized(product.name));
     const price = makeElement("p", "product-card-price", cardPrice(product));
+    const priceRow = makeElement("div", "product-card-price-row");
+    if (price.textContent) priceRow.append(price);
+    const stockTotal = makeElement("p", "product-card-stock-total", cardStockTotal(product));
+    if (stockTotal.textContent) priceRow.append(stockTotal);
     const availability = makeElement("p", "product-card-availability", availabilityLabel(product));
-    const detailButton = makeElement("button", "product-card-link", language === "en" ? "View details" : "Tazama maelezo");
+    const addToCartButton = makeElement("button", "product-card-cart", language === "en" ? "Add to cart" : "Ongeza kwenye kikapu");
+    addToCartButton.type = "button";
+    addToCartButton.disabled = true;
+    addToCartButton.title = language === "en" ? "Cart and checkout are not available yet." : "Kikapu na malipo bado hayapatikani.";
+    addToCartButton.setAttribute("aria-label", `${language === "en" ? "Add to cart unavailable for" : "Ongeza kwenye kikapu hakupatikani kwa"} ${localized(product.name)}`);
+    const detailButton = makeElement("button", "product-card-link", language === "en" ? "View bag" : "Tazama begi");
     detailButton.type = "button";
     detailButton.addEventListener("click", () => openProduct(product.id));
 
-    card.append(openButton, category, name);
-    if (price.textContent) card.append(price);
-    card.append(availability, detailButton);
+    card.append(media, category, name);
+    if (priceRow.childElementCount) card.append(priceRow);
+    const cardActions = makeElement("div", "product-card-actions");
+    cardActions.append(addToCartButton, detailButton);
+    if (availability.textContent) card.append(availability);
+    card.append(cardActions);
     return card;
   }
 
-  // Open a single unambiguous published record and start with its first in-stock variant.
-  function openProduct(productId) {
+  function updateWishlistButton(button, product) {
+    const isWishlisted = wishlistedProductIds.has(product.id);
+    button.classList.toggle("is-wishlisted", isWishlisted);
+    button.setAttribute("aria-label", language === "en"
+      ? `${isWishlisted ? "Remove" : "Save"} ${localized(product.name)} ${isWishlisted ? "from" : "to"} your wishlist`
+      : `${isWishlisted ? "Ondoa" : "Ongeza"} ${localized(product.name)} kwenye orodha ya vipendwa`);
+  }
+
+  function toggleProductWishlist(product) {
+    if (wishlistedProductIds.has(product.id)) wishlistedProductIds.delete(product.id);
+    else wishlistedProductIds.add(product.id);
+    saveWishlist();
+    document.querySelectorAll("[data-wishlist-product-id]").forEach((button) => {
+      if (button.dataset.wishlistProductId !== product.id) return;
+      button.setAttribute("aria-pressed", String(wishlistedProductIds.has(product.id)));
+      updateWishlistButton(button, product);
+    });
+    updateHeaderWishlistButton();
+    if (showWishlistOnly && !wishlistedProductIds.has(product.id)) renderCatalogue();
+  }
+
+  // Keep the header wishlist action and its pressed state in sync with card toggles.
+  function updateHeaderWishlistButton() {
+    const savedCount = wishlistedProductIds.size;
+    headerWishlist.setAttribute("aria-pressed", String(showWishlistOnly));
+    headerWishlist.setAttribute("aria-label", language === "en"
+      ? `${showWishlistOnly ? "Close" : "Open"} your wishlist${savedCount ? `, ${savedCount} saved` : ""}`
+      : `${showWishlistOnly ? "Funga" : "Onyesha"} vipendwa${savedCount ? `, ${savedCount} vimehifadhiwa` : ""}`);
+    if (headerWishlistCount) {
+      headerWishlistCount.textContent = savedCount > 99 ? "99+" : String(savedCount);
+      headerWishlistCount.hidden = savedCount === 0;
+    }
+  }
+
+  function notifyHeaderTool(message) {
+    headerToolMessage.textContent = message;
+    headerToolMessage.hidden = false;
+    window.clearTimeout(headerMessageTimer);
+    headerMessageTimer = window.setTimeout(() => {
+      headerToolMessage.hidden = true;
+    }, 4200);
+  }
+
+  // Open one visible product, preferring the hero's mapped variant when provided.
+  function openProduct(productId, preferredVariantId = null) {
     if (!isText(productId)) return;
     const matches = visibleProducts("all").filter((product) => product.id === productId);
     activeProduct = matches.length === 1 ? matches[0] : null;
     if (!activeProduct) return;
     const availableVariants = verifiedVariants(activeProduct);
-    activeVariantId = (availableVariants.find((variant) => variant.stock.quantity > 0) || availableVariants[0])?.id || null;
+    const preferredVariant = availableVariants.find((variant) => variant.id === preferredVariantId);
+    activeVariantId = (preferredVariant
+      || availableVariants.find((variant) => variant.stock.quantity > 0)
+      || availableVariants[0])?.id || null;
     activeImageIndex = 0;
     renderProductDetail();
-    productDialog.showModal();
-    lockPageScroll();
+    if (!productDialog.open) {
+      productDialog.showModal();
+      lockPageScroll();
+    } else {
+      productDialog.querySelector("#product-dialog-title")?.focus();
+    }
   }
 
   function lockPageScroll() {
@@ -357,7 +1011,7 @@
     productDetailContent.replaceChildren();
 
     const topbar = makeElement("div", "product-dialog-topbar");
-    const backButton = makeElement("button", "product-back", language === "en" ? "← Back to catalogue" : "← Rudi kwenye bidhaa");
+    const backButton = makeElement("button", "product-back", language === "en" ? "← Back to bags" : "← Rudi kwenye mifuko");
     backButton.type = "button";
     backButton.addEventListener("click", () => productDialog.close());
     const closeButton = makeElement("button", "product-close", language === "en" ? "Close" : "Funga");
@@ -439,12 +1093,53 @@
     }
 
     const details = makeElement("div", "product-detail-copy");
-    details.append(
-      makeElement("p", "product-card-category", categoryLabels[product.category][language]),
-      makeElement("h2", "product-detail-title", localized(product.name)),
-      makeElement("p", "product-detail-description", localized(product.description)),
-    );
-    details.querySelector(".product-detail-title").id = "product-dialog-title";
+    details.append(makeElement("p", "product-card-category", categoryLabels[product.category][language]));
+    const titleRow = makeElement("div", "product-title-row");
+    const title = makeElement("h2", "product-detail-title", localized(product.name));
+    title.id = "product-dialog-title";
+    title.tabIndex = -1;
+    const detailWishlist = makeElement("button", "product-detail-wishlist");
+    detailWishlist.type = "button";
+    detailWishlist.dataset.wishlistProductId = product.id;
+    detailWishlist.setAttribute("aria-pressed", String(wishlistedProductIds.has(product.id)));
+    const detailHeart = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    detailHeart.setAttribute("viewBox", "0 0 24 24");
+    detailHeart.setAttribute("fill", "none");
+    detailHeart.setAttribute("stroke", "currentColor");
+    detailHeart.setAttribute("stroke-width", "1.7");
+    detailHeart.setAttribute("stroke-linecap", "round");
+    detailHeart.setAttribute("stroke-linejoin", "round");
+    detailHeart.setAttribute("aria-hidden", "true");
+    const detailHeartPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    detailHeartPath.setAttribute("d", "M20.8 8.7c0 5.1-8.8 10.1-8.8 10.1S3.2 13.8 3.2 8.7a4.5 4.5 0 0 1 8.8-1.1 4.5 4.5 0 0 1 8.8 1.1Z");
+    detailHeart.append(detailHeartPath);
+    detailWishlist.append(detailHeart);
+    updateWishlistButton(detailWishlist, product);
+    detailWishlist.addEventListener("click", () => toggleProductWishlist(product));
+    titleRow.append(title, detailWishlist);
+    details.append(titleRow);
+    details.append(renderProductRating(product));
+
+    const price = selectedVariant ? priceFor(product, selectedVariant) : null;
+    if (Number.isFinite(price)) details.append(makeElement("p", "product-detail-price", formatPrice(price)));
+    details.append(makeElement("p", "product-detail-description", localized(product.description)));
+
+    if (Array.isArray(product.specifications) && product.specifications.length) {
+      const list = makeElement("dl", "product-specifications");
+      for (const specification of product.specifications) {
+        if (!localized(specification.label) || !localized(specification.value)) continue;
+        list.append(makeElement("dt", "", localized(specification.label)), makeElement("dd", "", localized(specification.value)));
+      }
+      if (list.children.length) details.append(list);
+    }
+
+    if (selectedVariant) {
+      details.append(makeElement("p", "product-stock", stockLabel(selectedVariant)));
+    } else {
+      details.append(makeElement("p", "product-stock", language === "en"
+        ? "We’re checking stock for this bag. Contact us for an update."
+        : "Tunathibitisha upatikanaji wa begi hili. Wasiliana nasi upate taarifa."));
+    }
 
     if (variants.length > 1) {
       const swatchColors = variants.map(variantSwatchColors);
@@ -506,42 +1201,46 @@
       details.append(makeElement("p", "product-variant-single", localized(variants[0].label)));
     }
 
-    const price = selectedVariant ? priceFor(product, selectedVariant) : null;
-    if (Number.isFinite(price)) details.append(makeElement("p", "product-detail-price", formatPrice(price)));
+    const purchaseActions = makeElement("div", "product-purchase-actions");
+    const addToCartButton = makeElement("button", "button button-dark", language === "en" ? "Add to cart" : "Ongeza kwenye kikapu");
+    addToCartButton.type = "button";
+    addToCartButton.disabled = true;
+    const buyNowButton = makeElement("button", "button button-outline", language === "en" ? "Buy now" : "Nunua sasa");
+    buyNowButton.type = "button";
+    buyNowButton.disabled = true;
+    const purchaseNote = makeElement("p", "purchase-unavailable-note", language === "en"
+      ? "Add to cart and Buy now are not active yet. WhatsApp opens a message to discuss your order."
+      : "Ongeza kwenye kikapu na Nunua sasa bado hazitumiki. WhatsApp itafungua ujumbe wa kujadili agizo lako.");
+    purchaseNote.id = "purchase-unavailable-note";
+    addToCartButton.setAttribute("aria-describedby", purchaseNote.id);
+    buyNowButton.setAttribute("aria-describedby", purchaseNote.id);
+    purchaseActions.append(addToCartButton, buyNowButton);
+    details.append(purchaseActions);
 
-    if (selectedVariant) {
-      details.append(makeElement("p", "product-stock", stockLabel(selectedVariant)));
-    } else {
-      details.append(makeElement("p", "product-stock", language === "en"
-        ? "Availability is being verified. Variant choices and quantities are not shown yet."
-        : "Upatikanaji unathibitishwa. Chaguo na idadi hazijaonyeshwa bado."));
-    }
-
-    if (Array.isArray(product.specifications) && product.specifications.length) {
-      const list = makeElement("dl", "product-specifications");
-      for (const specification of product.specifications) {
-        if (!localized(specification.label) || !localized(specification.value)) continue;
-        list.append(makeElement("dt", "", localized(specification.label)), makeElement("dd", "", localized(specification.value)));
-      }
-      if (list.children.length) details.append(list);
-    }
+    const whatsappOrder = selectedVariant
+      ? (language === "en"
+        ? `Hello Æther Stitches, I'd like to order ${localized(product.name)} (${localized(selectedVariant.label)}) at ${Number.isFinite(price) ? formatPrice(price) : "the listed price"}. Please confirm availability and delivery details.`
+        : `Habari Æther Stitches, ningependa kuagiza ${localized(product.name)} (${localized(selectedVariant.label)})${Number.isFinite(price) ? ` kwa ${formatPrice(price)}` : ""}. Tafadhali thibitisha upatikanaji na maelezo ya usafirishaji.`)
+      : (language === "en"
+        ? `Hello Æther Stitches, I'm interested in ${localized(product.name)}. Please confirm availability and delivery details.`
+        : `Habari Æther Stitches, ninavutiwa na ${localized(product.name)}. Tafadhali thibitisha upatikanaji na maelezo ya usafirishaji.`);
+    const whatsappLink = makeElement("a", "button button-dark whatsapp-checkout-link", language === "en" ? "Checkout via WhatsApp" : "Agiza kupitia WhatsApp");
+    whatsappLink.href = `https://wa.me/254792168578?text=${encodeURIComponent(whatsappOrder)}`;
+    whatsappLink.target = "_blank";
+    whatsappLink.rel = "noopener noreferrer";
+    details.append(whatsappLink, purchaseNote);
 
     if (product.customEnquiryAvailable === true) {
-      const contact = makeElement("a", "button button-dark product-enquiry-link", language === "en"
-        ? `Ask about customizing ${localized(product.name)}`
-        : `Ulizia ubinafsishaji wa ${localized(product.name)}`);
-      contact.href = "#contact";
+      const contact = makeElement("a", "button button-outline product-customize-link", language === "en" ? "Customize" : "Binafsisha");
+      contact.href = "custom-made.html";
       contact.addEventListener("click", () => productDialog.close());
       details.append(contact);
     }
 
-    layout.append(gallery, details);
+    const extras = makeElement("div", "product-detail-extras");
+    extras.append(renderProductReviews(product), renderRelatedProducts(product));
+    layout.append(gallery, details, extras);
     productDetailContent.append(topbar, layout);
-  }
-
-  function updateMarketMessage() {
-    marketMessage.textContent = marketCopy[selectedMarket][language];
-    marketMessage.dataset.market = selectedMarket;
   }
 
   // Swap visible copy and accessibility labels without rebuilding the page shell.
@@ -557,13 +1256,19 @@
     document.title = document.querySelector("title").dataset[language];
     const description = document.querySelector('meta[name="description"]');
     description.setAttribute("content", description.dataset[`content${capitalize(language)}`]);
-    languageToggle.textContent = language === "en" ? "SW" : "EN";
-    languageToggle.setAttribute("aria-pressed", String(language === "sw"));
-    languageToggle.setAttribute("aria-label", language === "en" ? "Switch language to Swahili" : "Badili lugha iwe Kiingereza");
+    languageSelect.value = language;
+    updateHeroImageAlt();
+    if (productSearch) productSearch.placeholder = productSearch.dataset[`placeholder${capitalize(language)}`];
+    updateCatalogShopAllLabel();
+    updateHeaderWishlistButton();
+    updateHeaderSearchButton();
+    renderReviewCarousel();
+    updateShippingPromo();
+    marketChoiceDropdown?.refresh(language);
+    languageChoiceDropdown?.refresh(language);
     menuToggle.setAttribute("aria-label", menuToggle.getAttribute("aria-expanded") === "true"
       ? (language === "en" ? "Close navigation" : "Funga menyu")
       : (language === "en" ? "Open navigation" : "Fungua menyu"));
-    updateMarketMessage();
     renderCatalogue();
     if (activeProduct && productDialog.open) renderProductDetail();
   }
@@ -576,7 +1281,7 @@
     } catch {
       // Market selection remains usable for this page session without persistence.
     }
-    updateMarketMessage();
+    updateShippingPromo();
     renderCatalogue();
     if (activeProduct && productDialog.open) {
       if (!isPublishable(activeProduct)) {
@@ -586,15 +1291,88 @@
         renderProductDetail();
       }
     }
+    marketChoiceDropdown?.refresh(language);
   });
 
-  // Header actions update language, mobile navigation, and the selected catalogue category.
-  languageToggle.addEventListener("click", () => applyLanguage(language === "en" ? "sw" : "en"));
+  const marketChoiceDropdown = createHeaderChoiceDropdown(marketSelect, "market-choice-dropdown", {
+    en: "Choose market and currency",
+    sw: "Chagua soko na sarafu",
+  }, (value) => {
+    marketSelect.value = value;
+    marketSelect.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  const languageChoiceDropdown = createHeaderChoiceDropdown(languageSelect, "language-choice-dropdown", {
+    en: "Choose language",
+    sw: "Chagua lugha",
+  }, (value) => applyLanguage(value));
+
+  // Header actions control language, navigation, local search, wishlist filtering, and preview notices.
+  languageSelect.addEventListener("change", () => applyLanguage(languageSelect.value));
+
+  headerSearch.addEventListener("click", () => {
+    searchPanel.hidden = !searchPanel.hidden;
+    headerSearch.setAttribute("aria-expanded", String(!searchPanel.hidden));
+    updateHeaderSearchButton();
+    if (!searchPanel.hidden) productSearch.focus();
+  });
+
+  closeSearch.addEventListener("click", () => {
+    productSearch.value = "";
+    searchPanel.hidden = true;
+    showAllProducts = isShopPage || showWishlistOnly;
+    categoryList.hidden = !showAllProducts;
+    selectAllCategories();
+    headerSearch.setAttribute("aria-expanded", "false");
+    updateHeaderSearchButton();
+    updateCatalogShopAllLabel();
+    renderCatalogue("all");
+    headerSearch.focus();
+  });
+
+  productSearch.addEventListener("input", () => {
+    showWishlistOnly = false;
+    showAllProducts = productSearch.value.trim().length > 0;
+    categoryList.hidden = !showAllProducts;
+    if (showAllProducts) selectAllCategories();
+    updateHeaderWishlistButton();
+    updateCatalogShopAllLabel();
+    renderCatalogue("all");
+  });
+
+  searchPanel.addEventListener("submit", (event) => event.preventDefault());
+
+  headerWishlist.addEventListener("click", () => {
+    if (!isShopPage) {
+      window.location.href = "shop.html?wishlist=1";
+      return;
+    }
+    showWishlistOnly = !showWishlistOnly;
+    showAllProducts = isShopPage || showWishlistOnly;
+    productSearch.value = "";
+    searchPanel.hidden = true;
+    categoryList.hidden = !showAllProducts;
+    selectAllCategories();
+    headerSearch.setAttribute("aria-expanded", "false");
+    updateHeaderSearchButton();
+    updateHeaderWishlistButton();
+    updateCatalogShopAllLabel();
+    renderCatalogue("all");
+    document.querySelector("#shop").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  headerCart.addEventListener("click", () => notifyHeaderTool(language === "en"
+    ? "You can browse the bags here, but a cart and checkout aren't available yet."
+    : "Unaweza kuvinjari mifuko hapa, lakini kikapu na malipo bado havipatikani."));
+
+  headerProfile.addEventListener("click", () => notifyHeaderTool(language === "en"
+    ? "Customer accounts aren't available on this site yet."
+    : "Akaunti za wateja bado hazipatikani kwenye tovuti hii."));
 
   menuToggle.addEventListener("click", () => {
     const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
     menuToggle.setAttribute("aria-expanded", String(!isOpen));
     primaryNav.classList.toggle("is-open", !isOpen);
+    if (isOpen) closeShopDropdown();
     menuToggle.setAttribute("aria-label", !isOpen
       ? (language === "en" ? "Close navigation" : "Funga menyu")
       : (language === "en" ? "Open navigation" : "Fungua menyu"));
@@ -605,11 +1383,56 @@
       menuToggle.setAttribute("aria-expanded", "false");
       menuToggle.setAttribute("aria-label", language === "en" ? "Open navigation" : "Fungua menyu");
       primaryNav.classList.remove("is-open");
+      closeShopDropdown();
     });
+  });
+
+  function closeShopDropdown() {
+    shopDropdown?.classList.remove("is-open");
+    shopDropdownToggle?.setAttribute("aria-expanded", "false");
+  }
+
+  shopDropdownToggle?.addEventListener("click", () => {
+    const expanded = shopDropdownToggle.getAttribute("aria-expanded") === "true";
+    const pointerHovering = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+      && shopDropdown.matches(":hover");
+    const nextExpanded = pointerHovering || !expanded;
+    shopDropdownToggle.setAttribute("aria-expanded", String(nextExpanded));
+    shopDropdown.classList.toggle("is-open", nextExpanded);
+  });
+
+  shopDropdown?.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "mouse") return;
+    shopDropdown.classList.add("is-open");
+    shopDropdownToggle.setAttribute("aria-expanded", "true");
+  });
+
+  shopDropdown?.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") closeShopDropdown();
+  });
+
+  shopDropdown?.addEventListener("focusout", (event) => {
+    if (!shopDropdown.contains(event.relatedTarget)) closeShopDropdown();
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    if (shopDropdown && !shopDropdown.contains(event.target)) closeShopDropdown();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !shopDropdown?.classList.contains("is-open")) return;
+    closeShopDropdown();
+    shopDropdownToggle?.focus();
   });
 
   categoryButtons.forEach((button) => {
     button.addEventListener("click", () => {
+      showAllProducts = true;
+      showWishlistOnly = false;
+      productSearch.value = "";
+      categoryList.hidden = false;
+      updateCatalogShopAllLabel();
+      updateHeaderWishlistButton();
       categoryButtons.forEach((item) => {
         const selected = item === button;
         item.classList.toggle("is-selected", selected);
@@ -619,10 +1442,73 @@
     });
   });
 
+  function selectAllCategories() {
+    categoryButtons.forEach((button) => {
+      const selected = button.dataset.category === "all";
+      button.classList.toggle("is-selected", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+  }
+
+  function updateCatalogShopAllLabel() {
+    if (!catalogShopAll) return;
+    if (isShopPage) {
+      catalogShopAll.textContent = language === "en" ? "Shop all bags" : "Nunua mifuko yote";
+      catalogShopAll.setAttribute("aria-expanded", "true");
+      return;
+    }
+    catalogShopAll.textContent = showAllProducts
+      ? (language === "en" ? "Show featured" : "Onyesha zilizochaguliwa")
+      : (language === "en" ? "Shop all bags" : "Nunua mifuko yote");
+    catalogShopAll.setAttribute("aria-expanded", String(showAllProducts));
+  }
+
+  function updateHeaderSearchButton() {
+    const isOpen = !searchPanel.hidden;
+    headerSearch.setAttribute("aria-expanded", String(isOpen));
+    headerSearch.setAttribute("aria-label", language === "en"
+      ? `${isOpen ? "Close" : "Open"} product search`
+      : `${isOpen ? "Funga" : "Fungua"} utafutaji wa bidhaa`);
+  }
+
   productDialog.addEventListener("close", () => {
     activeProduct = null;
     activeVariantId = null;
     unlockPageScroll();
+  });
+
+  productDialog.addEventListener("click", (event) => {
+    if (event.target === productDialog) productDialog.close();
+  });
+
+  reviewsPrevious?.addEventListener("click", () => {
+    reviewPage = (reviewPage - 1 + reviewPageCount) % reviewPageCount;
+    updateReviewCarouselPage();
+    startReviewAutoScroll();
+  });
+  reviewsNext?.addEventListener("click", () => {
+    reviewPage = (reviewPage + 1) % reviewPageCount;
+    updateReviewCarouselPage();
+    startReviewAutoScroll();
+  });
+  reviewsSection?.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "mouse") return;
+    reviewPointerPaused = true;
+    stopReviewAutoScroll();
+  });
+  reviewsSection?.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse") return;
+    reviewPointerPaused = false;
+    startReviewAutoScroll();
+  });
+  reviewsSection?.addEventListener("focusin", () => {
+    reviewFocusPaused = true;
+    stopReviewAutoScroll();
+  });
+  reviewsSection?.addEventListener("focusout", (event) => {
+    if (reviewsSection.contains(event.relatedTarget)) return;
+    reviewFocusPaused = false;
+    startReviewAutoScroll();
   });
 
   // Load static catalogue data; on failure the empty-state copy explains that listings did not load.
@@ -637,6 +1523,8 @@
       catalogueLoadFailed = true;
     }
     renderCatalogue();
+    renderReviewCarousel();
+    updateHeroImageAlt();
   }
 
   // Restore a saved market when available, then load product records for the current session.
@@ -650,9 +1538,24 @@
     selectedMarket = savedMarket;
     marketSelect.value = savedMarket;
   }
+  updateShippingPromo();
+  marketChoiceDropdown?.refresh(language);
+  languageChoiceDropdown?.refresh(language);
 
   document.querySelector("#year").textContent = new Date().getFullYear();
-  updateMarketMessage();
+  // Open the product and variant assigned to whichever slide is currently visible.
+  heroMedia?.querySelector(".hero-product-link")?.addEventListener("click", () => {
+    const slide = heroSlides[currentHeroSlideIndex];
+    openProduct(slide.productId, slide.variantId);
+  });
+  initializeScrollReveal();
+  initializeActiveNavigation();
+  startHeroSlideshow();
+  updateHeroImageAlt();
+  updateHeaderWishlistButton();
+  updateHeaderSearchButton();
+  updateCatalogShopAllLabel();
   renderCatalogue();
+  setCurrentPageNavigation();
   loadCatalogue();
 })();

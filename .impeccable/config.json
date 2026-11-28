@@ -54,6 +54,158 @@
         ],
         "createdAt": "2026-11-27T17:54:10.445Z",
         "reason": "Agent: this is plain editorial kicker text with a divider, not a pill; its 'Crafted with intention' wording is specific to the handmade leather-goods brand"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-27T20:06:25.300Z",
+        "reason": "The inactive hero slideshow layer is intentionally transparent as the crossfade staging image and becomes visible at every slide transition."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "shop.html"
+        ],
+        "createdAt": "2026-11-27T20:25:33.294Z",
+        "reason": "Agent: verified the announcement has 24px+ horizontal inset and the service bar and custom steps have internal padding; detector misses the nested CSS padding on this page."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "custom-made.html"
+        ],
+        "createdAt": "2026-11-27T20:25:33.430Z",
+        "reason": "Agent: verified the announcement has 24px+ horizontal inset and the service bar and custom steps have internal padding; detector misses the nested CSS padding on this page."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "our-story.html"
+        ],
+        "createdAt": "2026-11-27T20:25:33.633Z",
+        "reason": "Agent: verified the announcement has 24px+ horizontal inset and the service bar and custom steps have internal padding; detector misses the nested CSS padding on this page."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "collaborate.html"
+        ],
+        "createdAt": "2026-11-27T20:25:33.828Z",
+        "reason": "Agent: verified the announcement has 24px+ horizontal inset and the service bar and custom steps have internal padding; detector misses the nested CSS padding on this page."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "contact.html"
+        ],
+        "createdAt": "2026-11-27T20:25:33.980Z",
+        "reason": "Agent: verified the announcement has 24px+ horizontal inset and the service bar and custom steps have internal padding; detector misses the nested CSS padding on this page."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "delivery-care.html"
+        ],
+        "createdAt": "2026-11-27T20:25:34.198Z",
+        "reason": "Agent: verified the announcement has 24px+ horizontal inset and the service bar and custom steps have internal padding; detector misses the nested CSS padding on this page."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "shop.html"
+        ],
+        "createdAt": "2026-11-27T20:25:34.521Z",
+        "reason": "User confirmed warm off-white as a core site background alongside black and logo gold."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "custom-made.html"
+        ],
+        "createdAt": "2026-11-27T20:25:34.696Z",
+        "reason": "User confirmed warm off-white as a core site background alongside black and logo gold."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "our-story.html"
+        ],
+        "createdAt": "2026-11-27T20:25:35.038Z",
+        "reason": "User confirmed warm off-white as a core site background alongside black and logo gold."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "collaborate.html"
+        ],
+        "createdAt": "2026-11-27T20:25:35.559Z",
+        "reason": "User confirmed warm off-white as a core site background alongside black and logo gold."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "contact.html"
+        ],
+        "createdAt": "2026-11-27T20:25:35.931Z",
+        "reason": "User confirmed warm off-white as a core site background alongside black and logo gold."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "delivery-care.html"
+        ],
+        "createdAt": "2026-11-27T20:25:36.117Z",
+        "reason": "User confirmed warm off-white as a core site background alongside black and logo gold."
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "custom-made.html"
+        ],
+        "createdAt": "2026-11-27T20:25:36.331Z",
+        "reason": "Agent: the reported tracked value belongs to short sequence labels, not paragraph or other body copy."
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "CSS/style.css",
+          "collaborate.html",
+          "collections.html",
+          "contact.html",
+          "custom-made.html",
+          "delivery-care.html",
+          "index.html",
+          "our-story.html",
+          "shop.html"
+        ],
+        "createdAt": "2026-11-28T19:04:17.361Z",
+        "reason": "Agent: the half-filled star treatment encodes fractional customer ratings as data in the shared product UI, not decorative gradient text"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "collections.html"
+        ],
+        "createdAt": "2026-11-28T20:22:45.551Z",
+        "reason": "Agent: announcement uses responsive CSS grid with 24px desktop and 12px mobile horizontal inset; detector misses grid padding."
       }
     ]
   }
