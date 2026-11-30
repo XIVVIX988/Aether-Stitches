@@ -6,11 +6,12 @@
   const shopDropdown = document.querySelector("#shop-dropdown");
   const shopDropdownToggle = shopDropdown?.querySelector(".nav-dropdown-toggle");
   const wishlistBadge = document.querySelector("#header-wishlist-count");
+  const cartBadge = document.querySelector("#header-cart-count");
   const header = document.querySelector(".site-header");
   const status = document.querySelector("#header-tool-message");
   const languageNames = {
-    en: { menuOpen: "Open navigation", menuClose: "Close navigation", search: "Opening product search", wishlist: "Open Shop bags to view your wishlist.", cart: "You can browse the bags here, but a cart and checkout aren't available yet.", profile: "Customer accounts aren't available on this site yet." },
-    sw: { menuOpen: "Fungua menyu", menuClose: "Funga menyu", search: "Inafungua utafutaji wa bidhaa", wishlist: "Tembelea ukurasa wa mifuko ili kuona orodha yako ya vipendwa.", cart: "Unaweza kuvinjari mifuko hapa, lakini kikapu na malipo bado havipatikani.", profile: "Akaunti za wateja bado hazipatikani kwenye tovuti hii." },
+    en: { menuOpen: "Open navigation", menuClose: "Close navigation", search: "Opening product search", wishlist: "Open Shop bags to view your wishlist.", profile: "Customer accounts aren't available on this site yet." },
+    sw: { menuOpen: "Fungua menyu", menuClose: "Funga menyu", search: "Inafungua utafutaji wa bidhaa", wishlist: "Tembelea ukurasa wa mifuko ili kuona orodha yako ya vipendwa.", profile: "Akaunti za wateja bado hazipatikani kwenye tovuti hii." },
   };
   const marketCopy = {
     KE: { en: "Kenya: delivery rate depends on order total · prices in KSh · payments aren't available on this site yet", sw: "Kenya: gharama ya usafirishaji hutegemea jumla ya oda · bei kwa KSh · malipo bado hayapatikani kwenye tovuti hii" },
@@ -24,6 +25,7 @@
     "collaborate.html": { en: "Collaborate | Æther Stitches", sw: "Shirikiana Nasi | Æther Stitches" },
     "contact.html": { en: "Contact | Æther Stitches", sw: "Wasiliana Nasi | Æther Stitches" },
     "delivery-care.html": { en: "Delivery & Care | Æther Stitches", sw: "Usafirishaji na Huduma | Æther Stitches" },
+    "checkout.html": { en: "Your Cart | Æther Stitches", sw: "Kikapu Chako | Æther Stitches" },
   };
   let language = languageSelect?.value || "en";
 
@@ -262,9 +264,23 @@
     wishlistBadge.hidden = savedWishlist.length === 0;
   }
 
+  function updateCartBadge() {
+    if (!cartBadge) return;
+    let quantity = 0;
+    try {
+      const cart = JSON.parse(localStorage.getItem("aether-cart") || "[]");
+      if (Array.isArray(cart)) quantity = cart.reduce((sum, entry) => sum + (Number.isInteger(entry?.quantity) && entry.quantity > 0 ? entry.quantity : 0), 0);
+    } catch { /* Keep the header available when browser storage is blocked. */ }
+    cartBadge.textContent = quantity > 99 ? "99+" : String(quantity);
+    cartBadge.hidden = quantity === 0;
+  }
+  updateCartBadge();
+  window.addEventListener("storage", (event) => { if (event.key === "aether-cart") updateCartBadge(); });
+  window.addEventListener("aether:cart-updated", updateCartBadge);
+
   document.querySelector("#header-search")?.addEventListener("click", () => { window.location.href = "shop.html"; });
   document.querySelector("#header-wishlist")?.addEventListener("click", () => { window.location.href = "shop.html?wishlist=1"; });
-  document.querySelector("#header-cart")?.addEventListener("click", () => setStatus(languageNames[language].cart));
+  document.querySelector("#header-cart")?.addEventListener("click", () => { window.location.href = "checkout.html"; });
   document.querySelector("#header-profile")?.addEventListener("click", () => setStatus(languageNames[language].profile));
   const year = document.querySelector("#year");
   if (year) year.textContent = new Date().getFullYear();

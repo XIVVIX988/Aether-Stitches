@@ -206,6 +206,69 @@
         ],
         "createdAt": "2026-11-28T20:22:45.551Z",
         "reason": "Agent: announcement uses responsive CSS grid with 24px desktop and 12px mobile horizontal inset; detector misses grid padding."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "checkout.html"
+        ],
+        "createdAt": "2026-11-29T16:10:05.647Z",
+        "reason": "Agent: the announcement has 16px inline container padding on mobile plus 8px on its text links; detector does not account for the responsive inset."
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "CSS/style.css"
+        ],
+        "createdAt": "2026-11-29T16:10:05.966Z",
+        "reason": "Agent: the shared rating-stars gradient shows the filled rating fraction; it is absent from the checkout page and conveys rating data elsewhere."
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "CSS/style.css"
+        ],
+        "createdAt": "2026-11-29T16:10:14.735Z",
+        "reason": "Agent: the .06em value is used only on a short uppercase market notice label, not body copy."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "CSS/style.css"
+        ],
+        "createdAt": "2026-11-29T16:10:14.844Z",
+        "reason": "Owner confirmed #F2EFDC as the background color for the whole website."
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "checkout.html"
+        ],
+        "createdAt": "2026-11-29T16:10:23.869Z",
+        "reason": "Agent: the finding comes from a short uppercase market notice label in shared CSS; checkout has no body text with that tracking."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "checkout.html"
+        ],
+        "createdAt": "2026-11-29T16:10:23.973Z",
+        "reason": "Owner confirmed #F2EFDC as the background color for the whole website."
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "checkout.html"
+        ],
+        "createdAt": "2026-11-29T16:10:24.073Z",
+        "reason": "Agent: the shared rating-stars gradient encodes the filled rating fraction elsewhere and is not rendered on checkout."
       }
     ]
   }
