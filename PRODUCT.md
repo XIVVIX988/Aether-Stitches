@@ -16,7 +16,7 @@ Primary users are everyday consumers buying bags for personal use in Kenya, Ugan
 
 ## Product Purpose
 
-Æther Stitches sells ready-made bags and accepts customization requests across Kenya, Uganda, and Tanzania. All seven initial catalogue products are available ready-made and may receive customization requests. The current static MVP supports browsing approved catalogue information, product details, variants, market prices, and verified stock. The longer-term product should also support ready-made orders, custom enquiries for discussion and quotation, and contact with the brand. Those operational actions are not implemented in the current site. Custom enquiries remain separate from ready-made purchasing, stock, variants, and listed prices; they are not immediate orders.
+Æther Stitches sells ready-made bags and accepts customization requests across Kenya, Uganda, and Tanzania. The current catalogue contains 13 product records and 23 variants. The local website supports browsing, product details, market prices, verified shared stock, and a browser-stored cart that opens a WhatsApp order request. A WhatsApp request is not a confirmed order: payment processing, stock reservation, and automatic stock deduction are not implemented. Custom enquiries remain separate from ready-made variants, stock, and listed prices; they require discussion and quotation.
 
 ## Positioning
 
@@ -36,15 +36,14 @@ Primary users are everyday consumers buying bags for personal use in Kenya, Ugan
 
 ## Capabilities and Constraints
 
-- Current static MVP: catalogue browsing, product-detail modal, supported images/galleries, multi-variant selection, market-specific pricing, shared verified stock display, out-of-stock state, English/Swahili content, and draft publication gating.
-- Future commerce/operations: the current static website does not implement ready-made orders, checkout, payment, operational enquiry/contact, uploads, or tracking functionality.
+- Current local MVP: 13 catalogue records and 23 variants; browsing and product details; mapped images and galleries; variant selection; market-specific prices; shared verified stock; out-of-stock handling; English/Swahili copy; and cart with WhatsApp order-request checkout. Catalogue flags enable local visibility only; no external production release has occurred.
+- Not implemented: payment processing, confirmed order creation, stock reservation or deduction, backend/admin tools, and transactional inventory. WhatsApp checkout sends an order request for the team to confirm.
 - Product categories: backpacks, travel duffels, sling bags, tote bags, wallets, caps, crossbody bags, purses, and handbags.
 - Materials: PU leather, genuine leather, canvas, and kitenge.
-- Prices should be shown as ranges when appropriate. Product status must control purchasing: out of stock disables purchase; made to order accepts an enquiry; coming soon is visible without checkout.
+- Prices should be shown as ranges when appropriate. Out-of-stock variants cannot be purchased; made-to-order requests require an enquiry; coming-soon products remain visible without checkout.
 - Admin users must later be able to edit prices and stock quantities without editing code.
-- Future commerce/admin requirements include separate ready-made and custom flows, payment milestone records, separately quoted delivery, return request management, order status tracking, and admin notifications for orders, quotations, and returns.
-- Delivery and production timelines must be visible before payment.
-- Payment and delivery integrations are not implemented. Payment providers remain undecided; product/catalog details and all required delivery quotes remain data/operational work.
+- Future commerce/admin requirements include payment milestone records, separately quoted delivery, return request management, order status tracking, and admin notifications.
+- Delivery and production timelines must be visible before payment. Payment and delivery integrations are not implemented; payment providers remain undecided.
 - Site content must be available in English and Swahili.
 
 ## Brand Commitments
@@ -61,8 +60,8 @@ Primary users are everyday consumers buying bags for personal use in Kenya, Ugan
 ## Evidence on Hand
 
 - Supplied logo and brand story copy are available in the conversation and workspace.
-- The logo and product photographs for seven product groups are in the workspace; workshop photographs remain to be supplied. Product and variant image associations and bilingual alt text are recorded in the handover/data file. Do not invent product photos, claims, or customer reviews.
-- Seven draft product records contain approved market prices, bilingual descriptions, 15 variants, and 42 physically verified units dated 24 November 2026. Stage 3O confirmed PU leather for all three Tote designs and `Æther Heritage Leather Sling Bag` as the identical English and Swahili name. Stage 3P-1 confirms that the approved Voyager Swahili description omits bag dimensions and that Gray/Black is the Gravel's only configuration currently available. Some dimensions and SKUs are also absent; do not invent them. All records remain unpublished pending explicit authorization.
+- Product imagery is mapped to all 13 catalogue records; 45 distinct image files are referenced by the catalogue. Product/variant image associations and bilingual alt text are recorded in the handover and data file. Workshop photographs are separate brand-content assets. Do not invent product photos, claims, or customer reviews.
+- The current data contains 13 locally visible products and 23 variants with approved market prices and bilingual copy. All 23 variant quantities are physically verified: 42 units dated 24 November 2026, 14 dated 1 December 2026, and 20 Aria units dated 15 December 2026, for 76 total. The original seven products' unresolved details remain documented in the handover. Aria Backpack and Aria Laptop Pouch each have five units per colour. Local visibility flags do not authorize external production release.
 
 ## Product Principles
 

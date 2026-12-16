@@ -29,6 +29,10 @@ function pricingFor(market) {
   return new Function("selectedMarket", source)(market);
 }
 
+function stockLabelFor(variant, language) {
+  const source = [declaration("isVerifiedStock"), declaration("stockLabel"), "return stockLabel(variant);"].join("\n");
+  return new Function("variant", "language", source)(variant, language);
+}
 function canPublish(product, market) {
   const source = [
     declaration("isPublishable"),
@@ -41,7 +45,7 @@ function canPublish(product, market) {
   )(
     product,
     market,
-    { travel: true },
+    { travel: true, backpacks: true, crossbody: true, totes: true, wallets: true, sling: true, handbags: true, caps: true },
     () => true,
     (value) => typeof value === "string" && value.trim().length > 0,
     () => true,
@@ -111,6 +115,11 @@ test("Duffel size prices resolve correctly in all three markets and follow size 
   assert.equal(pricingFor("TZ").priceFor(duffel, small), 61600);
 });
 
+test("unverified quantities stay hidden until physical stock is confirmed", () => {
+  const unverified = { quantity: 5, verifiedAt: null };
+  assert.equal(stockLabelFor({ stock: unverified }, "en"), "Availability being verified");
+  assert.equal(stockLabelFor({ stock: { quantity: 5, verifiedAt: "2026-12-01" } }, "en"), "5 available");
+});
 test("missing selected-market prices do not fall back to another market", () => {
   const variant = {
     ...testVariant("priced"),
@@ -122,27 +131,39 @@ test("missing selected-market prices do not fall back to another market", () => 
 });
 
 test("variant and market change handlers rerender detail pricing without clearing the selected variant", () => {
-  assert.match(script, /input\.addEventListener\("change", \(\) => \{\s*activeVariantId = input\.value;\s*activeImageIndex = 0;\s*renderProductDetail\(\);/);
+  assert.match(script, /input\.addEventListener\("change", \(\) => \{\s*activeVariantId = input\.value;[\s\S]*?renderProductDetail\(\);\s*productDialog\.querySelector[\s\S]*?\}\);/);
   assert.match(script, /select\.addEventListener\("change", \(\) => \{\s*activeVariantId = select\.value;\s*activeImageIndex = 0;\s*renderProductDetail\(\);/);
   assert.match(script, /marketSelect\.addEventListener\("change", \(\) => \{\s*selectedMarket = marketSelect\.value;[\s\S]*?if \(activeProduct && productDialog\.open\) \{[\s\S]*?renderProductDetail\(\);/);
   assert.match(script, /const price = selectedVariant \? priceFor\(product, selectedVariant\) : null;/);
 });
 
-// This final fixture still includes a draft-status expectation from before local visibility was enabled.
-test("existing parent-priced products retain their effective prices and all catalogue products remain drafts", () => {
+test("catalogue records pass the intended local visibility rules in every market", () => {
+  assert.equal(catalogue.products.length, 13);
   for (const product of catalogue.products) {
-    assert.equal(product.publication.status, "draft", product.id);
-    assert.equal(product.publication.approved, false, product.id);
-    assert.equal(product.publication.copyApproved.en, true, product.id);
-    assert.equal(product.publication.copyApproved.sw, true, product.id);
-  }
-
-  const nonDuffelProducts = catalogue.products.filter((product) => product.id !== "aether-heritage-travel-duffel-bag");
-  for (const product of nonDuffelProducts) {
+    assert.equal(product.publication.status, "published", product.id);
+    assert.equal(product.publication.approved, true, product.id);
+    assert.equal(product.publication.copyApproved.en, true, product.id + " English copy");
+    assert.equal(product.publication.copyApproved.sw, true, product.id + " Swahili copy");
     for (const market of ["KE", "UG", "TZ"]) {
-      const parent = product.marketPrices[market];
-      assert.equal(parent.approved, true, `${product.id} ${market} parent price`);
-      assert.equal(canPublish(minimalProduct({ [market]: parent }, [testVariant("one")]), market), true);
+      assert.equal(canPublish(product, market), true, product.id + " visible in " + market);
     }
   }
+});
+
+test("Aria products use the shared catalogue and the expired offer is not purchasable", () => {
+  const backpack = catalogue.products.find((product) => product.id === "aria-backpack");
+  const pouch = catalogue.products.find((product) => product.id === "aria-laptop-pouch");
+  assert.ok(backpack);
+  assert.ok(pouch);
+  assert.equal(backpack.category, "backpacks");
+  assert.equal(pouch.category, "wallets");
+  assert.deepEqual(backpack.marketPrices, { KE: { amount: 28000, approved: true }, UG: { amount: 784000, approved: true }, TZ: { amount: 616000, approved: true } });
+  assert.deepEqual(pouch.marketPrices, { KE: { amount: 7000, approved: true }, UG: { amount: 196000, approved: true }, TZ: { amount: 154000, approved: true } });
+  assert.equal(backpack.variants.length, 2);
+  assert.equal(pouch.variants.length, 2);
+  assert.ok([...backpack.variants, ...pouch.variants].every((variant) => variant.stock.quantity === 5 && variant.stock.verifiedAt === "2026-12-15"));
+  assert.ok([...backpack.variants, ...pouch.variants].every((variant) => stockLabelFor(variant, "en") === "5 available"));
+  assert.equal(catalogue.products.some((product) => product.id === "aria-black-november-bundle"), false);
+  assert.doesNotMatch(fs.readFileSync(path.join(root, "JS/aria-offer.js"), "utf8"), /Black November|aether:open-aria-offer/);
+  assert.match(fs.readFileSync(path.join(root, "JS/checkout.js"), "utf8"), /expiredOffer/);
 });

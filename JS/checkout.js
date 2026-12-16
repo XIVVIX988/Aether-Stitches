@@ -25,6 +25,7 @@
       loadFailed: "We couldn't load the catalogue. Please reload this page.",
       unavailable: "Some cart items are no longer available or do not have an approved price in this market. Remove them or change market before sending a request.",
       missing: "This item is not currently listed.",
+      expiredOffer: "The Black November bundle offer has ended. Remove it to continue.",
       out: "Out of stock",
       available: (n) => `${n} available`,
       confirmAvailability: "Availability will be confirmed by our team.",
@@ -41,6 +42,7 @@
       loadFailed: "Katalogi haikuweza kupakiwa. Tafadhali pakia ukurasa upya.",
       unavailable: "Baadhi ya bidhaa kwenye kikapu hazipatikani tena au hazina bei iliyoidhinishwa katika soko hili. Ziondoe au badilisha soko kabla ya kutuma ombi.",
       missing: "Bidhaa hii haijaorodheshwa kwa sasa.",
+      expiredOffer: "Ofa ya Black November imeisha. Ondoa bidhaa hii ili uendelee.",
       out: "Imeisha",
       available: (n) => `${n} inapatikana`,
       confirmAvailability: "Timu yetu itathibitisha upatikanaji.",
@@ -59,37 +61,6 @@
   const market = () => marketSelect?.value || "KE";
   const currency = { KE: "KSh", UG: "UGX", TZ: "TSh" };
   const complimentaryThresholds = { KE: 15000, UG: 420000, TZ: 330000 };
-  const ariaRequestCatalogue = {
-    "aria-backpack": {
-      productId: "aria-backpack",
-      name: { en: "Aria Backpack", sw: "Aria Backpack" },
-      price: 28000,
-      variants: {
-        "olive-brown": { label: "Olive Brown", image: "Assets/Olive Brown Leather Backpack.png", quantity: 5 },
-        "tan-brown": { label: "Tan Brown", image: "Assets/Tan Brown Leather Backpack.png", quantity: 5 },
-      },
-    },
-    "aria-laptop-pouch": {
-      productId: "aria-laptop-pouch",
-      name: { en: "Aria Laptop Pouch", sw: "Aria Laptop Pouch" },
-      price: 7000,
-      variants: {
-        "olive-brown": { label: "Olive Brown", image: "Assets/Olive Brown Leather laptop Sleeve.png", quantity: 5 },
-        "tan-brown": { label: "Tan Brown", image: "Assets/Tan Brown Leather Laptop Pouch.png", quantity: 5 },
-      },
-    },
-    "aria-black-november-bundle": {
-      productId: "aria-black-november-bundle",
-      name: { en: "Aria Backpack + Aria Laptop Pouch Offer", sw: "Aria Backpack + Aria Laptop Pouch Offer" },
-      price: 30000,
-      priceExpiresAt: Date.parse("2026-12-06T01:39:00+03:00"),
-      variants: {
-        "olive-brown": { label: "Olive Brown", image: "Assets/Olive Brown backpack x pouch.png", quantity: 5 },
-        "tan-brown": { label: "Tan Brown", image: "Assets/Tan Brown backpack x pouch.png", quantity: 5 },
-      },
-    },
-  };
-
   function getCart() {
     try {
       const parsed = JSON.parse(localStorage.getItem("aether-cart") || "[]");
@@ -113,41 +84,12 @@
   }
 
   function getListing(entry) {
-    const ariaItem = ariaRequestCatalogue[entry.productId];
-    if (ariaItem) {
-      const isBundle = entry.productId === "aria-black-november-bundle";
-      const colorId = entry.options?.colorId
-        || (entry.variantId.endsWith("-tan-brown") ? "tan-brown" : "olive-brown");
-      const colorVariant = ariaItem.variants[colorId];
-      const expectedVariantId = isBundle ? `${entry.productId}-${colorId}` : `${entry.productId}-${colorId}`;
-      const legacyVariantId = isBundle ? entry.productId : `${entry.productId}-single`;
-      if (!colorVariant || (entry.variantId !== expectedVariantId && entry.variantId !== legacyVariantId)) return null;
-      const imageAlt = isBundle
-        ? { en: `${colorVariant.label} Aria Backpack and Laptop Pouch`, sw: `Aria Backpack na Laptop Pouch za ${colorVariant.label}` }
-        : { en: `${ariaItem.name.en} — ${colorVariant.label}`, sw: `${ariaItem.name.sw} — ${colorVariant.label}` };
-      const image = { src: colorVariant.image, alt: imageAlt };
-      return {
-        enquiryOnly: true,
-        product: {
-          id: ariaItem.productId,
-          name: ariaItem.name,
-          images: [image],
-          marketPrices: { KE: { amount: ariaItem.price, approved: true } },
-          priceExpiresAt: ariaItem.priceExpiresAt,
-        },
-        variant: {
-          id: entry.variantId,
-          label: isBundle
-            ? { en: `${colorVariant.label} · Offer bundle`, sw: `${colorVariant.label} · Ofa ya pamoja` }
-            : { en: colorVariant.label, sw: colorVariant.label },
-          images: [image],
-          stock: { quantity: colorVariant.quantity, verifiedAt: null },
-        },
-      };
-    }
+    if (entry.productId === "aria-black-november-bundle") return { expiredOffer: true };
     const product = catalogue.find((item) => item.id === entry.productId
       && item.publication?.status === "published" && item.publication?.approved === true);
-    const variant = product?.variants?.find((item) => item.id === entry.variantId);
+    const legacySingleVariant = entry.variantId === entry.productId + "-single";
+    const variant = product?.variants?.find((item) => item.id === entry.variantId)
+      || (legacySingleVariant ? product?.variants?.find((item) => item.id.endsWith("-olive-brown")) : null);
     return product && variant ? { product, variant, enquiryOnly: false } : null;
   }
 
@@ -271,7 +213,13 @@
       const record = getListing(entry);
       const row = make("article", "checkout-item");
       row.dataset.cartIndex = String(index);
-      if (!record) {
+      if (record?.expiredOffer) {
+        invalid = true;
+        row.append(make("div", "checkout-item-copy", messages.expiredOffer));
+        row.append(makeRemoveButton(entry,
+          { name: { en: "Aria Backpack + Aria Laptop Pouch offer", sw: "Ofa ya Aria Backpack + Aria Laptop Pouch" } },
+          { label: { en: "Bundle offer", sw: "Ofa ya pamoja" } }));
+      } else if (!record) {
         invalid = true;
         row.append(make("div", "checkout-item-copy", messages.missing));
         row.append(makeRemoveButton(entry));
@@ -299,7 +247,7 @@
         copyBox.append(make("h3", "", localized(product.name)), make("p", "checkout-item-variant", localized(variant.label)));
         copyBox.append(make("p", "checkout-item-stock", record.enquiryOnly
           ? hasRequestStock ? messages.available(variant.stock.quantity) : messages.confirmAvailability
-          : stockOkay ? messages.available(variant.stock.quantity) : messages.out));
+          : isVerified(variant) ? (variant.stock.quantity > 0 ? messages.available(variant.stock.quantity) : messages.out) : messages.confirmAvailability));
         const quantityLabel = make("div", "checkout-quantity-control");
         quantityLabel.setAttribute("role", "group");
         quantityLabel.setAttribute("aria-label", messages.quantity);
@@ -376,7 +324,7 @@
     const marketName = { KE: "Kenya", UG: "Uganda", TZ: "Tanzania" }[market()];
     const lines = cart.map((entry) => {
       const record = getListing(entry);
-      if (!record) return "";
+      if (!record || record.expiredOffer) return "";
       const price = currentPrice(record.product, record.variant);
       return `- ${localized(record.product.name)} (${localized(record.variant.label)}) × ${entry.quantity}: ${formatPrice(price * entry.quantity)}`;
     }).filter(Boolean);
@@ -385,7 +333,7 @@
     const message = [
       "Hello Æther Stitches, I would like to request these items:",
       ...lines,
-      `Items total: ${formatPrice(cart.reduce((sum, entry) => { const item = getListing(entry); return item ? sum + currentPrice(item.product, item.variant) * entry.quantity : sum; }, 0))}`,
+      `Items total: ${formatPrice(cart.reduce((sum, entry) => { const item = getListing(entry); return item && !item.expiredOffer ? sum + currentPrice(item.product, item.variant) * entry.quantity : sum; }, 0))}`,
       `Market: ${marketName}`,
       `Name: ${form.get("name")}`,
       `WhatsApp: ${form.get("phone")}`,

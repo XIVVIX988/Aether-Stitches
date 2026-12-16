@@ -1453,6 +1453,268 @@
           ]
         }
       ]
+    },
+    {
+      "id": "aria-backpack",
+      "publication": {
+        "status": "published",
+        "approved": true,
+        "copyApproved": {
+          "en": true,
+          "sw": true
+        }
+      },
+      "name": {
+        "en": "Aria Backpack",
+        "sw": "Aria Backpack"
+      },
+      "category": "backpacks",
+      "description": {
+        "en": "Crafted from full-grain leather, the Aria Backpack pairs a rich brown finish and classic flap design with everyday function. A padded laptop compartment, front flap pocket, interior zipped pocket and cotton lining help keep your essentials organised. The matching Aria Laptop Pouch is available separately.",
+        "sw": "Aria Backpack imetengenezwa kwa ngozi ya full-grain. Muundo wake wa flap ya mbele na rangi ya kahawia huipa mwonekano wa kipekee kwa matumizi ya kila siku. Ina sehemu yenye padding ya laptop, mfuko wa mbele wenye flap, mfuko wa ndani wenye zipu na lining ya pamba. Aria Laptop Pouch inayolingana inapatikana kando."
+      },
+      "specifications": [
+        {
+          "label": {
+            "en": "Material",
+            "sw": "Nyenzo"
+          },
+          "value": {
+            "en": "Full-grain leather",
+            "sw": "Ngozi ya full-grain"
+          }
+        },
+        {
+          "label": {
+            "en": "Dimensions",
+            "sw": "Vipimo"
+          },
+          "value": {
+            "en": "15\" H × 11\" L × 5\" W",
+            "sw": "15\" H × 11\" L × 5\" W"
+          }
+        }
+      ],
+      "marketPrices": {
+        "KE": {
+          "amount": 28000,
+          "approved": true
+        },
+        "UG": {
+          "amount": 784000,
+          "approved": true
+        },
+        "TZ": {
+          "amount": 616000,
+          "approved": true
+        }
+      },
+      "customEnquiryAvailable": true,
+      "images": [
+        {
+          "src": "Assets/Olive Brown Leather Backpack.png",
+          "alt": {
+            "en": "Aria Backpack in Olive Brown",
+            "sw": "Aria Backpack ya rangi ya Olive Brown"
+          }
+        },
+        {
+          "src": "Assets/Olive-Brown Leather Backpack.png",
+          "alt": {
+            "en": "Additional view of the Aria Backpack in Olive Brown",
+            "sw": "Mwonekano mwingine wa Aria Backpack ya rangi ya Olive Brown"
+          }
+        },
+        {
+          "src": "Assets/Tan Brown Leather Backpack.png",
+          "alt": {
+            "en": "Aria Backpack in Tan Brown",
+            "sw": "Aria Backpack ya rangi ya Tan Brown"
+          }
+        },
+        {
+          "src": "Assets/Tan Brown Leather Backpack 2.png",
+          "alt": {
+            "en": "Additional view of the Aria Backpack in Tan Brown",
+            "sw": "Mwonekano mwingine wa Aria Backpack ya rangi ya Tan Brown"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "id": "aria-backpack-olive-brown",
+          "label": {
+            "en": "Olive Brown",
+            "sw": "Olive Brown"
+          },
+          "stock": {
+            "quantity": 5,
+            "verifiedAt": "2026-12-15"
+          },
+          "priceOverrides": {},
+          "images": [
+            {
+              "src": "Assets/Olive Brown Leather Backpack.png",
+              "alt": {
+                "en": "Aria Backpack in Olive Brown",
+                "sw": "Aria Backpack ya rangi ya Olive Brown"
+              }
+            },
+            {
+              "src": "Assets/Olive-Brown Leather Backpack.png",
+              "alt": {
+                "en": "Additional view of the Aria Backpack in Olive Brown",
+                "sw": "Mwonekano mwingine wa Aria Backpack ya rangi ya Olive Brown"
+              }
+            }
+          ]
+        },
+        {
+          "id": "aria-backpack-tan-brown",
+          "label": {
+            "en": "Tan Brown",
+            "sw": "Tan Brown"
+          },
+          "stock": {
+            "quantity": 5,
+            "verifiedAt": "2026-12-15"
+          },
+          "priceOverrides": {},
+          "images": [
+            {
+              "src": "Assets/Tan Brown Leather Backpack.png",
+              "alt": {
+                "en": "Aria Backpack in Tan Brown",
+                "sw": "Aria Backpack ya rangi ya Tan Brown"
+              }
+            },
+            {
+              "src": "Assets/Tan Brown Leather Backpack 2.png",
+              "alt": {
+                "en": "Additional view of the Aria Backpack in Tan Brown",
+                "sw": "Mwonekano mwingine wa Aria Backpack ya rangi ya Tan Brown"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aria-laptop-pouch",
+      "publication": {
+        "status": "published",
+        "approved": true,
+        "copyApproved": {
+          "en": true,
+          "sw": true
+        }
+      },
+      "name": {
+        "en": "Aria Laptop Pouch",
+        "sw": "Aria Laptop Pouch"
+      },
+      "category": "wallets",
+      "description": {
+        "en": "The Aria Laptop Pouch is made from full-grain leather, with refined stitching and embossed æ branding. Its two padded compartments hold a 13-inch laptop and a 10-inch tablet separately, keeping both devices within reach.",
+        "sw": "Aria Laptop Pouch imetengenezwa kwa ngozi ya full-grain, ikiwa na mishono iliyokamilishwa kwa umakini na chapa ya æ iliyobonyezwa. Sehemu zake mbili zenye padding hutenganisha laptop ya inchi 13 na tablet ya inchi 10, ili vifaa vyote viwe karibu."
+      },
+      "specifications": [
+        {
+          "label": {
+            "en": "Material",
+            "sw": "Nyenzo"
+          },
+          "value": {
+            "en": "Full-grain leather",
+            "sw": "Ngozi ya full-grain"
+          }
+        },
+        {
+          "label": {
+            "en": "Dimensions",
+            "sw": "Vipimo"
+          },
+          "value": {
+            "en": "13\" × 10\"",
+            "sw": "13\" × 10\""
+          }
+        }
+      ],
+      "marketPrices": {
+        "KE": {
+          "amount": 7000,
+          "approved": true
+        },
+        "UG": {
+          "amount": 196000,
+          "approved": true
+        },
+        "TZ": {
+          "amount": 154000,
+          "approved": true
+        }
+      },
+      "customEnquiryAvailable": true,
+      "images": [
+        {
+          "src": "Assets/Olive Brown Leather laptop Sleeve.png",
+          "alt": {
+            "en": "Aria Laptop Pouch in Olive Brown",
+            "sw": "Aria Laptop Pouch ya rangi ya Olive Brown"
+          }
+        },
+        {
+          "src": "Assets/Tan Brown Leather Laptop Pouch.png",
+          "alt": {
+            "en": "Aria Laptop Pouch in Tan Brown",
+            "sw": "Aria Laptop Pouch ya rangi ya Tan Brown"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "id": "aria-laptop-pouch-olive-brown",
+          "label": {
+            "en": "Olive Brown",
+            "sw": "Olive Brown"
+          },
+          "stock": {
+            "quantity": 5,
+            "verifiedAt": "2026-12-15"
+          },
+          "priceOverrides": {},
+          "images": [
+            {
+              "src": "Assets/Olive Brown Leather laptop Sleeve.png",
+              "alt": {
+                "en": "Aria Laptop Pouch in Olive Brown",
+                "sw": "Aria Laptop Pouch ya rangi ya Olive Brown"
+              }
+            }
+          ]
+        },
+        {
+          "id": "aria-laptop-pouch-tan-brown",
+          "label": {
+            "en": "Tan Brown",
+            "sw": "Tan Brown"
+          },
+          "stock": {
+            "quantity": 5,
+            "verifiedAt": "2026-12-15"
+          },
+          "priceOverrides": {},
+          "images": [
+            {
+              "src": "Assets/Tan Brown Leather Laptop Pouch.png",
+              "alt": {
+                "en": "Aria Laptop Pouch in Tan Brown",
+                "sw": "Aria Laptop Pouch ya rangi ya Tan Brown"
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "recordTemplate": {

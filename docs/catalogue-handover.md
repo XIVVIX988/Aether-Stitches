@@ -1,22 +1,20 @@
-# Æther Stitches — Catalogue Consolidation & Asset Audit
-
-**Status:** Blanket owner approval recorded for existing documented information; unresolved product data remain
-**Prepared:** 21 November 2026; owner inventory and image reconciliation updated 24 November 2026
-**Scope:** Catalogue information, assets, and current static MVP reconciliation. Seven product records are populated in `data/catalogue.json`; all remain drafts and are not published on the website.
+**Status:** Current data and local website visibility reconciled; unresolved product details remain documented
+**Prepared:** 15 December 2026; catalogue data checked through 15 December 2026
+**Scope:** Current catalogue, owner confirmations, assets, and local static MVP. The data file contains 13 products and 23 variants. Published/approved flags enable local development visibility only; no external deployment or production release is recorded.
 
 ## 1. Handover summary
 
-Seven products and their supplied business details have been consolidated from the owner briefs. By the Stage 3G-4 owner decision, all seven are available ready-made and may receive customization requests through separate discussion and quotation; this is business policy, not an operational website enquiry path. Custom requests do not affect ready-made variants, stock, or displayed prices. There are 25 product-image files in `Assets/`, visually associated with all seven product groups. Product and variant IDs are recorded in Section 5.1. Image-to-colour/design mappings are recorded where visual evidence is clear; the three Duffel photos cannot be reliably assigned to Small or Large. The Chocolate/Dust Brown Tote photo is now present and mapped to that design. All 15 variants have owner-confirmed, physically verified quantities recorded for 24 November 2026. Stock remains shared across Kenya, Uganda, and Tanzania.
+The original seven products and six later additions are recorded in the catalogue data. The catalogue references 45 distinct product image files across all 13 products. Product and variant image mappings are documented where evidence supports them; the Heritage Duffel photos cannot be reliably assigned to Small or Large. The Chocolate/Dust Brown Tote photo remains mapped to that design. Stock is one shared pool across Kenya, Uganda, and Tanzania.
 
-The current static catalogue MVP has seven populated draft records, 15 unique variants, 42 physically verified units dated 24 November 2026, approved market prices, approved English and Swahili descriptions, and product/variant image mappings with English and Swahili alt text. Duffel Small and Large use approved variant-level market price overrides. The website supports browsing, a product-detail modal, galleries where images are available, multiple-variant selection, market-specific prices, exact verified stock display, out-of-stock labels, bilingual content, and publication gating. The market selector changes the applicable price and currency as well as the market delivery guidance. All products remain draft and hidden from catalogue listings pending explicit publication authorization.
+As of 15 December 2026, the catalogue contains 13 products, 23 unique variants, and 76 physically verified units. Verification totals are 42 units on 24 November 2026, 14 on 1 December 2026, and 20 Aria units on 15 December 2026. All records contain approved prices for Kenya, Uganda, and Tanzania, bilingual product copy, and English/Swahili image alt text. The Heritage Duffel retains its size-specific market-price overrides.
 
-The website is not an operational online store: checkout and payment processing are not implemented; contact/enquiry functionality is not operational; there is no backend or admin interface; and stock is not automatically reserved or deducted. The catalogue is display-only and makes no transactional inventory guarantee. Rendered desktop/mobile, keyboard, screen-reader, and contrast checks remain outstanding.
+All 13 records have published, approved, and bilingual-copy-approved flags so the local development site can display them. This is local visibility state only; no online deployment or production release is recorded. The local site supports browsing, product-detail modals, galleries, variant selection, selected-market prices, verified quantities, and out-of-stock handling. The market selector updates currency and market delivery guidance.
 
-In Stage 3O, the owner confirmed that all three Tote designs use PU leather and selected `Æther Heritage Leather Sling Bag` as the exact English and Swahili customer-facing name. These decisions are recorded at the parent-product level and in both Sling name fields; they do not publish either product.
+The site has a browser-stored cart and checkout page that prepares a WhatsApp order request. It does not create a confirmed order, process payment, reserve or automatically deduct stock, or provide a backend/admin interface. Rendered desktop/mobile, keyboard, screen-reader, and contrast checks remain outstanding.
 
-Effective 22 November 2026, the owner granted blanket approval for the existing documented catalogue information for all seven products: Æther Voyager Backpack, Æther Gravel Backpack, Æther Cross-Body Bag, Æther Heritage Travel Duffel Bag, Æther Tote Bags, Æther Vintage Backpack, and Æther Heritage Leather Sling Bag. At that time the Sling's alternative name, Æther Vintage Utility Sling, was unresolved; Stage 3O later selected Æther Heritage Leather Sling Bag as the customer-facing name in both languages. The blanket approval covers the recorded English and Swahili descriptions, recorded product names and facts, owner-supplied prices, supplied stock counts, and image associations already recorded as verified or supplied. It also covers the calculated Duffel regional prices recorded here; their calculated origin remains identified. The three design-specific Tote descriptions in Section 4.5 are separately recorded as owner-approved for publication effective 22 November 2026. This approval does not create missing facts, settle any still-unresolved category or product decisions, assign images to sizes or variants where those mappings remain uncertain, or itself establish physical stock verification. On 24 November 2026, the owner separately confirmed physical counts for all 15 variants; these are recorded in Section 6 and `data/catalogue.json`. Primary-image curation and the clear colour/design mappings in Section 5.1 are recorded from the supplied assets under the current Stage 3I instructions. This approval and curation do not publish products to the website or declare any product publication-ready.
+Stage 3O confirmed PU leather for all three original Tote designs and selected Æther Heritage Leather Sling Bag as the identical English and Swahili customer-facing name. The earlier seven-product blanket approval and later product-specific approvals remain recorded below. Local visibility flags do not indicate an external release.
 
-## 2. Consolidated product table
+## 2. Current consolidated product table (13 records)
 
 | # | Product | Category as supplied | Fulfilment supplied | Kenya | Uganda | Tanzania | Stock record | Image audit |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -27,10 +25,18 @@ Effective 22 November 2026, the owner granted blanket approval for the existing 
 | 5 | Æther Tote Bags | Tote Bags | Ready-made | KSh 1,600 | UGX 44,800 | TZS 35,200 | 3 physically verified: 1 per design (24 Nov 2026) | 3 design images mapped; Chocolate/Dust Brown: `Assets/choco tote.jpg`. |
 | 6 | Æther Vintage Backpack | Backpacks | Ready-made | KSh 3,000 | UGX 84,000 | TZS 66,000 | 5 physically verified by colour: Grey 3, Tan/Brown 2 (24 Nov 2026) | 4 matching files; colour names and visible bags align. |
 | 7 | Æther Heritage Leather Sling Bag (unselected alternative: Æther Vintage Utility Sling) | Sling Bags | Ready-made | KSh 1,400 | UGX 39,200 | TZS 30,800 | 6 physically verified by colour: Brown 3, Black 3 (24 Nov 2026) | 3 matching files; names and visible bags align. |
+| 8 | Æther Contrast Tote Bag | Totes | Ready-made | KSh 2,500 | UGX 70,000* | TZS 55,000* | 2 physically verified: Black/White (1 Dec 2026) | 3 mapped files. |
+| 9 | Æther Urban Trekker Backpack | Backpacks | Ready-made | KSh 2,700 | UGX 75,600* | TZS 59,400* | 7 physically verified: Charcoal Grey/Black (1 Dec 2026) | 3 mapped files. |
+| 10 | Æther Noir Backpack | Backpacks | Ready-made | KSh 2,700 | UGX 75,600* | TZS 59,400* | 1 physically verified: Black/White Stitching (1 Dec 2026) | 4 mapped files. |
+| 11 | Æther Noir Weave Tote | Totes | Ready-made | KSh 2,200 | UGX 61,600* | TZS 48,400* | 4 physically verified: Black (1 Dec 2026) | 4 mapped files. |
+| 12 | Aria Backpack | Backpacks | Ready-made | KSh 28,000 | UGX 784,000* | TZS 616,000* | 10 physically verified: Olive Brown 5, Tan Brown 5 (15 Dec 2026) | 4 mapped files; two views per colour. |
+| 13 | Aria Laptop Pouch | Wallets | Ready-made | KSh 7,000 | UGX 196,000* | TZS 154,000* | 10 physically verified: Olive Brown 5, Tan Brown 5 (15 Dec 2026) | 2 mapped files; one per colour. |
 
 \* **Owner-confirmed price override:** the supplied Uganda/Tanzania amounts differ from the general Kenya-price multipliers. Keep the explicit owner prices; do not replace them with recalculated amounts.
 
 † **Calculated for the Duffel using the owner-stated multipliers and approved under the blanket approval effective 22 November 2026:** Uganda = Kenya price × 28; Tanzania = Kenya price × 22. The values remain identified as calculated. See Section 3.
+
+* The Contrast Tote, Urban Trekker, Noir Backpack, Noir Weave Tote, and Aria records store explicit regional amounts based on the owner's instruction to use 28 times the Kenya amount for Uganda and 22 times for Tanzania. The website does not convert currencies at runtime.
 
 ## 3. Currency handling and price audit
 
@@ -57,7 +63,7 @@ These calculations use the owner-stated multipliers because the Stage 3D brief s
 
 ## 4. Product records
 
-“Owner-confirmed” below means supplied in the Stage 3D owner brief or covered by the blanket owner approval effective 22 November 2026. Stock quantities explicitly marked physically verified retain their recorded verification dates; blanket confirmation of other supplied counts does not make them physically verified. All 15 current variant/design quantities were separately physically verified on 24 November 2026. Stock totals are arithmetic sums of the recorded variant quantities.
+“Owner-confirmed” below means supplied in the Stage 3D owner brief or covered by the blanket owner approval effective 22 November 2026. Stock quantities explicitly marked physically verified retain their recorded verification dates; blanket confirmation of other supplied counts does not make them physically verified. The original 15 variant/design quantities were separately physically verified on 24 November 2026. Stock totals are arithmetic sums of the recorded variant quantities.
 
 ### 4.1 Æther Voyager Backpack
 
@@ -538,11 +544,17 @@ All paths below are exact relative paths from the project root. Visual associati
 | Tote Bags | `Assets/Aether Tote.jpeg`; `Assets/Aether Tote (2).jpeg`; `Assets/choco tote.jpg` | High confidence; Black/White African Hut and Red/Black Diagonal matches remain; `choco tote.jpg` visibly shows the Chocolate/Dust Brown Tote and is mapped to that variant. |
 | Vintage Backpack | `Assets/Gray Aether vintage.png`; `Assets/Gray Aether vintage (2).png`; `Assets/Tan Brown Aether vintage.jpeg`; `Assets/Tan Brown Aether vintage (2).jpeg` | High confidence; filenames and visible backpack form/color align with supplied variants. Grey pair and Tan/Brown pair are mapped to matching variants; `Assets/Gray Aether vintage.png` selected as product primary. |
 | Heritage Leather Sling Bag | `Assets/Æther Heritage Leather Sling Bag Tan Brown.jpeg`; `Assets/Æther Heritage Leather Sling Bag Tan Brown (2).jpeg`; `Assets/Æther Heritage Leather Sling Bag black.png` | High confidence for product and color family. Brown pair and Black image are mapped to matching variants; `Assets/Æther Heritage Leather Sling Bag Tan Brown.jpeg` selected as product primary. |
-There are **25 product-image files** in these seven identified groups, plus the brand logo `Assets/Æther Stitches Logo.png` (not a product photo). Section 5.1 records the stable IDs and data-file mappings. Only the Duffel size-to-image mapping remains unresolved among the supplied product photos.
+| Contrast Tote Bag | Assets/Aether Contrast Tote.jpeg; Assets/Aether Contrast Tote 1.jpeg; Assets/Aether Contrast Tote 2.jpeg | Three views mapped to Black/White. |
+| Urban Trekker Backpack | Assets/Aether Urban Trekker.jpeg; Assets/Aether Urban Trekker 1.jpeg; Assets/Aether Urban Trekker 2.jpeg | Three views mapped to Charcoal Grey/Black. |
+| Noir Backpack | Assets/Aether Noir Backpack.jpeg; Assets/Aether Noir Backpack 1.jpeg; Assets/Aether Noir Backpack 2.jpeg; Assets/Aether  Noir Backpack 3.jpeg | Four views mapped to Black/White Stitching. |
+| Noir Weave Tote | Assets/Aether Noir Weave Tote.jpeg; Assets/Aether Noir Weave Tote 1.jpeg; Assets/Aether Noir Weave Tote 2.jpeg; Assets/Aether Noir Weave Tote 3.jpeg | Four views mapped to Black. |
+| Aria Backpack | Assets/Olive Brown Leather Backpack.png; Assets/Olive-Brown Leather Backpack.png; Assets/Tan Brown Leather Backpack.png; Assets/Tan Brown Leather Backpack 2.png | Two views mapped to Olive Brown and two to Tan Brown. |
+| Aria Laptop Pouch | Assets/Olive Brown Leather laptop Sleeve.png; Assets/Tan Brown Leather Laptop Pouch.png | One image mapped to each colour. |
+There are **45 distinct product-image files referenced by all 13 catalogue records**. The brand logo is not a product photo. The Heritage Duffel size-to-image mapping remains unresolved because the images do not distinguish Small from Large.
 
 ### 5.1 Stable identifiers and image mappings
 
-The following IDs are stable internal catalogue identifiers and are unique across the seven products and their variants. They use descriptive lowercase, hyphen-separated identifiers; they are not SKUs, future URL slugs, or customer-facing claims. The first product-level image is the selected catalogue primary; variant image lists provide confirmed colour/design galleries. Assigning an ID does not resolve a public product name or customer-selectable-option decision.
+The following IDs are stable internal catalogue identifiers. The original seven-product IDs are unique within that cohort; the later additions also have distinct product and variant IDs in the current catalogue data. They use descriptive lowercase, hyphen-separated identifiers; they are not SKUs, future URL slugs, or customer-facing claims. The first product-level image is the selected catalogue primary; variant image lists provide confirmed colour/design galleries. Assigning an ID does not resolve a public product name or customer-selectable-option decision.
 
 | Product | Product ID | Variant IDs |
 | --- | --- | --- |
@@ -553,10 +565,16 @@ The following IDs are stable internal catalogue identifiers and are unique acros
 | Æther Tote Bags | `aether-tote-bags` | Red/Black Diagonal: `aether-tote-red-black-diagonal`; Black/White African Hut: `aether-tote-black-white-african-hut`; Chocolate/Dust Brown: `aether-tote-chocolate-dust-brown` |
 | Æther Vintage Backpack | `aether-vintage-backpack` | Grey: `aether-vintage-backpack-grey`; Tan/Brown: `aether-vintage-backpack-tan-brown` |
 | Æther Heritage Leather Sling Bag | `aether-heritage-sling-bag` | Brown: `aether-heritage-sling-bag-brown`; Black: `aether-heritage-sling-bag-black` |
+| Æther Contrast Tote Bag | aether-contrast-tote-bag | Black/White: aether-contrast-tote-bag-black-white |
+| Æther Urban Trekker Backpack | aether-urban-trekker-backpack | Charcoal Grey/Black: aether-urban-trekker-backpack-charcoal-grey-black |
+| Æther Noir Backpack | aether-noir-backpack | Black/White Stitching: aether-noir-backpack-black-white-stitching |
+| Æther Noir Weave Tote | aether-noir-weave-tote | Black: aether-noir-weave-tote-black |
+| Aria Backpack | aria-backpack | Olive Brown: aria-backpack-olive-brown; Tan Brown: aria-backpack-tan-brown |
+| Aria Laptop Pouch | aria-laptop-pouch | Olive Brown: aria-laptop-pouch-olive-brown; Tan Brown: aria-laptop-pouch-tan-brown |
 
-Image-to-variant mapping recorded in `data/catalogue.json`: Voyager colour pairs map by matching filenames and visible colours; Gravel's two Gray/Black views map to its recorded Gray/Black configuration; Cross-Body's two Gray/Black and two Brown/Black views map to matching variants; Vintage's Grey and Tan/Brown pairs map to matching variants; Sling's two Tan Brown views and one Black view map to Brown and Black variants. Tote images map to Red/Black Diagonal (`Assets/Aether Tote (2).jpeg`), Black/White African Hut (`Assets/Aether Tote.jpeg`), and Chocolate/Dust Brown (`Assets/choco tote.jpg`). Duffel images remain product-level only because visual evidence does not distinguish sizes. The primary images selected above are the first image in each product's ordered image list. For Voyager and multi-colour products, this is a catalogue-card image choice only; it does not make that colour the default or preferred variant.
+Image-to-variant mapping is recorded in `data/catalogue.json`: Voyager colour pairs map by matching filenames and visible colours; Gravel's two Gray/Black views map to its recorded Gray/Black configuration; Cross-Body's two Gray/Black and two Brown/Black views map to matching variants; Vintage's Grey and Tan/Brown pairs map to matching variants; Sling's two Tan Brown views and one Black view map to Brown and Black variants. Tote images map to Red/Black Diagonal (`Assets/Aether Tote (2).jpeg`), Black/White African Hut (`Assets/Aether Tote.jpeg`), and Chocolate/Dust Brown (`Assets/choco tote.jpg`). Duffel images remain product-level only because visual evidence does not distinguish sizes. The primary images selected above are the first image in each product's ordered image list. For Voyager and multi-colour products, this is a catalogue-card image choice only; it does not make that colour the default or preferred variant.
 
-**Historical note — superseded:** the earlier Stage 3I record said `data/catalogue.json` contained only draft identity, image, and stock information, and that prices, descriptions, names, and availability had not been transferred. Later approved data-preparation stages populated those fields. The current data file contains the seven draft product records, approved market prices, bilingual descriptions and names where resolved, image mappings, stock quantities, and publication/copy approval flags described in this handover. All seven publication statuses remain `draft` and all publication approval flags remain `false`; copy approval does not publish a product.
+**Historical note — superseded:** Early Stage 3I and Stage 3M snapshots described a seven-product draft catalogue. Later stages added the remaining products and populated prices, bilingual copy, image mappings, and stock. The current catalogue contains 13 records with published/approved/copy-approved flags for local development visibility. This is not an online deployment or production-release authorization.
 
 ## 6. Completeness and unresolved owner decisions
 
@@ -564,7 +582,7 @@ Image-to-variant mapping recorded in `data/catalogue.json`: Voyager colour pairs
 
 - Stock is one shared physical pool across Kenya, Uganda, and Tanzania, tracked per variant. Every product has at least one variant record; a single configuration uses one default variant. The market selector does not create or change stock quantities.
 - Product-level market prices are explicit. Variants inherit the parent price unless a deliberate, explicitly approved market-specific override is recorded. No automatic currency conversion is allowed.
-- All 15 current variants have physically verified quantities dated 24 November 2026; see the individual product records. Future unverified variants must remain hidden. Verified stock above zero is available for ready-made display; verified zero is out of stock and cannot be purchased ready-made.
+- At the 24 November 2026 checkpoint, the original 15 variants had 42 physically verified units. Four later variants were verified on 1 December 2026 (14 units), and the four Aria variants on 15 December 2026 (20 units). The current total is 23 variants and 76 physically verified units. Unverified quantities must not be presented as current stock. Verified stock above zero is available for ready-made display; verified zero is out of stock and cannot be purchased ready-made.
 - The owner manually updates the structured data file after every physical inventory change, including all-channel sales, restocking, damage, loss, removal from sale, and confirmed resaleable returns. No automatic deduction, reservation, or real-time synchronization is claimed.
 - A product is eligible for a selected market when it has an explicitly approved parent price for that market or every sellable, physically verified in-stock variant has an explicitly approved price for that market. The Duffel uses variant-level overrides for Small and Large; no other market's price is substituted.
 - Cards show a fixed price when eligible variants have the same effective selected-market price, or `From [lowest applicable market price]` when they differ. Only physically verified variants with stock above zero contribute. Product-page price follows selected market and variant.
@@ -572,13 +590,13 @@ Image-to-variant mapping recorded in `data/catalogue.json`: Voyager colour pairs
 
 ### Remaining catalogue readiness issues
 
-- All 15 variants have owner-confirmed physically verified quantities dated 24 November 2026, totaling 42 units. These are one shared stock pool across Kenya, Uganda, and Tanzania. Exact quantities are associated with their recorded variants/designs.
+- The original seven-product cohort had 15 variants and 42 physically verified units on 24 November 2026. The current 13-product catalogue has 23 variants and 76 physically verified units, including the four Aria variants verified on 15 December 2026. Stock is one shared pool across Kenya, Uganda, and Tanzania; each quantity is recorded on its variant.
 - All three Tote designs now have visually matched images, including Chocolate/Dust Brown mapped to `Assets/choco tote.jpg`. Duffel image-to-size mapping remains unresolved because the photos do not distinguish Small from Large.
 - The catalogue convention supports a single configuration as one variant and selectable choices as multiple variants; the current UI shows one variant without a selector and a selector when multiple variants exist. There is no explicit default-variant field. Per Stage 3P-1, Gray/Black is the Gravel's only configuration currently available. The single existing variant record is retained; this does not imply permanent exclusivity.
 - Primary images and visually supported colour/design mappings are recorded in Section 5.1. Duffel size mapping remains unsupported.
-- Final product publication readiness remains unestablished. Blanket approval covers existing documented content but does not itself publish products or establish missing information.
-- Stage 3M identified Cross-Body, Heritage Travel Duffel, and Vintage Backpack as product-level candidates, not publication-approved products. Their records remain drafts; no publication authorization was given.
-- Whether English-only publication may temporarily be allowed remains a general policy question for future listings; all seven current products have approved English and Swahili descriptions.
+- Local visibility is enabled for all 13 records under the existing publication gate. This does not establish external production readiness or authorize deployment; rendered desktop/mobile, keyboard, screen-reader, contrast, and final release checks remain outstanding.
+- Stage 3M was a historical audit of the original seven-product set. Stage 3Q-1 later enabled local development visibility through the normal publication fields. That local state does not authorize an external production release.
+- Whether English-only publication may temporarily be allowed remains a general policy question for future listings. All 13 current records have English and Swahili names and descriptions, with copy approval flags enabled for local visibility.
 
 ### Product-specific unresolved items
 
@@ -598,7 +616,7 @@ Stage 3O resolved the Tote material and Heritage Sling name decisions. Stage 3P-
 
 - Category wording: Handbags versus Purses, broader Sling Bags versus Crossbody Bags taxonomy, Men/Women/Kids taxonomy, and Chest Bags taxonomy remain owner-controlled and deferred. Preserve the existing `Crossbody Bags` label for the Cross-Body Bag record; no category or taxonomy restructuring is part of this stage.
 - Use product-level market prices inherited by variants unless an explicit, approved variant override exists. No per-colour price confirmation is pending unless an actual override is proposed.
-- Shared stock across Kenya, Uganda, and Tanzania is approved. Variant/design-level physical verification for all 15 variants is recorded for 24 November 2026; the quantities total 42 units.
+- Shared stock across Kenya, Uganda, and Tanzania is approved. Physical verification is recorded for all 23 variants across 24 November, 1 December, and 15 December 2026. The quantities total 76 units.
 - Ready-made processing is **3 working days from full payment confirmation and official processing start**. Custom production is **7 working days from receipt of the 50% deposit and official production start**. Both exclude transit; communicate delays.
 - Delivery is charged separately in Kenya, Uganda, and Tanzania. Doorstep delivery and in-person collection are available for ready-made and customized orders. No fixed transit time is approved; communicate it individually by destination and courier. Collection does not automatically incur delivery charges.
 - Ready-made orders require 100% payment before processing. Custom orders require a 50% deposit before production and the remaining 50% before dispatch, delivery, or collection, unless an explicitly agreed exception applies. Payment milestones are separate from customer-facing enquiry statuses; no provider or payment integration is selected.
@@ -621,15 +639,17 @@ These requirements are future work only; nothing in this section is implemented 
 3. Build catalogue presentation to accommodate additional products and owner-supplied variants without redesigning the data contract for every addition.
 4. Use the inspected image and variant associations recorded in Section 5.1; the Duffel size-to-image association remains unresolved until evidence distinguishes Small from Large.
 5. Defer the homepage Hero redesign. It is a separate future task and is not a prerequisite to documenting this catalogue.
-6. Do not prematurely add a backend, payments, checkout, admin, or inventory service. The current catalogue work remains a static-site stage until a later approved platform decision.
+6. The static browser cart and WhatsApp order-request checkout are implemented. Do not represent them as confirmed orders or connected payments. Backend, payment processing, admin, and transactional inventory remain future work.
 7. Keep the current site and untracked project work intact. Do not turn this handover into a website change.
 
 ## 8. Current state and next owner decisions
 
-All 15 variant/design quantities are physically verified, and the three Tote designs have matching images. Stage 3O confirms PU leather for the parent Tote product and selects `Æther Heritage Leather Sling Bag` for both Sling name fields. Stage 3P-1 confirms that the Swahili Voyager description omits dimensions and Gray/Black is the Gravel's only currently available configuration. The Duffel size-to-image mapping, Tote dimensions/weight, Vintage Backpack gender classification, and broader taxonomy remain deferred or unconfirmed. Stable IDs and supported primary/variant image associations are recorded in Section 5.1. Existing bilingual descriptions and documented catalogue information are blanket-approved effective 22 November 2026; Duffel regional prices are included in that approval while remaining identified as calculated. Do not treat this handover approval as website publication.
+As of 15 December 2026, the catalogue data contains 13 products, 23 variants, approved prices for Kenya, Uganda, and Tanzania, bilingual names/descriptions, and 76 physically verified units. All four Aria variants (backpack and pouch, Olive Brown and Tan Brown) have five verified units each dated 15 December 2026. All 13 records have local visibility flags enabled; no external deployment or production release is recorded.
 
-The static catalogue browsing MVP is implemented in the existing website architecture. The Cross-Body Bag, Heritage Travel Duffel, and Vintage Backpack were product-level candidates in the read-only Stage 3M assessment; that assessment did not approve or publish them. The Stage 3M product-specific decisions have since been resolved as recorded above. Obtain explicit product-by-product publication authorization before changing any publication status. Keep `index.html` as the homepage. Checkout, payment, operational contact/enquiry, backend, admin, automatic stock reservation/deduction, and transactional inventory remain future work and are not current capabilities.
+The earlier seven-product blanket approval remains the record for the original catalogue cohort; later product-specific approvals and confirmations are retained with their records. The Heritage Duffel size-to-image mapping remains unresolved. Tote dimensions/weight, Vintage Backpack gender classification, and the broader category taxonomy remain unconfirmed or deferred. The Voyager Swahili product description omits dimensions by owner decision.
+
+The local catalogue uses a browser-stored cart and WhatsApp order-request checkout. Payment processing, confirmed order creation, stock reservation/deduction, backend, and admin tools are not implemented.
 
 ## 9. Scope and review note
 
-This document consolidates owner-supplied information, records the visual asset audit, and reconciles the blanket owner approval effective 22 November 2026 with later stock and data confirmations. Seven draft catalogue records exist in `data/catalogue.json`; all seven remain unpublished. Earlier stage notes describing the data file as identity/image/stock-only are historical and superseded. Stage 3N was documentation-only; Stage 3O and Stage 3P-1 subsequently applied the owner-confirmed material, name, description, and configuration decisions. Those confirmations do not authorize publication.
+This document consolidates owner-supplied information, asset associations, approvals, and later stock confirmations. The original seven-product sections remain the detailed historical record for that cohort; the current 13-product table and catalogue data are authoritative for the current product set. Published/approved flags support local development visibility only and do not record external deployment or production release.

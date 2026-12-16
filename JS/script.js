@@ -452,6 +452,9 @@
   }
 
   function stockLabel(variant) {
+    if (!isVerifiedStock(variant.stock)) {
+      return language === "en" ? "Availability being verified" : "Upatikanaji unathibitishwa";
+    }
     if (variant.stock.quantity === 0) {
       return language === "en" ? "0 available · Out of stock" : "0 inapatikana · Imeisha";
     }
@@ -653,6 +656,8 @@
 
   function variantSwatchColors(variant) {
     const label = variant?.label?.en?.toLowerCase() || "";
+    if (label.includes("olive brown")) return ["#71553a"];
+    if (label.includes("tan brown")) return ["#a87951"];
     const palette = [
       ["jungle green", "#315343"],
       ["dust brown", "#76513c"],
@@ -768,8 +773,7 @@
     const listings = showAllProducts || showWishlistOnly || searchTerm
       ? availableListings
       : featuredProductIds.map((id) => availableListings.find((product) => product.id === id)).filter(Boolean);
-    const ariaOfferCards = isShopPage ? ariaOfferListings(category, searchTerm) : [];
-    const listingCount = listings.length + ariaOfferCards.length;
+    const listingCount = listings.length;
     catalogEmpty.hidden = listingCount > 0;
     catalogGrid.hidden = listingCount === 0;
     catalogState.hidden = listingCount > 0;
@@ -799,7 +803,6 @@
 
     setText(catalogState, "");
     for (const product of listings) catalogGrid.append(createProductCard(product));
-    for (const item of ariaOfferCards) catalogGrid.append(createAriaOfferCard(item));
     observeScrollReveal(catalogGrid.querySelectorAll(".product-card"), true);
   }
 
@@ -822,165 +825,6 @@
       card.append(image, category, title, price, actions);
       catalogGrid.append(card);
     }
-  }
-
-  // Aria items are separate request-only listings with owner-supplied KSh prices.
-  function ariaOfferListings(category, searchTerm) {
-    const offerItems = [
-      {
-        id: "aria-backpack",
-        category: "backpacks",
-        name: { en: "Aria Backpack", sw: "Aria Backpack" },
-        price: 28000,
-        variants: [
-          { id: "aria-backpack-olive-brown", label: "Olive Brown", image: "Assets/Olive Brown Leather Backpack.png", secondaryImage: "Assets/Olive-Brown Leather Backpack.png", stock: 5, swatch: "#71553a" },
-          { id: "aria-backpack-tan-brown", label: "Tan Brown", image: "Assets/Tan Brown Leather Backpack.png", secondaryImage: "Assets/Tan Brown Leather Backpack 2.png", stock: 5, swatch: "#a87951" },
-        ],
-        search: "aria backpack full-grain leather heritage",
-      },
-      {
-        id: "aria-laptop-pouch",
-        category: "wallets",
-        name: { en: "Aria Laptop Pouch", sw: "Aria Laptop Pouch" },
-        price: 7000,
-        variants: [
-          { id: "aria-laptop-pouch-olive-brown", label: "Olive Brown", image: "Assets/Olive Brown Leather laptop Sleeve.png", stock: 5, swatch: "#71553a" },
-          { id: "aria-laptop-pouch-tan-brown", label: "Tan Brown", image: "Assets/Tan Brown Leather Laptop Pouch.png", stock: 5, swatch: "#a87951" },
-        ],
-        search: "aria laptop pouch tablet",
-      },
-    ];
-    return offerItems.filter((item) => (!showWishlistOnly || wishlistedProductIds.has(item.id))
-      && (category === "all" || item.category === category)
-      && (!searchTerm || `${item.name.en} ${item.name.sw} ${item.search}`.toLocaleLowerCase().includes(searchTerm)));
-  }
-
-  function createAriaOfferCard(item) {
-    let selectedVariant = item.variants[0];
-    const card = makeElement("article", "product-card aria-offer-product-card");
-    const hasAlternateAngle = item.variants.some((variant) => variant.secondaryImage);
-    if (hasAlternateAngle) card.classList.add("aria-offer-product-card--has-alt");
-    const imageButton = makeElement("button", "product-card-image");
-    imageButton.type = "button";
-    imageButton.setAttribute("aria-label", language === "en"
-      ? `View ${item.name[language]} details`
-      : `Tazama maelezo ya ${item.name[language]}`);
-    const image = makeImage({ src: selectedVariant.image, alt: item.name }, language, "product-card-image-primary");
-    imageButton.append(image);
-    let secondaryImage = null;
-    imageButton.addEventListener("click", () => window.aetherOpenAriaItemDetails?.(item.id, selectedVariant.id));
-    const media = makeElement("div", "product-card-media");
-    const wishlistProduct = { id: item.id, name: item.name };
-    const wishlistButton = makeElement("button", "wishlist-toggle");
-    wishlistButton.type = "button";
-    wishlistButton.dataset.wishlistProductId = item.id;
-    wishlistButton.setAttribute("aria-pressed", String(wishlistedProductIds.has(item.id)));
-    updateWishlistButton(wishlistButton, wishlistProduct);
-    const heartIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    heartIcon.setAttribute("viewBox", "0 0 24 24");
-    heartIcon.setAttribute("fill", "none");
-    heartIcon.setAttribute("stroke", "currentColor");
-    heartIcon.setAttribute("stroke-width", "1.7");
-    heartIcon.setAttribute("stroke-linecap", "round");
-    heartIcon.setAttribute("stroke-linejoin", "round");
-    heartIcon.setAttribute("aria-hidden", "true");
-    const heartPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    heartPath.setAttribute("d", "M20.8 8.7c0 5.1-8.8 10.1-8.8 10.1S3.2 13.8 3.2 8.7a4.5 4.5 0 0 1 8.8-1.1 4.5 4.5 0 0 1 8.8 1.1Z");
-    heartIcon.append(heartPath);
-    wishlistButton.append(heartIcon);
-    wishlistButton.addEventListener("click", () => toggleProductWishlist(wishlistProduct));
-    media.append(imageButton, wishlistButton);
-
-    const category = makeElement("p", "product-card-category", categoryLabels[item.category][language]);
-    const name = makeElement("h3", "product-card-name", item.name[language]);
-    const price = makeElement("p", "product-card-price", `KSh ${new Intl.NumberFormat("en-KE").format(item.price)}`);
-    const priceRow = makeElement("div", "product-card-price-row");
-    priceRow.append(price);
-    const totalStock = item.variants.reduce((sum, variant) => sum + variant.stock, 0);
-    priceRow.append(makeElement("p", "product-card-stock-total", language === "en" ? `${totalStock} in stock` : `${totalStock} zinapatikana`));
-    const variantPicker = makeElement("fieldset", "variant-swatch-fieldset product-card-variant-swatches");
-    variantPicker.append(makeElement("legend", "variant-label", language === "en" ? "Choose a colour" : "Chagua rangi"));
-    const swatches = makeElement("div", "variant-swatches");
-    const selectedVariantName = makeElement("p", "variant-selected-name");
-    const updateSelectedVariant = () => {
-      image.src = selectedVariant.image;
-      image.alt = `${item.name.en} — ${selectedVariant.label}`;
-      if (selectedVariant.secondaryImage) {
-        const secondaryRecord = {
-          src: selectedVariant.secondaryImage,
-          alt: { en: `${item.name.en} — ${selectedVariant.label}, alternate view`, sw: `${item.name.sw} — ${selectedVariant.label}, mwonekano mwingine` },
-        };
-        if (secondaryImage) {
-          secondaryImage.src = secondaryRecord.src;
-          secondaryImage.alt = localized(secondaryRecord.alt);
-        } else {
-          secondaryImage = makeImage(secondaryRecord, language, "product-card-image-secondary");
-          imageButton.append(secondaryImage);
-        }
-      } else if (secondaryImage) {
-        secondaryImage.remove();
-        secondaryImage = null;
-      }
-      selectedVariantName.textContent = language === "en"
-        ? `${selectedVariant.label} · ${selectedVariant.stock} in stock`
-        : `${selectedVariant.label} · ${selectedVariant.stock} zinapatikana`;
-    };
-    item.variants.forEach((variant) => {
-      const label = makeElement("label", "variant-swatch-option");
-      const input = makeElement("input", "variant-swatch-input");
-      input.type = "radio";
-      input.name = `product-card-${item.id}-colour`;
-      input.value = variant.id;
-      input.checked = variant.id === selectedVariant.id;
-      input.setAttribute("aria-label", language === "en"
-        ? `${item.name.en} — ${variant.label} colour`
-        : `${item.name.sw} — rangi ya ${variant.label}`);
-      const swatch = makeElement("span", "variant-swatch");
-      swatch.style.background = variant.swatch;
-      swatch.setAttribute("aria-hidden", "true");
-      label.append(input, swatch);
-      input.addEventListener("change", () => {
-        selectedVariant = item.variants.find((option) => option.id === input.value) || item.variants[0];
-        updateSelectedVariant();
-      });
-      swatches.append(label);
-    });
-    variantPicker.append(swatches, selectedVariantName);
-    updateSelectedVariant();
-    const addToCartButton = makeElement("button", "product-card-cart", language === "en" ? "Add to cart" : "Ongeza kwenye kikapu");
-    addToCartButton.type = "button";
-    addToCartButton.disabled = selectedMarket !== "KE";
-    addToCartButton.title = selectedMarket === "KE"
-      ? (language === "en" ? "Add this item to your WhatsApp order request." : "Ongeza bidhaa hii kwenye ombi lako la oda kupitia WhatsApp.")
-      : (language === "en" ? "An approved price for this market is not available." : "Bei iliyoidhinishwa ya soko hili haipatikani.");
-    addToCartButton.setAttribute("aria-label", `${language === "en" ? "Add to cart" : "Ongeza kwenye kikapu"} ${item.name[language]}`);
-    addToCartButton.addEventListener("click", () => {
-      const result = window.aetherAddAriaRequestItem?.(item.id, selectedVariant.id.replace(`${item.id}-`, ""));
-      if (!result?.ok) {
-        const message = result?.reason === "market"
-          ? (language === "en" ? "An approved price for this market is not available." : "Bei iliyoidhinishwa ya soko hili haipatikani.")
-          : (language === "en" ? "This item could not be added to your cart." : "Bidhaa hii haikuweza kuongezwa kwenye kikapu.");
-        notifyHeaderTool(message);
-        return;
-      }
-      animateCartButton(addToCartButton);
-      notifyHeaderTool(language === "en"
-        ? `${item.name.en} · ${selectedVariant.label} added to cart.`
-        : `${item.name.sw} · ${selectedVariant.label} limeongezwa kwenye kikapu.`);
-    });
-    const detailsButton = makeElement("button", "product-card-link", language === "en" ? "View bag" : "Tazama begi");
-    detailsButton.type = "button";
-    detailsButton.addEventListener("click", () => window.aetherOpenAriaItemDetails?.(item.id, selectedVariant.id));
-    const actions = makeElement("div", "product-card-actions");
-    actions.append(addToCartButton, detailsButton);
-    const details = makeElement("div", "product-card-details");
-    details.append(category, name, priceRow, variantPicker, actions);
-    card.append(media, details);
-    return card;
-  }
-
-  function openAriaOffer() {
-    window.dispatchEvent(new CustomEvent("aether:open-aria-offer"));
   }
 
   // Observe meaningful page sections and newly rendered cards without a scroll listener.
@@ -1163,11 +1007,13 @@
     addToCartButton.type = "button";
     const availableVariants = verifiedVariants(product).filter((variant) => variant.stock.quantity > 0
       && Number.isFinite(priceFor(product, variant)));
-    let selectedCardVariant = availableVariants[0] || null;
+    const selectableVariants = availableVariants.length ? availableVariants : product.variants.filter((variant) =>
+      !isVerifiedStock(variant.stock) && Number.isFinite(priceFor(product, variant)));
+    let selectedCardVariant = selectableVariants[0] || null;
     let cardVariantControl = null;
     let cardVariantLabel = null;
-    if (availableVariants.length > 1) {
-      const swatchColors = availableVariants.map(variantSwatchColors);
+    if (selectableVariants.length > 1) {
+      const swatchColors = selectableVariants.map(variantSwatchColors);
       const useColorSwatches = swatchColors.every((colors) => colors.length > 0);
       if (useColorSwatches) {
         const setCardVariantImages = (variant) => {
@@ -1194,7 +1040,7 @@
           const name = selectedCardVariant ? localized(selectedCardVariant.label) : "";
           selectedName.textContent = language === "en" ? `Selected colour: ${name}` : `Rangi iliyochaguliwa: ${name}`;
         };
-        availableVariants.forEach((variant, index) => {
+        selectableVariants.forEach((variant, index) => {
           const inputId = `product-card-${product.id}-variant-${index}`;
           const label = makeElement("label", "variant-swatch-option");
           const input = makeElement("input", "variant-swatch-input");
@@ -1210,9 +1056,10 @@
           label.htmlFor = inputId;
           label.append(input, swatch);
           input.addEventListener("change", () => {
-            selectedCardVariant = availableVariants.find((item) => item.id === input.value) || null;
+            selectedCardVariant = selectableVariants.find((item) => item.id === input.value) || null;
             updateSelectedName();
-            addToCartButton.disabled = !selectedCardVariant;
+            addToCartButton.disabled = !selectedCardVariant || !isVerifiedStock(selectedCardVariant.stock)
+              || selectedCardVariant.stock.quantity < 1 || !Number.isFinite(priceFor(product, selectedCardVariant));
             // Follow explicit variant images; otherwise keep the family-level image.
             setCardVariantImages(selectedCardVariant);
           });
@@ -1225,21 +1072,23 @@
         cardVariantLabel = makeElement("label", "product-card-variant-label", language === "en" ? "Choose a size" : "Chagua ukubwa");
         cardVariantControl = makeElement("select", "product-card-variant-select");
         cardVariantControl.setAttribute("aria-label", language === "en" ? `Choose a size for ${localized(product.name)}` : `Chagua ukubwa wa ${localized(product.name)}`);
-        for (const variant of availableVariants) {
+        for (const variant of selectableVariants) {
           const option = makeElement("option", "", localized(variant.label));
           option.value = variant.id;
           cardVariantControl.append(option);
         }
         cardVariantControl.addEventListener("change", () => {
-          selectedCardVariant = availableVariants.find((variant) => variant.id === cardVariantControl.value) || null;
-          addToCartButton.disabled = !selectedCardVariant;
+          selectedCardVariant = selectableVariants.find((variant) => variant.id === cardVariantControl.value) || null;
+          addToCartButton.disabled = !selectedCardVariant || !isVerifiedStock(selectedCardVariant.stock)
+            || selectedCardVariant.stock.quantity < 1 || !Number.isFinite(priceFor(product, selectedCardVariant));
         });
         cardVariantLabel.append(cardVariantControl);
       }
-    } else if (availableVariants.length === 1 && product.variants.length > 1) {
-      cardVariantLabel = makeElement("p", "product-card-variant-label", localized(availableVariants[0].label));
+    } else if (selectableVariants.length === 1 && product.variants.length > 1) {
+      cardVariantLabel = makeElement("p", "product-card-variant-label", localized(selectableVariants[0].label));
     }
-    addToCartButton.disabled = availableVariants.length === 0;
+    addToCartButton.disabled = !selectedCardVariant || !isVerifiedStock(selectedCardVariant.stock)
+      || selectedCardVariant.stock.quantity < 1 || !Number.isFinite(priceFor(product, selectedCardVariant));
     addToCartButton.title = language === "en" ? "Add the selected option to your cart." : "Ongeza chaguo lililochaguliwa kwenye kikapu.";
     addToCartButton.setAttribute("aria-label", (language === "en" ? "Add to cart " : "Ongeza kwenye kikapu ") + localized(product.name));
     addToCartButton.addEventListener("click", () => addVariantWithFeedback(product, selectedCardVariant, addToCartButton));
@@ -1313,11 +1162,13 @@
     const matches = visibleProducts("all").filter((product) => product.id === productId);
     activeProduct = matches.length === 1 ? matches[0] : null;
     if (!activeProduct) return;
+    const variants = activeProduct.variants;
     const availableVariants = verifiedVariants(activeProduct);
-    const preferredVariant = availableVariants.find((variant) => variant.id === preferredVariantId);
+    const preferredVariant = variants.find((variant) => variant.id === preferredVariantId);
     activeVariantId = (preferredVariant
       || availableVariants.find((variant) => variant.stock.quantity > 0)
-      || availableVariants[0])?.id || null;
+      || availableVariants[0]
+      || variants[0])?.id || null;
     activeImageIndex = 0;
     renderProductDetail();
     if (!productDialog.open) {
@@ -1363,7 +1214,7 @@
   function renderProductDetail() {
     if (!activeProduct) return;
     const product = activeProduct;
-    const variants = verifiedVariants(product);
+    const variants = product.variants;
     const selectedVariant = variants.find((variant) => variant.id === activeVariantId) || null;
     productDetailContent.replaceChildren();
 
