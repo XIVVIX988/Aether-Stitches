@@ -269,6 +269,15 @@
         ],
         "createdAt": "2026-11-29T16:10:24.073Z",
         "reason": "Agent: the shared rating-stars gradient encodes the filled rating fraction elsewhere and is not rendered on checkout."
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "our-story.html"
+        ],
+        "createdAt": "2026-12-11T14:31:28.764Z",
+        "reason": "Agent: the finding is from the shared 0.06em tracking on a short uppercase market notice label, not body copy"
       }
     ]
   }

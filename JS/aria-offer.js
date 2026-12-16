@@ -91,29 +91,45 @@
     "aria-backpack": {
       name: "Aria Backpack",
       price: 28000,
+      description: [
+        "Crafted from full-grain leather, The Aria is a timeless companion designed for those who appreciate refined style and everyday functionality. Its rich chocolate-brown finish, classic flap design and subtle æ branding give it a character that transcends trends.",
+        "With a dedicated padded laptop compartment, front flap pocket, interior zipped pocket and cotton-lined interior, it brings order to your everyday carry without compromising on style.",
+        "Each backpack comes with a complimentary matching padded leather tablet pouch.",
+      ],
       variants: {
         "olive-brown": { id: "aria-backpack-olive-brown", image: ariaColors["olive-brown"].backpackImage, stock: 5 },
         "tan-brown": { id: "aria-backpack-tan-brown", image: ariaColors["tan-brown"].backpackImage, stock: 5 },
       },
       features: [
         ["Full-grain leather", "Ngozi ya full-grain"],
-        ['15" × 11" × 5"', '15" × 11" × 5"'],
+        ['Dimensions: 15" H × 11" L × 5" W', 'Vipimo: 15" H × 11" L × 5" W'],
         ["Padded laptop compartment", "Sehemu ya laptop yenye padding"],
-        ["Front flap pocket and interior zipped pocket", "Mfuko wa mbele wenye flap na mfuko wa ndani wenye zipu"],
-        ["Cotton lining, antique-gold hardware and æ embossing", "Lining ya pamba, vifaa vya antique-gold na alama ya æ"],
+        ["Front flap pocket", "Mfuko wa mbele wenye flap"],
+        ["Interior zipped pocket", "Mfuko wa ndani wenye zipu"],
+        ["Cotton lining", "Lining ya pamba"],
+        ["Complimentary matching padded leather tablet pouch", "Pouch ya ngozi yenye padding inayolingana, ya zawadi"],
       ],
     },
     "aria-laptop-pouch": {
       name: "Aria Laptop Pouch",
       price: 7000,
+      description: [
+        "Designed for those who appreciate simplicity without compromising on functionality, The Heritage Laptop Sleeve is crafted from full-grain leather in a rich chocolate-brown finish. Its clean silhouette, refined stitching and subtle embossed æ branding make it an understated essential for carrying your devices.",
+        "Thoughtfully designed with two dedicated compartments, it accommodates a 13-inch laptop and a 10-inch tablet, keeping both devices neatly separated and conveniently within reach. Whether heading to a meeting, working on the move or navigating your everyday routine, it offers a refined and practical way to carry your technology.",
+      ],
       variants: {
         "olive-brown": { id: "aria-laptop-pouch-olive-brown", image: ariaColors["olive-brown"].pouchImage, stock: 5 },
         "tan-brown": { id: "aria-laptop-pouch-tan-brown", image: ariaColors["tan-brown"].pouchImage, stock: 5 },
       },
       features: [
-        ['13" × 10"', '13" × 10"'],
-        ["Padded laptop area on one side", "Sehemu yenye padding ya laptop upande mmoja"],
-        ['Padded tablet area on the other side for a 9" × 7" tablet', 'Sehemu yenye padding ya tablet upande mwingine kwa tablet ya 9" × 7"'],
+        ["Full-grain leather", "Ngozi ya full-grain"],
+        ["Rich chocolate-brown finish", "Rangi ya chocolate brown"],
+        ['Dimensions: 13" × 10"', 'Vipimo: 13" × 10"'],
+        ["Two dedicated compartments", "Sehemu mbili maalum za kuhifadhi"],
+        ["Fits a 13-inch laptop", "Inatoshea laptop ya inchi 13"],
+        ["Separate compartment for a 10-inch tablet", "Sehemu tofauti ya tablet ya inchi 10"],
+        ["Refined stitched detailing", "Mishono iliyokamilishwa kwa umakini"],
+        ["Signature embossed æ branding", "Chapa ya æ iliyobonyezwa kwa alama yake"],
       ],
     },
   };
@@ -130,6 +146,7 @@
         <div class="aria-offer-visual"><img class="aria-item-detail-image" alt="" loading="lazy"></div>
         <div class="aria-offer-details">
           <p class="aria-item-detail-price"></p>
+          <p class="aria-item-detail-description"></p>
           <fieldset class="aria-colour-picker">
             <legend data-en="Choose a colour" data-sw="Chagua rangi">Choose a colour</legend>
             <div class="variant-swatches"></div>
@@ -145,6 +162,7 @@
   const itemDetailTitle = itemDialog.querySelector("#aria-item-detail-title");
   const itemDetailImage = itemDialog.querySelector(".aria-item-detail-image");
   const itemDetailPrice = itemDialog.querySelector(".aria-item-detail-price");
+  const itemDetailDescription = itemDialog.querySelector(".aria-item-detail-description");
   const itemDetailSwatches = itemDialog.querySelector(".aria-colour-picker .variant-swatches");
   const itemDetailStock = itemDialog.querySelector(".aria-item-detail-stock");
   const itemDetailFeatures = itemDialog.querySelector(".aria-offer-specs");
@@ -221,6 +239,8 @@
     activeColorId = item.variants[variantId?.replace(`${itemId}-`, "")] ? variantId.replace(`${itemId}-`, "") : "olive-brown";
     itemDetailTitle.textContent = item.name;
     itemDetailPrice.textContent = `KSh ${new Intl.NumberFormat("en-KE").format(item.price)}`;
+    itemDetailDescription.textContent = item.description.join("\n\n");
+    itemDetailDescription.style.whiteSpace = "pre-line";
     renderItemDetailSwatches();
     refreshItemDetail();
     itemDialog.showModal();
@@ -282,7 +302,7 @@
               <div><h3 data-en="Aria Laptop Pouch" data-sw="Aria Laptop Pouch">Aria Laptop Pouch</h3><p data-en="13&quot; × 10&quot; · KSh 7,000" data-sw="13&quot; × 10&quot; · KSh 7,000">13&quot; × 10&quot; · KSh 7,000</p></div>
             </article>
           </div>
-          <p class="aria-offer-pouch-detail" data-en="The pouch has a padded laptop area on one side and a padded tablet area on the other, sized for a 9&quot; × 7&quot; tablet." data-sw="Pouch ina sehemu yenye padding ya laptop upande mmoja na sehemu yenye padding ya tablet upande mwingine, yenye nafasi ya tablet ya 9&quot; × 7&quot;.">The pouch has a padded laptop area on one side and a padded tablet area on the other, sized for a 9&quot; × 7&quot; tablet.</p>
+          <p class="aria-offer-pouch-detail" data-en="The pouch has two dedicated compartments for a 13-inch laptop and a 10-inch tablet." data-sw="Pouch ina sehemu mbili maalum za kuhifadhi laptop ya inchi 13 na tablet ya inchi 10.">The pouch has two dedicated compartments for a 13-inch laptop and a 10-inch tablet.</p>
           <fieldset class="aria-colour-picker aria-bundle-colour-picker">
             <legend data-en="Choose a colour for the set" data-sw="Chagua rangi ya seti">Choose a colour for the set</legend>
             <div class="variant-swatches">

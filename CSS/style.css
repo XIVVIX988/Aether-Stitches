@@ -953,6 +953,130 @@ h3 {
   background: var(--paper);
 }
 
+.our-story-page > .story-origin {
+  padding-block: clamp(72px, 9vw, 132px);
+  grid-template-columns: minmax(240px, .75fr) minmax(0, 1.25fr);
+  gap: clamp(36px, 8vw, 112px);
+  align-items: start;
+  background: #F2EFDC;
+}
+
+.story-origin-heading {
+  position: sticky;
+  top: 138px;
+}
+
+.story-year {
+  display: block;
+  margin: 0 0 24px;
+  color: var(--gold-deep);
+  font: 500 clamp(64px, 9vw, 116px)/.8 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.055em;
+}
+
+.story-origin-heading h2 {
+  max-width: 440px;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.02;
+}
+
+.story-origin-copy {
+  max-width: 700px;
+  padding-top: 0;
+}
+
+.story-origin-copy > p {
+  max-width: 62ch;
+  margin: 0 0 24px;
+  color: var(--ink-soft);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.story-origin-copy > p:last-child {
+  margin: 38px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(23, 23, 20, .28);
+  color: var(--ink);
+  font: 400 clamp(23px, 2.5vw, 32px)/1.25 Georgia, 'Times New Roman', serif;
+}
+
+.story-process {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(58px, 7vw, 92px) 7vw clamp(52px, 6vw, 78px);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.story-process-heading {
+  max-width: 700px;
+  margin-bottom: clamp(36px, 5vw, 62px);
+}
+
+.story-process-heading .section-label {
+  color: var(--gold);
+}
+
+.story-process-heading h2 {
+  margin: 0;
+  color: var(--paper);
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: .98;
+}
+
+.story-process-list {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  border-top: 1px solid rgba(255, 253, 247, .32);
+}
+
+.story-process-list li {
+  min-width: 0;
+  padding: 21px clamp(14px, 2vw, 28px) 0 0;
+}
+
+.story-process-list li + li {
+  padding-left: clamp(14px, 2vw, 28px);
+  border-left: 1px solid rgba(255, 253, 247, .2);
+}
+
+.story-process-list li > span {
+  display: block;
+  margin-bottom: 24px;
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+
+.story-process-list strong {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--paper);
+  font: 400 28px/1.1 Georgia, 'Times New Roman', serif;
+}
+
+.story-process-list p {
+  max-width: 27ch;
+  margin: 0;
+  color: rgba(255, 253, 247, .78);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.story-sourcing-note {
+  max-width: 74ch;
+  margin: clamp(36px, 5vw, 58px) 0 0 auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 253, 247, .2);
+  color: rgba(255, 253, 247, .78);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
 .story-heading .section-label {
   margin-bottom: 15px;
 }
@@ -1276,6 +1400,11 @@ h3 {
   margin: 0 0 20px;
   font-size: clamp(38px, 4.4vw, 56px);
   line-height: 1;
+}
+
+.homepage-story-copy .story-page-title {
+  max-width: 600px;
+  font-size: clamp(42px, 5.4vw, 68px);
 }
 
 .homepage-story-copy > p:not(.home-craft-label) {
@@ -1951,6 +2080,67 @@ h3 {
 
   .category-option {
     padding-inline: 9px;
+  }
+}
+
+@media (max-width: 760px) {
+  .our-story-page > .story-origin {
+    padding: 64px 22px 72px;
+    display: block;
+  }
+
+  .story-origin-heading {
+    position: static;
+    margin-bottom: 34px;
+  }
+
+  .story-year {
+    margin-bottom: 18px;
+    font-size: clamp(60px, 18vw, 86px);
+  }
+
+  .story-origin-copy {
+    padding-top: 0;
+  }
+
+  .story-origin-copy > p {
+    font-size: 16px;
+  }
+
+  .story-process {
+    padding: 60px 22px;
+  }
+
+  .story-process-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 28px;
+  }
+
+  .story-process-list li:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 460px) {
+  .story-process-list {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  .story-process-list li,
+  .story-process-list li + li {
+    padding: 20px 0;
+    border-left: 0;
+    border-bottom: 1px solid rgba(255, 253, 247, .2);
+  }
+
+  .story-process-list li > span {
+    margin-bottom: 12px;
+  }
+
+  .story-process-list p {
+    max-width: 42ch;
   }
 }
 
@@ -3044,7 +3234,7 @@ button.is-button-pressed:not(:disabled) {
 }
 
 .hero-actions .button {
-  border-radius: 999px;
+  border-radius: 4px;
   padding-inline: 26px;
 }
 

@@ -977,6 +977,482 @@
           "approved": true
         }
       }
+    },
+    {
+      "id": "aether-contrast-tote-bag",
+      "publication": {
+        "status": "published",
+        "approved": true,
+        "copyApproved": {
+          "en": true,
+          "sw": true
+        }
+      },
+      "name": {
+        "en": "Æther Contrast Tote Bag",
+        "sw": "Æther Contrast Tote Bag"
+      },
+      "category": "totes",
+      "description": {
+        "en": "The Contrast Tote brings functionality and bold design together in a distinctive black-and-white finish. Designed for everyday versatility, it features a spacious interior, a front zippered pocket for quick-access essentials and thoughtfully positioned side compartments for carrying items such as bottles or accessories.\n\nThe contrasting panels give it a striking visual identity, while its structured construction and sturdy handles make it a dependable companion for work, errands or everyday outings. It is practical, expressive and designed to carry more than just the essentials.\n\nDetails: Black and white contrasting design; spacious main compartment; front zippered pocket; side utility pockets; sturdy carry handles; Æther Stitches branding.",
+        "sw": "Contrast Tote inaunganisha matumizi rahisi na muundo wa kuvutia wenye rangi nyeusi na nyeupe. Imeundwa kwa matumizi mbalimbali ya kila siku, ikiwa na sehemu kuu yenye nafasi ya kutosha, mfuko wa mbele wenye zipu kwa vitu unavyohitaji kufikia haraka, na mifuko ya pembeni iliyowekwa kwa ajili ya vitu kama chupa au vifaa vingine.\n\nPaneli za rangi tofauti huipa mwonekano wa kipekee, huku muundo wake thabiti na mishikio imara ikiifanya iwe rafiki kwa kazi, shughuli za kila siku au matembezi. Ni begi la matumizi na lenye mwonekano wa kipekee, lililoundwa kubeba zaidi ya vitu muhimu pekee.\n\nVipengele: Muundo wa rangi nyeusi na nyeupe; sehemu kuu yenye nafasi; mfuko wa mbele wenye zipu; mifuko ya pembeni; mishikio imara; chapa ya Æther Stitches."
+      },
+      "specifications": [
+        {
+          "label": {
+            "en": "Material",
+            "sw": "Nyenzo"
+          },
+          "value": {
+            "en": "PU leather",
+            "sw": "PU leather"
+          }
+        }
+      ],
+      "marketPrices": {
+        "KE": {
+          "amount": 2500,
+          "approved": true
+        },
+        "UG": {
+          "amount": 70000,
+          "approved": true
+        },
+        "TZ": {
+          "amount": 55000,
+          "approved": true
+        }
+      },
+      "customEnquiryAvailable": true,
+      "images": [
+        {
+          "src": "Assets/Aether Contrast Tote.jpeg",
+          "alt": {
+            "en": "Æther Contrast Tote Bag in black and white, showing its front and side pockets",
+            "sw": "Æther Contrast Tote Bag ya rangi nyeusi na nyeupe, ikionyesha mfuko wa mbele na wa pembeni"
+          }
+        },
+        {
+          "src": "Assets/Aether Contrast Tote 1.jpeg",
+          "alt": {
+            "en": "Detail view of the Æther Contrast Tote Bag",
+            "sw": "Mwonekano wa karibu wa Æther Contrast Tote Bag"
+          }
+        },
+        {
+          "src": "Assets/Aether Contrast Tote 2.jpeg",
+          "alt": {
+            "en": "Additional view of the Æther Contrast Tote Bag",
+            "sw": "Mwonekano mwingine wa Æther Contrast Tote Bag"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "id": "aether-contrast-tote-bag-black-white",
+          "label": {
+            "en": "Black/White",
+            "sw": "Nyeusi/Nyeupe"
+          },
+          "stock": {
+            "quantity": 2,
+            "verifiedAt": "2026-12-01"
+          },
+          "priceOverrides": {},
+          "images": [
+            {
+              "src": "Assets/Aether Contrast Tote.jpeg",
+              "alt": {
+                "en": "Æther Contrast Tote Bag in black and white, showing its front and side pockets",
+                "sw": "Æther Contrast Tote Bag ya rangi nyeusi na nyeupe, ikionyesha mfuko wa mbele na wa pembeni"
+              }
+            },
+            {
+              "src": "Assets/Aether Contrast Tote 1.jpeg",
+              "alt": {
+                "en": "Detail view of the Æther Contrast Tote Bag",
+                "sw": "Mwonekano wa karibu wa Æther Contrast Tote Bag"
+              }
+            },
+            {
+              "src": "Assets/Aether Contrast Tote 2.jpeg",
+              "alt": {
+                "en": "Additional view of the Æther Contrast Tote Bag",
+                "sw": "Mwonekano mwingine wa Æther Contrast Tote Bag"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aether-urban-trekker-backpack",
+      "publication": {
+        "status": "published",
+        "approved": true,
+        "copyApproved": {
+          "en": true,
+          "sw": true
+        }
+      },
+      "name": {
+        "en": "Æther Urban Trekker Backpack",
+        "sw": "Æther Urban Trekker Backpack"
+      },
+      "category": "backpacks",
+      "description": {
+        "en": "Meet the Æther Urban Trekker Backpack, built for movement, everyday utility and a style that stands out. Its charcoal-grey and black combination, multi-pocket design and distinctive front cord detailing give it a contemporary look while keeping functionality in focus.\n\nWith a spacious main compartment, multiple zippered pockets and side compartments for everyday essentials, the Urban Trekker helps keep belongings organised on the way to class, work or out for the day.\n\nFeatures: Two-tone charcoal grey and black design; spacious main compartment; multiple zippered storage compartments; side pockets; front cord-lacing detail; Æther Stitches branding. Ready for the everyday. Built for the journey.",
+        "sw": "Æther Urban Trekker Backpack imeundwa kwa shughuli za kila siku na matumizi yenye nafasi ya kutosha. Mchanganyiko wa rangi ya kijivu cha makaa na nyeusi, mifuko mingi na kamba za mapambo mbele huipa mwonekano wa kisasa pamoja na matumizi rahisi.\n\nIna sehemu kuu yenye nafasi, mifuko kadhaa yenye zipu na mifuko ya pembeni kwa vitu muhimu vya kila siku. Urban Trekker hukusaidia kupanga vitu vyako ukienda darasani, kazini au kwenye shughuli nyingine.\n\nVipengele: Muundo wa rangi mbili, kijivu cha makaa na nyeusi; sehemu kuu yenye nafasi; mifuko mingi yenye zipu; mifuko ya pembeni; kamba za mapambo mbele; chapa ya Æther Stitches. Imeundwa kwa siku za kawaida na safari zako."
+      },
+      "specifications": [
+        {
+          "label": {
+            "en": "Material",
+            "sw": "Nyenzo"
+          },
+          "value": {
+            "en": "PU leather",
+            "sw": "PU leather"
+          }
+        },
+        {
+          "label": {
+            "en": "Dimensions",
+            "sw": "Vipimo"
+          },
+          "value": {
+            "en": "15\" H × 11\" L × 6\" W",
+            "sw": "15\" H × 11\" L × 6\" W"
+          }
+        }
+      ],
+      "marketPrices": {
+        "KE": {
+          "amount": 2700,
+          "approved": true
+        },
+        "UG": {
+          "amount": 75600,
+          "approved": true
+        },
+        "TZ": {
+          "amount": 59400,
+          "approved": true
+        }
+      },
+      "customEnquiryAvailable": true,
+      "images": [
+        {
+          "src": "Assets/Aether Urban Trekker.jpeg",
+          "alt": {
+            "en": "Æther Urban Trekker Backpack in charcoal grey and black",
+            "sw": "Æther Urban Trekker Backpack ya rangi ya kijivu cha makaa na nyeusi"
+          }
+        },
+        {
+          "src": "Assets/Aether Urban Trekker 1.jpeg",
+          "alt": {
+            "en": "Additional view of the Æther Urban Trekker Backpack",
+            "sw": "Mwonekano mwingine wa Æther Urban Trekker Backpack"
+          }
+        },
+        {
+          "src": "Assets/Aether Urban Trekker 2.jpeg",
+          "alt": {
+            "en": "Detail view of the Æther Urban Trekker Backpack",
+            "sw": "Mwonekano wa karibu wa Æther Urban Trekker Backpack"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "id": "aether-urban-trekker-backpack-charcoal-grey-black",
+          "label": {
+            "en": "Charcoal Grey/Black",
+            "sw": "Kijivu cha makaa/Nyeusi"
+          },
+          "stock": {
+            "quantity": 7,
+            "verifiedAt": "2026-12-01"
+          },
+          "priceOverrides": {},
+          "images": [
+            {
+              "src": "Assets/Aether Urban Trekker.jpeg",
+              "alt": {
+                "en": "Æther Urban Trekker Backpack in charcoal grey and black",
+                "sw": "Æther Urban Trekker Backpack ya rangi ya kijivu cha makaa na nyeusi"
+              }
+            },
+            {
+              "src": "Assets/Aether Urban Trekker 1.jpeg",
+              "alt": {
+                "en": "Additional view of the Æther Urban Trekker Backpack",
+                "sw": "Mwonekano mwingine wa Æther Urban Trekker Backpack"
+              }
+            },
+            {
+              "src": "Assets/Aether Urban Trekker 2.jpeg",
+              "alt": {
+                "en": "Detail view of the Æther Urban Trekker Backpack",
+                "sw": "Mwonekano wa karibu wa Æther Urban Trekker Backpack"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aether-noir-backpack",
+      "publication": {
+        "status": "published",
+        "approved": true,
+        "copyApproved": {
+          "en": true,
+          "sw": true
+        }
+      },
+      "name": {
+        "en": "Æther Noir Backpack",
+        "sw": "Æther Noir Backpack"
+      },
+      "category": "backpacks",
+      "description": {
+        "en": "The Æther Noir Backpack is designed for women who appreciate elegance, practicality and distinctive style. Its black finish, contrasting white stitching and structured silhouette add a refined touch to everyday carry.\n\nIt has a spacious main compartment, front pockets for easy access, adjustable shoulder straps, a distinctive flap, and a sturdy top handle. It is suited to work, campus, travel and everyday use.\n\nFeatures: 15\" H × 6\" W × 11\" L; structured backpack with flap closure; spacious main compartment and multiple front pockets; adjustable shoulder straps and sturdy top handle; textured black PU leather with contrasting white stitching; Æther Stitches signature detailing.",
+        "sw": "Æther Noir Backpack imeundwa kwa wanawake wanaopenda mtindo maridadi, matumizi rahisi na mwonekano wa kipekee. Uso wake mweusi, mishono nyeupe na umbo lake thabiti huongeza mvuto katika matumizi ya kila siku.\n\nIna sehemu kuu yenye nafasi, mifuko ya mbele inayofikika kwa urahisi, kamba za mabegani zinazoweza kurekebishwa, flap ya kipekee na mpini imara wa juu. Inafaa kwa kazi, chuo, safari na matumizi ya kila siku.\n\nVipengele: Vipimo 15\" H × 6\" W × 11\" L; umbo thabiti lenye kifuniko cha flap; sehemu kuu na mifuko kadhaa ya mbele; kamba za mabegani zinazorekebishika na mpini wa juu; PU leather nyeusi yenye texture na mishono nyeupe; chapa ya Æther Stitches."
+      },
+      "specifications": [
+        {
+          "label": {
+            "en": "Material",
+            "sw": "Nyenzo"
+          },
+          "value": {
+            "en": "PU leather",
+            "sw": "PU leather"
+          }
+        },
+        {
+          "label": {
+            "en": "Dimensions",
+            "sw": "Vipimo"
+          },
+          "value": {
+            "en": "15\" H × 6\" W × 11\" L",
+            "sw": "15\" H × 6\" W × 11\" L"
+          }
+        }
+      ],
+      "marketPrices": {
+        "KE": {
+          "amount": 2700,
+          "approved": true
+        },
+        "UG": {
+          "amount": 75600,
+          "approved": true
+        },
+        "TZ": {
+          "amount": 59400,
+          "approved": true
+        }
+      },
+      "customEnquiryAvailable": true,
+      "images": [
+        {
+          "src": "Assets/Aether Noir Backpack.jpeg",
+          "alt": {
+            "en": "Æther Noir Backpack in black with contrasting white stitching",
+            "sw": "Æther Noir Backpack nyeusi yenye mishono nyeupe"
+          }
+        },
+        {
+          "src": "Assets/Aether Noir Backpack 1.jpeg",
+          "alt": {
+            "en": "Detail view of the Æther Noir Backpack",
+            "sw": "Mwonekano wa karibu wa Æther Noir Backpack"
+          }
+        },
+        {
+          "src": "Assets/Aether Noir Backpack 2.jpeg",
+          "alt": {
+            "en": "Additional view of the Æther Noir Backpack",
+            "sw": "Mwonekano mwingine wa Æther Noir Backpack"
+          }
+        },
+        {
+          "src": "Assets/Aether  Noir Backpack 3.jpeg",
+          "alt": {
+            "en": "Close detail of the Æther Noir Backpack",
+            "sw": "Mwonekano wa karibu wa Æther Noir Backpack"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "id": "aether-noir-backpack-black-white-stitching",
+          "label": {
+            "en": "Black/White Stitching",
+            "sw": "Nyeusi/Mishono nyeupe"
+          },
+          "stock": {
+            "quantity": 1,
+            "verifiedAt": "2026-12-01"
+          },
+          "priceOverrides": {},
+          "images": [
+            {
+              "src": "Assets/Aether Noir Backpack.jpeg",
+              "alt": {
+                "en": "Æther Noir Backpack in black with contrasting white stitching",
+                "sw": "Æther Noir Backpack nyeusi yenye mishono nyeupe"
+              }
+            },
+            {
+              "src": "Assets/Aether Noir Backpack 1.jpeg",
+              "alt": {
+                "en": "Detail view of the Æther Noir Backpack",
+                "sw": "Mwonekano wa karibu wa Æther Noir Backpack"
+              }
+            },
+            {
+              "src": "Assets/Aether Noir Backpack 2.jpeg",
+              "alt": {
+                "en": "Additional view of the Æther Noir Backpack",
+                "sw": "Mwonekano mwingine wa Æther Noir Backpack"
+              }
+            },
+            {
+              "src": "Assets/Aether  Noir Backpack 3.jpeg",
+              "alt": {
+                "en": "Close detail of the Æther Noir Backpack",
+                "sw": "Mwonekano wa karibu wa Æther Noir Backpack"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aether-noir-weave-tote",
+      "publication": {
+        "status": "published",
+        "approved": true,
+        "copyApproved": {
+          "en": true,
+          "sw": true
+        }
+      },
+      "name": {
+        "en": "Æther Noir Weave Tote",
+        "sw": "Æther Noir Weave Tote"
+      },
+      "category": "totes",
+      "description": {
+        "en": "The Æther Noir Weave Tote pairs practical space with a distinctive look. It has a woven-panel detail, textured black finish and gold-tone zipper accents.\n\nThe spacious interior, zippered compartments and side pockets keep everyday essentials organised and within reach. Sturdy shoulder handles make it easy to carry from workdays to everyday outings.\n\nFeatures: Textured black PU leather with woven detailing; spacious main compartment; zippered compartments; side pockets; sturdy shoulder handles; gold-tone zipper accents and Æther Stitches branding.",
+        "sw": "Æther Noir Weave Tote inaunganisha nafasi ya matumizi ya kila siku na mwonekano wa kipekee. Ina mapambo ya paneli zilizofumwa, uso mweusi wenye texture na zipu zenye rangi ya dhahabu.\n\nSehemu yake kuu yenye nafasi, sehemu zenye zipu na mifuko ya pembeni hukusaidia kupanga vitu vyako na kuvifikia kwa urahisi. Mishikio imara ya begani hurahisisha kubeba begi hili kazini au kwenye shughuli za kila siku.\n\nVipengele: PU leather nyeusi yenye texture na mapambo yaliyofumwa; sehemu kuu yenye nafasi; sehemu zenye zipu; mifuko ya pembeni; mishikio imara ya begani; zipu za rangi ya dhahabu na chapa ya Æther Stitches."
+      },
+      "specifications": [
+        {
+          "label": {
+            "en": "Material",
+            "sw": "Nyenzo"
+          },
+          "value": {
+            "en": "PU leather",
+            "sw": "PU leather"
+          }
+        }
+      ],
+      "marketPrices": {
+        "KE": {
+          "amount": 2200,
+          "approved": true
+        },
+        "UG": {
+          "amount": 61600,
+          "approved": true
+        },
+        "TZ": {
+          "amount": 48400,
+          "approved": true
+        }
+      },
+      "customEnquiryAvailable": true,
+      "images": [
+        {
+          "src": "Assets/Aether Noir Weave Tote.jpeg",
+          "alt": {
+            "en": "Æther Noir Weave Tote in black with woven panels and gold-tone zippers",
+            "sw": "Æther Noir Weave Tote nyeusi yenye paneli zilizofumwa na zipu za rangi ya dhahabu"
+          }
+        },
+        {
+          "src": "Assets/Aether Noir Weave Tote 1.jpeg",
+          "alt": {
+            "en": "Detail view of the Æther Noir Weave Tote and its zipper compartments",
+            "sw": "Mwonekano wa karibu wa Æther Noir Weave Tote na sehemu zake zenye zipu"
+          }
+        },
+        {
+          "src": "Assets/Aether Noir Weave Tote 2.jpeg",
+          "alt": {
+            "en": "Close detail of the Æther Noir Weave Tote handle and woven panel",
+            "sw": "Mwonekano wa karibu wa mpini na paneli iliyofumwa ya Æther Noir Weave Tote"
+          }
+        },
+        {
+          "src": "Assets/Aether Noir Weave Tote 3.jpeg",
+          "alt": {
+            "en": "Detail view of the Æther Noir Weave Tote side pockets",
+            "sw": "Mwonekano wa karibu wa mifuko ya pembeni ya Æther Noir Weave Tote"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "id": "aether-noir-weave-tote-black",
+          "label": {
+            "en": "Black",
+            "sw": "Nyeusi"
+          },
+          "stock": {
+            "quantity": 4,
+            "verifiedAt": "2026-12-01"
+          },
+          "priceOverrides": {},
+          "images": [
+            {
+              "src": "Assets/Aether Noir Weave Tote.jpeg",
+              "alt": {
+                "en": "Æther Noir Weave Tote in black with woven panels and gold-tone zippers",
+                "sw": "Æther Noir Weave Tote nyeusi yenye paneli zilizofumwa na zipu za rangi ya dhahabu"
+              }
+            },
+            {
+              "src": "Assets/Aether Noir Weave Tote 1.jpeg",
+              "alt": {
+                "en": "Detail view of the Æther Noir Weave Tote and its zipper compartments",
+                "sw": "Mwonekano wa karibu wa Æther Noir Weave Tote na sehemu zake zenye zipu"
+              }
+            },
+            {
+              "src": "Assets/Aether Noir Weave Tote 2.jpeg",
+              "alt": {
+                "en": "Close detail of the Æther Noir Weave Tote handle and woven panel",
+                "sw": "Mwonekano wa karibu wa mpini na paneli iliyofumwa ya Æther Noir Weave Tote"
+              }
+            },
+            {
+              "src": "Assets/Aether Noir Weave Tote 3.jpeg",
+              "alt": {
+                "en": "Detail view of the Æther Noir Weave Tote side pockets",
+                "sw": "Mwonekano wa karibu wa mifuko ya pembeni ya Æther Noir Weave Tote"
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "recordTemplate": {
