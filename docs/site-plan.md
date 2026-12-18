@@ -131,11 +131,11 @@ Repair page/FAQ → submit order/contact details and issue photos → Aether ass
 2. **Payments:** select payment provider(s) and operational integration for the supported markets. No provider is selected or connected; do not imply M-Pesa or another method is available.
 3. **Delivery detail:** define operational handling for separately charged delivery in all three markets. No fixed transit times are approved; communicate individually by destination and courier. Collection arrangements are agreed individually.
 4. **Returns:** the request window is 7 calendar days; confirm condition requirements, exclusions, remedies, and return-shipping responsibility.
-5. **Lifetime repairs:** clarify whether labor is covered, which parts/materials are excluded, assessment turnaround, and who pays shipping. Keep the intentional-damage exclusion explicit.
+5. **Lifetime repairs:** assessment turnaround (up to 5 working days after receipt) and shipping (Kenya: Æther pays the return leg; Uganda/Tanzania: customer pays both ways) were confirmed on 17 December 2026 and are shown on the Delivery & Care page. Still clarify whether labor is covered and which parts/materials are excluded. Keep the intentional-damage exclusion explicit.
 6. **Custom terms:** 50% deposit and remaining 50% balance milestones, with the seven-working-day start condition, are confirmed. Quote validity, revisions and cancellation rules remain unresolved.
 7. **Enquiry operations and privacy:** define the manual/service process, access controls, upload validation/limits, privacy notice, and retention/deletion policy before implementing persistent enquiries or uploads. The confirmed retention principle is only as long as needed for enquiry handling, accepted orders and legitimate business records; no period is set.
 8. **Contact details:** WhatsApp number, email, social accounts, collection arrangements, and support hours.
-9. **Collaboration intake:** partnership types (co-designed collections, creator features, corporate gifting, wholesale, other) and preferred contact route.
+9. **Collaboration intake:** the Collaborate page now names the two confirmed partners (Ngima, Dera na Vitenge) and offers two WhatsApp routes: team/company bags and co-designed bags. Still decide whether to add creator features, wholesale or other partnership types.
 10. **Production platform:** select an ecommerce platform or custom stack later for live checkout, payment integrations, enquiry handling, and no-code admin.
 
 ## 9. Historical refined build prompt

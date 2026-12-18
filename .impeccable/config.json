@@ -278,6 +278,15 @@
         ],
         "createdAt": "2026-12-11T14:31:28.764Z",
         "reason": "Agent: the finding is from the shared 0.06em tracking on a short uppercase market notice label, not body copy"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "shop.html"
+        ],
+        "createdAt": "2026-12-16T06:42:39.563Z",
+        "reason": "The sole scan result is the short uppercase market-notice label from shared CSS; that label is a sanctioned use of tracking, and the market notice is not rendered on the Shop page."
       }
     ]
   }

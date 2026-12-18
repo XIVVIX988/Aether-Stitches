@@ -59,9 +59,7 @@
           <a href="shop.html?category=sling" data-en="Sling bags" data-sw="Mikoba ya bega">Sling bags</a>
           <a href="shop.html?category=crossbody" data-en="Crossbody bags" data-sw="Mikoba ya kuvuka kifua">Crossbody bags</a>
           <a href="shop.html?category=totes" data-en="Tote bags" data-sw="Mifuko ya tote">Tote bags</a>
-          <a href="shop.html?category=handbags" data-en="Purses" data-sw="Pochi za mkononi">Purses</a>
           <a href="shop.html?category=wallets" data-en="Wallets" data-sw="Pochi">Wallets</a>
-          <a href="shop.html?category=caps" data-en="Caps" data-sw="Kofia">Caps</a>
         </div>
       </div>
       <a href="our-story.html" data-en="Our story" data-sw="Kuhusu sisi">Our story</a>
@@ -156,17 +154,19 @@
       <div class="home-category-grid">
         <a class="home-category-card" href="shop.html?category=totes">
           <img src="Assets/hero-model-1.jpg" alt="Model carrying the Chocolate/Dust Brown Tote" width="1122" height="1402" loading="lazy">
-          <span class="home-category-title" data-en="Tote bags" data-sw="Mifuko ya tote">Tote bags</span>
+          <span class="home-category-label"><span class="home-category-title" data-en="Tote bags" data-sw="Mifuko ya tote">Tote bags</span><span class="home-category-count" data-category-count="totes"></span></span>
         </a>
         <a class="home-category-card" href="shop.html?category=backpacks">
           <img src="Assets/hero-model-7.jpeg" alt="Model with the Grey Vintage Backpack" width="1122" height="1402" loading="lazy">
-          <span class="home-category-title" data-en="Backpacks" data-sw="Mikoba ya mgongoni">Backpacks</span>
+          <span class="home-category-label"><span class="home-category-title" data-en="Backpacks" data-sw="Mikoba ya mgongoni">Backpacks</span><span class="home-category-count" data-category-count="backpacks"></span></span>
         </a>
         <a class="home-category-card" href="shop.html?category=sling">
           <img src="Assets/hero-model-2.jpeg" alt="Model wearing the Brown Heritage Leather Sling Bag" width="1122" height="1402" loading="lazy">
-          <span class="home-category-title" data-en="Sling bags" data-sw="Mikoba ya bega">Sling bags</span>
+          <span class="home-category-label"><span class="home-category-title" data-en="Sling bags" data-sw="Mikoba ya bega">Sling bags</span><span class="home-category-count" data-category-count="sling"></span></span>
         </a>
       </div>
+      <!-- JavaScript lists the other bag types that currently have products, with live counts. -->
+      <nav class="home-category-more" id="home-category-more" aria-label="More bag types" data-aria-en="More bag types" data-aria-sw="Aina nyingine za mifuko" hidden></nav>
       <a class="home-category-all" href="shop.html" data-en="Explore all bag types" data-sw="Tazama aina zote za mifuko">Explore all bag types</a>
     </section>
 
@@ -237,9 +237,10 @@
         <h2 id="partner-section-title" data-en="Our partners" data-sw="Washirika wetu">Our partners</h2>
       </div>
       <div class="partner-logos" aria-label="Æther Stitches partners">
-        <div class="partner-logo"><img class="partner-logo-enigma" src="Assets/Collab 1.png" alt="Enigma" width="2170" height="725" loading="lazy"></div>
-        <div class="partner-logo"><img class="partner-logo-dena" src="Assets/Collab 2.png" alt="Dena Vintage" width="1474" height="1067" loading="lazy"></div>
+        <div class="partner-logo"><img class="partner-logo-ngima" src="Assets/Collab 1.png" alt="Ngima" width="2170" height="725" loading="lazy"></div>
+        <div class="partner-logo"><img class="partner-logo-dera-na-vitenge" src="Assets/Collab 2.png" alt="Dera na Vitenge" width="1474" height="1067" loading="lazy"></div>
       </div>
+      <a class="partner-section-link" href="collaborate.html#collab-partners" data-en="See what we made together" data-sw="Tazama tulichotengeneza pamoja">See what we made together</a>
     </section>
     <section class="story-section homepage-story homepage-collab" aria-labelledby="homepage-collab-title">
       <div class="homepage-story-image"><img src="Assets/brand collab.png" alt="Æther Stitches collaborators reviewing handbag designs and material samples at a workshop table" width="1122" height="1400" loading="lazy"></div>

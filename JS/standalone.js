@@ -153,6 +153,14 @@
     document.querySelectorAll("[data-aria-en][data-aria-sw]").forEach((element) => {
       element.setAttribute("aria-label", element.dataset[`aria${language === "en" ? "En" : "Sw"}`]);
     });
+    document.querySelectorAll("img[data-alt-en][data-alt-sw]").forEach((image) => {
+      image.alt = image.dataset[`alt${language === "en" ? "En" : "Sw"}`];
+    });
+    // WhatsApp links carry a pre-filled message in both languages.
+    document.querySelectorAll("a[data-whatsapp-en][data-whatsapp-sw]").forEach((link) => {
+      const text = link.dataset[`whatsapp${language === "en" ? "En" : "Sw"}`];
+      link.href = `https://wa.me/254792168578?text=${encodeURIComponent(text)}`;
+    });
     if (languageSelect) languageSelect.value = language;
     if (menuButton) menuButton.setAttribute("aria-label", languageNames[language][menuButton.getAttribute("aria-expanded") === "true" ? "menuClose" : "menuOpen"]);
     const filename = window.location.pathname.split("/").pop() || "index.html";

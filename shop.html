@@ -10,7 +10,7 @@
   <title data-en="Shop Bags | Æther Stitches" data-sw="Shop Bags | Æther Stitches">Shop Bags | Æther Stitches</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="CSS/style.css">
   <script src="JS/script.js" defer></script>
   <script src="JS/aria-offer.js" defer></script>
@@ -59,9 +59,7 @@
           <a href="shop.html?category=sling" data-en="Sling bags" data-sw="Mikoba ya bega">Sling bags</a>
           <a href="shop.html?category=crossbody" data-en="Crossbody bags" data-sw="Mikoba ya kuvuka kifua">Crossbody bags</a>
           <a href="shop.html?category=totes" data-en="Tote bags" data-sw="Mifuko ya tote">Tote bags</a>
-          <a href="shop.html?category=handbags" data-en="Purses" data-sw="Pochi za mkononi">Purses</a>
           <a href="shop.html?category=wallets" data-en="Wallets" data-sw="Pochi">Wallets</a>
-          <a href="shop.html?category=caps" data-en="Caps" data-sw="Kofia">Caps</a>
         </div>
       </div>
       <a href="our-story.html" data-en="Our story" data-sw="Kuhusu sisi">Our story</a>
@@ -110,12 +108,25 @@
 
   <!-- This document contains the dedicated content for its navigation destination. -->
   <main id="main">
-<section class="section shop-section" id="shop" aria-labelledby="shop-title">
-      <div class="section-heading">
-        <div><h2 id="shop-title" data-en="Shop all bags" data-sw="Nunua mifuko yote">Shop all bags</h2></div>
-        <div class="catalog-heading-aside">
-          <a class="shop-all-link" id="catalog-shop-all" href="#catalog-grid" aria-expanded="false" aria-controls="catalog-grid category-list" data-en="Shop all bags" data-sw="Nunua mifuko yote">Shop all bags</a>
+    <section class="shop-hero" aria-labelledby="shop-hero-title">
+      <div class="shop-hero-copy">
+        <h1 id="shop-hero-title" data-en="Find your everyday companion." data-sw="Pata begi la kuambatana nawe kila siku.">Find your everyday companion.</h1>
+        <p class="shop-hero-description" data-en="Thoughtfully crafted bags designed to move with you, wherever life takes you." data-sw="Mifuko iliyotengenezwa kwa umakini ili kuambatana nawe popote maisha yanapokupeleka.">Thoughtfully crafted bags designed to move with you, wherever life takes you.</p>
+        <p class="shop-hero-note" data-en="Designed in Kenya. Made by hand." data-sw="Imeundwa Kenya. Imetengenezwa kwa mikono.">Designed in Kenya. Made by hand.</p>
+        <a class="shop-hero-link" href="#catalog-grid" data-en="Explore the bags" data-sw="Gundua mifuko">Explore the bags <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="shop-hero-image">
+        <img src="Assets/hero-model-7.jpeg" alt="Model with the Æther Vintage Backpack" data-alt-en="Model with the Æther Vintage Backpack" data-alt-sw="Mwanamitindo akiwa na Æther Vintage Backpack" fetchpriority="high">
+        <figcaption data-en="Æther Vintage Backpack" data-sw="Æther Vintage Backpack">Æther Vintage Backpack</figcaption>
+      </figure>
+    </section>
+
+    <section class="section shop-section" id="shop" aria-labelledby="shop-title">
+      <div class="shop-intro-row">
+        <div>
+          <h2 id="shop-title" data-en="Shop all bags" data-sw="Nunua mifuko yote">Shop all bags</h2>
         </div>
+        <p class="shop-intro-copy" data-en="Browse the collection by shape, material or the details that matter to you." data-sw="Angalia mkusanyiko kulingana na aina, nyenzo au maelezo muhimu kwako.">Browse the collection by shape, material or the details that matter to you.</p>
       </div>
       <div class="category-list" id="category-list" role="group" aria-label="Choose a bag category" data-aria-en="Choose a bag category" data-aria-sw="Chagua aina ya mkoba">
         <button type="button" class="category-option is-selected" data-category="all" aria-pressed="true" data-en="All bags" data-sw="Mifuko yote">All bags</button>
@@ -124,10 +135,17 @@
         <button type="button" class="category-option" data-category="sling" aria-pressed="false" data-en="Sling bags" data-sw="Mikoba ya bega">Sling bags</button>
         <button type="button" class="category-option" data-category="totes" aria-pressed="false" data-en="Tote bags" data-sw="Mifuko ya mkononi">Tote bags</button>
         <button type="button" class="category-option" data-category="crossbody" aria-pressed="false" data-en="Crossbody bags" data-sw="Mifuko ya kuvuka kifua">Crossbody bags</button>
-        <button type="button" class="category-option" data-category="handbags" aria-pressed="false" data-en="Handbags & purses" data-sw="Mikoba ya mikono na pochi">Handbags &amp; purses</button>
         <button type="button" class="category-option" data-category="wallets" aria-pressed="false" data-en="Wallets" data-sw="Pochi">Wallets</button>
-        <button type="button" class="category-option" data-category="caps" aria-pressed="false" data-en="Caps" data-sw="Kofia">Caps</button>
       </div>
+      <div class="shop-controls" role="group" aria-label="Catalogue filters" data-aria-en="Catalogue filters" data-aria-sw="Vichujio vya bidhaa">
+        <label class="shop-search-field"><span data-en="Search the collection" data-sw="Tafuta kwenye mkusanyiko">Search the collection</span><input id="catalog-search" type="search" placeholder="Search bags" data-placeholder-en="Search bags" data-placeholder-sw="Tafuta mifuko" autocomplete="off"></label>
+        <label><span data-en="Material" data-sw="Nyenzo">Material</span><select id="catalog-material"><option value="" data-en="All materials" data-sw="Nyenzo zote">All materials</option></select></label>
+        <label><span data-en="Availability" data-sw="Upatikanaji">Availability</span><select id="catalog-availability"><option value="all" data-en="All bags" data-sw="Mifuko yote">All bags</option><option value="available" data-en="In stock" data-sw="Zilizopo">In stock</option><option value="unavailable" data-en="Out of stock" data-sw="Zilizoisha">Out of stock</option></select></label>
+        <fieldset class="shop-price-filter"><legend data-en="Price range" data-sw="Kiwango cha bei">Price range</legend><label><span class="sr-only" data-en="Minimum price" data-sw="Bei ya chini">Minimum price</span><input id="catalog-price-min" type="number" min="0" inputmode="decimal" placeholder="Min"></label><span aria-hidden="true">–</span><label><span class="sr-only" data-en="Maximum price" data-sw="Bei ya juu">Maximum price</span><input id="catalog-price-max" type="number" min="0" inputmode="decimal" placeholder="Max"></label></fieldset>
+        <label><span data-en="Sort by" data-sw="Panga kwa">Sort by</span><select id="catalog-sort"><option value="featured" data-en="Featured" data-sw="Zilizochaguliwa">Featured</option><option value="price-asc" data-en="Price: low to high" data-sw="Bei: chini hadi juu">Price: low to high</option><option value="price-desc" data-en="Price: high to low" data-sw="Bei: juu hadi chini">Price: high to low</option><option value="name" data-en="Name: A to Z" data-sw="Jina: A hadi Z">Name: A to Z</option></select></label>
+        <button class="shop-clear-filters" id="catalog-clear-filters" type="button" data-en="Clear filters" data-sw="Futa vichujio">Clear filters</button>
+      </div>
+      <div class="catalog-results-row"><p id="catalog-results-count" role="status" aria-live="polite"></p><p class="catalog-market-note" data-en="Prices reflect your selected market." data-sw="Bei zinaonyesha soko ulilochagua.">Prices reflect your selected market.</p></div>
       <p class="catalog-state-note" id="catalog-state" role="status" aria-live="polite" data-en="Loading bags…" data-sw="Inapakia mifuko…">Loading bags…</p>
       <div class="product-grid" id="catalog-grid" aria-label="Product listings" data-aria-en="Product listings" data-aria-sw="Bidhaa zilizoorodheshwa"></div>
       <div class="catalog-empty" id="catalog-empty" hidden>
@@ -135,6 +153,22 @@
         <p id="catalog-empty-copy" data-en="Try another category or check back later." data-sw="Jaribu aina nyingine ya begi au tembelea tena baadaye.">Try another category or check back later.</p>
       </div>
     </section>
+
+    <section class="section shop-recommendations" id="shop-recommendations" aria-labelledby="shop-recommendations-title" hidden>
+      <div class="section-heading shop-recommendations-heading">
+        <div>
+          <h2 id="shop-recommendations-title" class="product-section-title" data-en="You Might Also Like" data-sw="Unaweza pia kupenda">You Might Also Like</h2>
+          <p class="related-products-intro" data-en="Discover more pieces selected with you in mind." data-sw="Gundua bidhaa nyingine zilizochaguliwa kwa ajili yako.">Discover more pieces selected with you in mind.</p>
+        </div>
+      </div>
+      <div id="shop-recommendations-grid" class="product-grid related-products-grid shop-recommendations-grid" aria-label="Recommended bags" data-aria-en="Recommended bags" data-aria-sw="Mifuko inayopendekezwa"></div>
+    </section>
+
+    <section class="shop-story-band" aria-labelledby="shop-story-title">
+      <img src="Assets/Workshop image.jpg" alt="A maker working in the Æther Stitches workshop" data-alt-en="A maker working in the Æther Stitches workshop" data-alt-sw="Mtengenezaji akifanya kazi katika karakana ya Æther Stitches" loading="lazy">
+      <div><h2 id="shop-story-title" data-en="Crafted with purpose. Made to be carried." data-sw="Imetengenezwa kwa kusudi. Tayari kuambatana nawe.">Crafted with purpose. Made to be carried.</h2><p data-en="Our work begins with an idea and takes shape through careful making. Learn about the people and process behind Æther Stitches." data-sw="Kazi yetu huanza na wazo na kukamilika kwa umakini. Fahamu watu na mchakato ulio nyuma ya Æther Stitches.">Our work begins with an idea and takes shape through careful making. Learn about the people and process behind Æther Stitches.</p><a href="our-story.html" data-en="Read our story" data-sw="Soma hadithi yetu">Read our story <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="shop-custom-cta" aria-labelledby="shop-custom-title"><h2 id="shop-custom-title" data-en="Can't find exactly what you're looking for?" data-sw="Hujapata unachotafuta hasa?">Can't find exactly what you're looking for?</h2><p data-en="Tell us what you have in mind. We'll help shape it into a bag that suits your needs." data-sw="Tuambie unachofikiria. Tutakusaidia kukibadilisha kuwa begi linalokufaa.">Tell us what you have in mind. We'll help shape it into a bag that suits your needs.</p><a class="button button-dark" href="custom-made.html" data-en="Create your custom bag" data-sw="Tengeneza begi lako maalum">Create your custom bag</a></section>
 
     <!-- The dialog shell is static; JavaScript inserts the selected product's detail content. -->
     <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">

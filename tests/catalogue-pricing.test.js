@@ -130,10 +130,11 @@ test("missing selected-market prices do not fall back to another market", () => 
   assert.equal(pricingFor("TZ").hasApprovedMarketPrice(product, "TZ"), false);
 });
 
-test("variant and market change handlers rerender detail pricing without clearing the selected variant", () => {
-  assert.match(script, /input\.addEventListener\("change", \(\) => \{\s*activeVariantId = input\.value;[\s\S]*?renderProductDetail\(\);\s*productDialog\.querySelector[\s\S]*?\}\);/);
-  assert.match(script, /select\.addEventListener\("change", \(\) => \{\s*activeVariantId = select\.value;\s*activeImageIndex = 0;\s*renderProductDetail\(\);/);
-  assert.match(script, /marketSelect\.addEventListener\("change", \(\) => \{\s*selectedMarket = marketSelect\.value;[\s\S]*?if \(activeProduct && productDialog\.open\) \{[\s\S]*?renderProductDetail\(\);/);
+test("variant, market, and product-page selections rerender the matching detail surface", () => {
+  assert.match(script, /input\.addEventListener\("change", \(\) => \{\s*if \(standalone\) pageVariantId = input\.value;\s*else activeVariantId = input\.value;[\s\S]*?renderProductDetail\(standalone\);[\s\S]*?root\.querySelector/);
+  assert.match(script, /select\.addEventListener\("change", \(\) => \{\s*if \(standalone\) pageVariantId = select\.value;\s*else activeVariantId = select\.value;[\s\S]*?renderProductDetail\(standalone\);/);
+  assert.match(script, /marketSelect\.addEventListener\("change", \(\) => \{[\s\S]*?selectedMarket = marketSelect\.value;[\s\S]*?if \(activeProduct && productDialog\.open\) \{[\s\S]*?renderProductDetail\(\);/);
+  assert.match(script, /if \(pageProduct\) renderProductPage\(\);/);
   assert.match(script, /const price = selectedVariant \? priceFor\(product, selectedVariant\) : null;/);
 });
 

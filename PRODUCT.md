@@ -26,13 +26,13 @@ Primary users are everyday consumers buying bags for personal use in Kenya, Ugan
 
 - Core markets are Kenya, Uganda, and Tanzania.
 - KSh is the primary currency; UGX and TSh are also required.
-- Delivery is charged separately in Kenya, Uganda, and Tanzania according to destination and arrangements. Doorstep delivery and in-person collection are available for ready-made and customized orders. Collection does not automatically incur delivery charges.
+- Delivery is charged separately in Kenya, Uganda, and Tanzania according to destination and arrangements, except that orders above the complimentary-shipping threshold ship free (approved 17 December 2026; site thresholds KSh 15,000, UGX 420,000 and TSh 330,000; the team confirms eligibility). Doorstep delivery and in-person collection are available for ready-made and customized orders. Collection does not automatically incur delivery charges.
 - Ready-made orders require full (100%) payment before processing begins. The standard 3-working-day processing period starts after payment confirmation and official processing start.
 - Custom orders require discussion, quotation and confirmation. A 50% deposit is due before production; the standard 7-working-day production period starts after the deposit is received and production officially begins. The remaining 50% is due before dispatch, delivery, or collection unless an explicitly agreed exception applies.
 - Processing/production durations exclude delivery transit. There are no fixed transit-time promises; communicate transit individually according to destination and courier. Communicate relevant delays.
 - No payment provider or integration is selected or implemented. Earlier references to M-Pesa and regional gateways are not authorization to connect a provider.
 - Return requests may be submitted within 7 calendar days.
-- Lifetime repairs are promised subject to conditions; intentionally inflicted damage is excluded.
+- Lifetime repairs are promised subject to conditions; intentionally inflicted damage is excluded. Confirmed 17 December 2026: assessment takes up to 5 working days after the bag is received; in Kenya the customer sends the bag in and Æther Stitches pays to return the repaired bag; in Uganda and Tanzania the customer pays repair shipping both ways. Parts, materials and labour coverage remain unconfirmed.
 
 ## Capabilities and Constraints
 
@@ -55,7 +55,7 @@ Primary users are everyday consumers buying bags for personal use in Kenya, Ugan
 - The user supplied “Why Choose Æther Stitches?” copy emphasizing value, thoughtful craft, honest product representation, customer-centred service, dependable interactions, and personal expression.
 - The user provided Urban Ranch Kenya as the primary inspiration and Home 254 and Denri as supporting references. Learn from their public information architecture and commerce patterns; do not copy their assets or language.
 - The user chose the familiar storefront/category standard for the first page and catalogue. The three named reference sites are the craft and experience quality bar.
-- Collaboration with like-minded creators and brands is part of the business.
+- Collaboration with like-minded creators and brands is part of the business. Confirmed collaborations (approved for public naming 17 December 2026): Ngima (branded bags for the company's employees) and Dera na Vitenge (co-designed bags, including pieces sold through Dera na Vitenge's own website). No photos of the finished collaboration pieces exist.
 
 ## Evidence on Hand
 

@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="CSS/style.css">
   <script src="JS/standalone.js" defer></script>
   <script src="JS/aria-offer.js" defer></script>
+  <script src="JS/custom-order.js" defer></script>
 </head>
 <body>
   <!-- Keyboard users can skip repeated site navigation and go straight to the page content. -->
@@ -59,9 +60,7 @@
           <a href="shop.html?category=sling" data-en="Sling bags" data-sw="Mikoba ya bega">Sling bags</a>
           <a href="shop.html?category=crossbody" data-en="Crossbody bags" data-sw="Mikoba ya kuvuka kifua">Crossbody bags</a>
           <a href="shop.html?category=totes" data-en="Tote bags" data-sw="Mifuko ya tote">Tote bags</a>
-          <a href="shop.html?category=handbags" data-en="Purses" data-sw="Pochi za mkononi">Purses</a>
           <a href="shop.html?category=wallets" data-en="Wallets" data-sw="Pochi">Wallets</a>
-          <a href="shop.html?category=caps" data-en="Caps" data-sw="Kofia">Caps</a>
         </div>
       </div>
       <a href="our-story.html" data-en="Our story" data-sw="Kuhusu sisi">Our story</a>
@@ -109,44 +108,163 @@
   <div class="header-tool-message" id="header-tool-message" role="status" aria-live="polite" hidden></div>
 
   <!-- This document contains the dedicated content for its navigation destination. -->
-  <main id="main">
-<section class="custom-section" id="custom" aria-labelledby="custom-title">
-      <div class="custom-copy">
-        <h2 id="custom-title" data-en="You dream it.<br>We stitch it." data-sw="Unaota.<br>Tunashona.">You dream it.<br>We stitch it.</h2>
-        <p data-en="Tell us about the bag you want, including its shape, material and details. We’ll review your request, send a quote and confirm when we can start." data-sw="Tuambie kuhusu begi unalotaka, umbo lake, nyenzo na maelezo mengine. Tutapitia ombi lako, kukutumia bei na kuthibitisha tutakapoanza.">Tell us about the bag you want, including its shape, material and details. We’ll review your request, send a quote and confirm when we can start.</p>
-        <a class="button button-dark" href="contact.html"><span data-en="Discuss your design" data-sw="Jadili muundo wako">Discuss your design</span><span class="button-arrow" aria-hidden="true"></span></a>
+  <main id="main" class="custom-made-page">
+    <section class="custom-hero" aria-labelledby="custom-title">
+      <div class="custom-hero-copy">
+        <h1 id="custom-title" data-en="You dream it.<br>We stitch it." data-sw="Unaota.<br>Tunashona.">You dream it.<br>We stitch it.</h1>
+        <p class="custom-hero-lede" data-en="Bring us a sketch, a photograph or simply an idea. We’ll talk through the details and prepare a quote for a bag shaped around your needs." data-sw="Tuletee mchoro, picha au wazo tu. Tutazungumza kuhusu maelezo yake na kukuandalia makadirio ya bei ya begi linalokidhi mahitaji yako.">Bring us a sketch, a photograph or simply an idea. We’ll talk through the details and prepare a quote for a bag shaped around your needs.</p>
+        <a class="custom-primary-link" href="#custom-configurator" data-en="Start your design" data-sw="Anza kubuni begi lako">Start your design</a>
+        <p class="custom-hero-note" data-en="A request starts a conversation; production begins only after the design and quote are agreed." data-sw="Ombi huanzisha mazungumzo; uzalishaji huanza baada ya kukubaliana kuhusu muundo na bei.">A request starts a conversation; production begins only after the design and quote are agreed.</p>
       </div>
-      <figure class="custom-image">
-        <img src="Assets/Workshop%20image.jpg" alt="A craftsperson stitching a leather bag at a sewing machine" width="683" height="1024" fetchpriority="high">
+      <figure class="custom-hero-image">
+        <img src="Assets/Workshop%20image.jpg" alt="A craftsperson stitching a leather bag at a sewing machine" data-alt-en="A craftsperson stitching a leather bag at a sewing machine" data-alt-sw="Fundi akishona begi la ngozi kwa mashine ya kushonea" width="683" height="1024" fetchpriority="high">
+        <figcaption data-en="Made by hand in our Siaya workshop" data-sw="Imetengenezwa kwa mikono katika karakana yetu ya Siaya">Made by hand in our Siaya workshop</figcaption>
       </figure>
     </section>
 
-    <section class="custom-process" aria-labelledby="custom-process-title">
-      <div class="custom-process-heading">
-        <h2 id="custom-process-title" data-en="How a custom order takes shape" data-sw="Jinsi ombi maalum linavyotekelezwa">How a custom order takes shape</h2>
-        <p data-en="A clear path from your first idea to a finished bag." data-sw="Hatua zilizo wazi kutoka wazo lako la kwanza hadi begi lililokamilika.">A clear path from your first idea to a finished bag.</p>
+    <section class="custom-journey" aria-labelledby="custom-journey-title">
+      <div class="custom-section-heading">
+        <h2 id="custom-journey-title" data-en="How your idea takes shape" data-sw="Jinsi wazo lako linavyokuwa begi">How your idea takes shape</h2>
+        <p data-en="We’ll discuss the design, source suitable materials, agree on a quote, then begin making your bag." data-sw="Tutazungumza kuhusu muundo, kutafuta nyenzo zinazofaa, kukubaliana kuhusu bei, kisha tuanze kutengeneza begi lako.">We’ll discuss the design, source suitable materials, agree on a quote, then begin making your bag.</p>
       </div>
-      <div class="custom-details">
-        <div class="custom-step"><span>01</span><div><strong data-en="Share the idea" data-sw="Shiriki wazo">Share the idea</strong><p data-en="Send us a sketch or describe the bag you have in mind." data-sw="Tutumie mchoro au tueleze begi unalotaka.">Send us a sketch or describe the bag you have in mind.</p></div></div>
-        <div class="custom-step"><span>02</span><div><strong data-en="Review the quote" data-sw="Pitisha bei">Review the quote</strong><p data-en="Agree on the design and quote." data-sw="Kubali muundo na bei.">Agree on the design and quote.</p></div></div>
-        <div class="custom-step"><span>03</span><div><strong data-en="We begin stitching" data-sw="Tunaanza kushona">We begin stitching</strong><p data-en="Production takes &lt;strong&gt;7 working days&lt;/strong&gt; from the day it begins." data-sw="Uzalishaji huchukua &lt;strong&gt;siku 7 za kazi&lt;/strong&gt; kuanzia siku unapoanza.">Production takes <strong>7 working days</strong> from the day it begins.</p></div></div>
-        <div class="custom-footnote">
-          <strong data-en="Pay a 50% deposit before production." data-sw="Lipa amana ya 50% kabla ya uzalishaji.">Pay a 50% deposit before production.</strong>
-          <p data-en="The remaining 50% is due before dispatch, delivery or collection, unless we agree otherwise." data-sw="Salio la 50% hulipwa kabla ya kutuma, kupeleka au kukabidhi bidhaa, isipokuwa tukubaliane vinginevyo.">The remaining 50% is due before dispatch, delivery or collection, unless we agree otherwise.</p>
-        </div>
-      </div>
+      <ol class="custom-journey-list">
+        <li><span>01</span><div><h3 data-en="Share your idea" data-sw="Shiriki wazo lako">Share your idea</h3><p data-en="Tell us what you need, or share a sketch or reference image." data-sw="Tuambie unachohitaji au shiriki mchoro au picha ya mfano.">Tell us what you need, or share a sketch or reference image.</p></div></li>
+        <li><span>02</span><div><h3 data-en="Discuss the details" data-sw="Jadili maelezo">Discuss the details</h3><p data-en="We’ll talk about the design, materials, features and sourcing." data-sw="Tutazungumza kuhusu muundo, nyenzo, vipengele na upatikanaji wake.">We’ll talk about the design, materials, features and sourcing.</p></div></li>
+        <li><span>03</span><div><h3 data-en="Review your quote" data-sw="Pitisha makadirio ya bei">Review your quote</h3><p data-en="Production starts after you approve the quote and pay a 50% deposit." data-sw="Uzalishaji huanza baada ya kukubali bei na kulipa amana ya 50%.">Production starts after you approve the quote and pay a 50% deposit.</p></div></li>
+        <li><span>04</span><div><h3 data-en="We make your bag" data-sw="Tunatengeneza begi lako">We make your bag</h3><p data-en="Production takes 7 working days from the day work begins." data-sw="Uzalishaji huchukua siku 7 za kazi kuanzia siku kazi inapoanza.">Production takes 7 working days from the day work begins.</p></div></li>
+      </ol>
+      <aside class="custom-payment-note" aria-label="Custom order payment and timing" data-aria-en="Custom order payment and timing" data-aria-sw="Malipo na muda wa agizo maalum">
+        <span class="custom-payment-mark" aria-hidden="true">½</span>
+        <div><strong data-en="A 50% deposit is due before production." data-sw="Amana ya 50% hulipwa kabla ya uzalishaji.">A 50% deposit is due before production.</strong><p data-en="The remaining 50% is due before dispatch, delivery or collection, unless we agree otherwise. The stated 7 working days begin when production starts; transit time is separate." data-sw="Salio la 50% hulipwa kabla ya kutuma, kupeleka au kukabidhi bidhaa, isipokuwa tukubaliane vinginevyo. Siku 7 za kazi huanza uzalishaji unapoanza; muda wa usafirishaji ni tofauti.">The remaining 50% is due before dispatch, delivery or collection, unless we agree otherwise. The stated 7 working days begin when production starts; transit time is separate.</p></div>
+      </aside>
     </section>
 
-    <section class="materials-section" aria-labelledby="materials-title">
-      <div class="materials-heading">
-        <h2 id="materials-title" data-en="Choose your material." data-sw="Chagua nyenzo.">Choose your material.</h2>
-        <p class="materials-note" data-en="Material choices depend on the design. Each product page lists its material." data-sw="Nyenzo hutegemea muundo. Kila ukurasa wa bidhaa unaonyesha nyenzo iliyotumika.">Material choices depend on the design. Each product page lists its material.</p>
+    <section class="custom-designer" id="custom-configurator" aria-labelledby="custom-configurator-title">
+      <div class="custom-section-heading custom-designer-heading">
+        <h2 id="custom-configurator-title" data-en="Shape a bag around your day." data-sw="Buni begi linalokufaa.">Shape a bag around your day.</h2>
+        <p data-en="Use the steps to share a starting point. We’ll follow up to discuss feasibility and prepare a quote." data-sw="Tumia hatua hizi kueleza wazo lako. Tutawasiliana nawe kujadili uwezekano na kuandaa makadirio ya bei.">Use the steps to share a starting point. We’ll follow up to discuss feasibility and prepare a quote.</p>
       </div>
-      <div class="materials-list" role="list">
-        <div role="listitem"><span>01</span><strong data-en="PU leather" data-sw="Ngozi bandia ya PU">PU leather</strong></div>
-        <div role="listitem"><span>02</span><strong data-en="Genuine leather" data-sw="Ngozi halisi">Genuine leather</strong></div>
-        <div role="listitem"><span>03</span><strong data-en="Canvas" data-sw="Kitambaa cha canvas">Canvas</strong></div>
-        <div role="listitem"><span>04</span><strong>Kitenge</strong></div>
+      <div class="custom-designer-layout">
+        <form class="custom-order-form" id="custom-order-form" novalidate>
+          <nav class="custom-progress" aria-label="Custom bag request steps" data-aria-en="Custom bag request steps" data-aria-sw="Hatua za ombi la begi maalum">
+            <ol>
+              <li><button type="button" data-step-link="0"><span>1</span><span data-en="Style" data-sw="Muundo">Style</span></button></li>
+              <li><button type="button" data-step-link="1"><span>2</span><span data-en="Material" data-sw="Nyenzo">Material</span></button></li>
+              <li><button type="button" data-step-link="2"><span>3</span><span data-en="Details" data-sw="Maelezo">Details</span></button></li>
+              <li><button type="button" data-step-link="3"><span>4</span><span data-en="Idea" data-sw="Wazo">Idea</span></button></li>
+              <li><button type="button" data-step-link="4"><span>5</span><span data-en="Contact" data-sw="Mawasiliano">Contact</span></button></li>
+            </ol>
+          </nav>
+          <p class="sr-only" id="custom-step-status" role="status" aria-live="polite"></p>
+
+          <section class="custom-step-panel" data-step-panel="0" aria-labelledby="custom-step-style-title">
+            <p class="custom-step-kicker" data-en="Step 1 · Style" data-sw="Hatua ya 1 · Muundo">Step 1 · Style</p>
+            <h3 id="custom-step-style-title" tabindex="-1" data-en="What kind of bag do you need?" data-sw="Unahitaji begi la aina gani?">What kind of bag do you need?</h3>
+            <p class="custom-step-help" data-en="Choose a starting point. You can describe a different design in the next steps." data-sw="Chagua aina ya kuanzia. Unaweza kueleza muundo tofauti katika hatua zinazofuata.">Choose a starting point. You can describe a different design in the next steps.</p>
+            <fieldset class="custom-choice-grid">
+              <legend data-en="Choose a bag style" data-sw="Chagua aina ya begi">Choose a bag style</legend>
+              <label class="custom-style-card"><input type="radio" name="bagStyle" value="Tote bag" required><span class="custom-style-card-content"><img src="Assets/Aether%20Tote.jpeg" alt="" loading="lazy"><span><strong data-en="Tote" data-sw="Tote">Tote</strong><small data-en="Open everyday carry" data-sw="Begi la matumizi ya kila siku">Open everyday carry</small></span></span></label>
+              <label class="custom-style-card"><input type="radio" name="bagStyle" value="Crossbody bag"><span class="custom-style-card-content"><img src="Assets/Aether%20crosbody%20grey%20black.jpeg" alt="" loading="lazy"><span><strong data-en="Crossbody" data-sw="Begi la kuvuka kifua">Crossbody</strong><small data-en="Hands-free essentials" data-sw="Vitu muhimu bila kushika begi">Hands-free essentials</small></span></span></label>
+              <label class="custom-style-card"><input type="radio" name="bagStyle" value="Backpack"><span class="custom-style-card-content"><img src="Assets/Aether%20Voyager%20J%20GREEN-BLACK.jpeg" alt="" loading="lazy"><span><strong data-en="Backpack" data-sw="Mkoba wa mgongoni">Backpack</strong><small data-en="Room for a full day" data-sw="Nafasi ya vitu vya siku nzima">Room for a full day</small></span></span></label>
+              <label class="custom-style-card"><input type="radio" name="bagStyle" value="Travel duffel"><span class="custom-style-card-content"><img src="Assets/Aether%20Heritage%20Duffel.jpeg" alt="" loading="lazy"><span><strong data-en="Travel duffel" data-sw="Begi la safari">Travel duffel</strong><small data-en="For trips and getaways" data-sw="Kwa safari fupi na ndefu">For trips and getaways</small></span></span></label>
+              <label class="custom-style-card"><input type="radio" name="bagStyle" value="Other / custom design"><span class="custom-style-card-content"><img src="Assets/Bespoke.png" alt="" loading="lazy"><span><strong data-en="Other design" data-sw="Muundo mwingine">Other design</strong><small data-en="Describe your own shape" data-sw="Eleza umbo unalotaka">Describe your own shape</small></span></span></label>
+            </fieldset>
+            <div class="custom-step-actions"><button class="custom-next-button" type="button" data-next data-en="Choose materials" data-sw="Chagua nyenzo">Choose materials</button></div>
+          </section>
+
+          <section class="custom-step-panel" data-step-panel="1" aria-labelledby="custom-step-material-title" hidden>
+            <p class="custom-step-kicker" data-en="Step 2 · Material and colour" data-sw="Hatua ya 2 · Nyenzo na rangi">Step 2 · Material and colour</p>
+            <h3 id="custom-step-material-title" tabindex="-1" data-en="What should it be made from?" data-sw="Ungependa litengenezwe kwa nyenzo gani?">What should it be made from?</h3>
+            <p class="custom-step-help" data-en="Material and colour availability can depend on your design and sourcing. We’ll confirm them with your quote." data-sw="Upatikanaji wa nyenzo na rangi unaweza kutegemea muundo na upatikanaji. Tutakuthibitishia wakati wa kuandaa bei.">Material and colour availability can depend on your design and sourcing. We’ll confirm them with your quote.</p>
+            <fieldset class="custom-material-options">
+              <legend data-en="Material preference" data-sw="Nyenzo unayopendelea">Material preference</legend>
+              <label><input type="radio" name="material" value="PU leather" required><span data-en="PU leather" data-sw="Ngozi ya PU">PU leather</span></label>
+              <label><input type="radio" name="material" value="Genuine leather"><span data-en="Genuine leather" data-sw="Ngozi halisi">Genuine leather</span></label>
+              <label><input type="radio" name="material" value="Canvas"><span>Canvas</span></label>
+              <label><input type="radio" name="material" value="Kitenge"><span>Kitenge</span></label>
+              <label><input type="radio" name="material" value="Leather and fabric combination"><span data-en="Leather and fabric combination" data-sw="Mchanganyiko wa ngozi na kitambaa">Leather and fabric combination</span></label>
+              <label><input type="radio" name="material" value="Not sure"><span data-en="Not sure yet" data-sw="Bado sijajua">Not sure yet</span></label>
+            </fieldset>
+            <fieldset class="custom-colour-options">
+              <legend data-en="Preferred colour" data-sw="Rangi unayopendelea">Preferred colour</legend>
+              <div class="custom-swatch-list">
+                <label class="custom-swatch"><input type="radio" name="colour" value="Black" required><span class="swatch-black"></span><span data-en="Black" data-sw="Nyeusi">Black</span></label>
+                <label class="custom-swatch"><input type="radio" name="colour" value="Cognac"><span class="swatch-cognac"></span><span>Cognac</span></label>
+                <label class="custom-swatch"><input type="radio" name="colour" value="Olive green"><span class="swatch-olive"></span><span data-en="Olive" data-sw="Kijani cha mzeituni">Olive</span></label>
+                <label class="custom-swatch"><input type="radio" name="colour" value="Tan"><span class="swatch-tan"></span><span>Tan</span></label>
+                <label class="custom-swatch"><input type="radio" name="colour" value="Cream"><span class="swatch-cream"></span><span data-en="Cream" data-sw="Krimu">Cream</span></label>
+                <label class="custom-swatch"><input type="radio" name="colour" value="Burgundy"><span class="swatch-burgundy"></span><span>Burgundy</span></label>
+                <label class="custom-swatch"><input type="radio" name="colour" value="Navy"><span class="swatch-navy"></span><span>Navy</span></label>
+                <label class="custom-swatch"><input type="radio" name="colour" value="Custom colour"><span class="swatch-custom">+</span><span data-en="Other" data-sw="Nyingine">Other</span></label>
+              </div>
+            </fieldset>
+            <div class="custom-field" data-custom-colour hidden><label for="custom-colour" data-en="Describe your preferred colour" data-sw="Eleza rangi unayopendelea">Describe your preferred colour</label><input id="custom-colour" name="customColour" type="text" maxlength="100"></div>
+            <div class="custom-step-actions"><button class="custom-back-button" type="button" data-back data-en="Back" data-sw="Rudi">Back</button><button class="custom-next-button" type="button" data-next data-en="Add bag details" data-sw="Ongeza maelezo ya begi">Add bag details</button></div>
+          </section>
+
+          <section class="custom-step-panel" data-step-panel="2" aria-labelledby="custom-step-details-title" hidden>
+            <p class="custom-step-kicker" data-en="Step 3 · Bag details" data-sw="Hatua ya 3 · Maelezo ya begi">Step 3 · Bag details</p>
+            <h3 id="custom-step-details-title" tabindex="-1" data-en="What should the bag do?" data-sw="Begi linapaswa kufanya nini?">What should the bag do?</h3>
+            <p class="custom-step-help" data-en="Share measurements or features that matter. These are starting notes for a discussion, not a confirmed design." data-sw="Taja vipimo au vipengele muhimu kwako. Haya ni maelezo ya kuanzia, si muundo uliothibitishwa.">Share measurements or features that matter. These are starting notes for a discussion, not a confirmed design.</p>
+            <fieldset class="custom-size-options"><legend data-en="Size" data-sw="Ukubwa">Size</legend><div class="custom-inline-options">
+              <label><input type="radio" name="size" value="Compact" required><span data-en="Compact" data-sw="Ndogo">Compact</span></label>
+              <label><input type="radio" name="size" value="Medium"><span data-en="Medium" data-sw="Wastani">Medium</span></label>
+              <label><input type="radio" name="size" value="Large"><span data-en="Large" data-sw="Kubwa">Large</span></label>
+              <label><input type="radio" name="size" value="Custom dimensions"><span data-en="Custom dimensions" data-sw="Vipimo maalum">Custom dimensions</span></label>
+            </div></fieldset>
+            <div class="custom-dimensions" data-custom-dimensions hidden>
+              <div class="custom-field"><label for="dimension-width" data-en="Width" data-sw="Upana">Width</label><input id="dimension-width" name="width" type="number" min="1" max="300" inputmode="decimal"></div>
+              <div class="custom-field"><label for="dimension-height" data-en="Height" data-sw="Urefu">Height</label><input id="dimension-height" name="height" type="number" min="1" max="300" inputmode="decimal"></div>
+              <div class="custom-field"><label for="dimension-depth" data-en="Depth" data-sw="Kina">Depth</label><input id="dimension-depth" name="depth" type="number" min="1" max="300" inputmode="decimal"></div>
+              <div class="custom-field"><label for="dimension-unit" data-en="Unit" data-sw="Kipimo">Unit</label><select id="dimension-unit" name="dimensionUnit"><option value="cm">cm</option><option value="in">in</option></select></div>
+            </div>
+            <div class="custom-detail-grid">
+              <div class="custom-field"><label for="custom-handle" data-en="Handle or strap" data-sw="Kishikio au kamba">Handle or strap</label><input id="custom-handle" name="handle" type="text" maxlength="120" data-placeholder-en="For example, shoulder strap" data-placeholder-sw="Kwa mfano, kamba ya begani" placeholder="For example, shoulder strap"></div>
+              <div class="custom-field"><label for="custom-compartments" data-en="Compartments" data-sw="Sehemu za ndani">Compartments</label><input id="custom-compartments" name="compartments" type="text" maxlength="120" data-placeholder-en="For example, laptop section" data-placeholder-sw="Kwa mfano, sehemu ya laptop" placeholder="For example, laptop section"></div>
+              <div class="custom-field"><label for="custom-closure" data-en="Closure" data-sw="Kifungio">Closure</label><select id="custom-closure" name="closure"><option value="" data-en="No preference" data-sw="Sina upendeleo">No preference</option><option value="Zip" data-en="Zip" data-sw="Zipu">Zip</option><option value="Flap" data-en="Flap" data-sw="Kifuniko">Flap</option><option value="Buckle" data-en="Buckle" data-sw="Kifungio cha buckle">Buckle</option><option value="Other" data-en="Other" data-sw="Nyingine">Other</option></select></div>
+              <div class="custom-field"><label for="custom-lining" data-en="Lining" data-sw="Kitambaa cha ndani">Lining</label><input id="custom-lining" name="lining" type="text" maxlength="120" data-placeholder-en="Colour or material, if known" data-placeholder-sw="Rangi au nyenzo, ikiwa unajua" placeholder="Colour or material, if known"></div>
+            </div>
+            <div class="custom-field"><label for="custom-pockets" data-en="Pockets or other details" data-sw="Mifuko au maelezo mengine">Pockets or other details</label><textarea id="custom-pockets" name="additionalPockets" rows="3" maxlength="500"></textarea></div>
+            <div class="custom-field"><label for="custom-personalisation" data-en="Initials, branding or personalisation" data-sw="Herufi za mwanzo, chapa au mapambo maalum">Initials, branding or personalisation</label><input id="custom-personalisation" name="personalisation" type="text" maxlength="160"></div>
+            <div class="custom-step-actions"><button class="custom-back-button" type="button" data-back data-en="Back" data-sw="Rudi">Back</button><button class="custom-next-button" type="button" data-next data-en="Describe your idea" data-sw="Eleza wazo lako">Describe your idea</button></div>
+          </section>
+
+          <section class="custom-step-panel" data-step-panel="3" aria-labelledby="custom-step-idea-title" hidden>
+            <p class="custom-step-kicker" data-en="Step 4 · Idea and budget" data-sw="Hatua ya 4 · Wazo na bajeti">Step 4 · Idea and budget</p>
+            <h3 id="custom-step-idea-title" tabindex="-1" data-en="Tell us what you have in mind." data-sw="Tuambie unachowazia.">Tell us what you have in mind.</h3>
+            <div class="custom-field"><label for="custom-description"><span data-en="Describe the bag and how you’ll use it" data-sw="Eleza begi na matumizi yake">Describe the bag and how you’ll use it</span> <b aria-hidden="true">*</b></label><textarea id="custom-description" name="description" rows="5" maxlength="1500" required></textarea></div>
+            <fieldset class="custom-budget-options"><legend data-en="Budget guide (optional)" data-sw="Makadirio ya bajeti (si lazima)">Budget guide (optional)</legend><p data-en="These are broad guides in KSh, not prices or a quote. We’ll confirm a quote after discussing your design." data-sw="Haya ni makadirio ya jumla kwa KSh, si bei wala nukuu. Tutathibitisha bei baada ya kujadili muundo wako.">These are broad guides in KSh, not prices or a quote. We’ll confirm a quote after discussing your design.</p><div class="custom-inline-options custom-budget-list">
+              <label><input type="radio" name="budget" value="Below KSh 5,000"><span data-en="Below KSh 5,000" data-sw="Chini ya KSh 5,000">Below KSh 5,000</span></label>
+              <label><input type="radio" name="budget" value="KSh 5,000–10,000"><span data-en="KSh 5,000–10,000" data-sw="KSh 5,000–10,000">KSh 5,000–10,000</span></label>
+              <label><input type="radio" name="budget" value="KSh 10,000–15,000"><span data-en="KSh 10,000–15,000" data-sw="KSh 10,000–15,000">KSh 10,000–15,000</span></label>
+              <label><input type="radio" name="budget" value="Above KSh 15,000"><span data-en="Above KSh 15,000" data-sw="Zaidi ya KSh 15,000">Above KSh 15,000</span></label>
+              <label><input type="radio" name="budget" value="Request a quotation"><span data-en="Request a quotation" data-sw="Omba makadirio ya bei">Request a quotation</span></label>
+            </div></fieldset>
+            <div class="custom-upload"><label class="custom-upload-heading" for="custom-reference-images" data-en="Reference images (optional)" data-sw="Picha za mfano (si lazima)">Reference images (optional)</label><p class="custom-upload-help" data-en="Choose up to 5 JPG, PNG or WebP images, no larger than 5 MB each. They are previewed in this browser only and are not uploaded." data-sw="Chagua hadi picha 5 za JPG, PNG au WebP, zisizozidi MB 5 kila moja. Zinaonyeshwa kwenye kivinjari hiki pekee na hazipakishwi.">Choose up to 5 JPG, PNG or WebP images, no larger than 5 MB each. They are previewed in this browser only and are not uploaded.</p><input id="custom-reference-images" name="referenceImages" type="file" accept="image/jpeg,image/png,image/webp" multiple><div class="custom-image-previews" id="custom-image-previews"></div><p class="custom-upload-disclosure" data-en="To share an image, attach it yourself after WhatsApp opens. Your files are not sent with the enquiry." data-sw="Ukitaka kushiriki picha, iambatishe mwenyewe baada ya WhatsApp kufunguka. Faili zako hazitumwi pamoja na ombi.">To share an image, attach it yourself after WhatsApp opens. Your files are not sent with the enquiry.</p></div>
+            <div class="custom-step-actions"><button class="custom-back-button" type="button" data-back data-en="Back" data-sw="Rudi">Back</button><button class="custom-next-button" type="button" data-next data-en="Review request" data-sw="Kagua ombi">Review request</button></div>
+          </section>
+
+          <section class="custom-step-panel" data-step-panel="4" aria-labelledby="custom-step-contact-title" hidden>
+            <p class="custom-step-kicker" data-en="Step 5 · Contact and review" data-sw="Hatua ya 5 · Mawasiliano na ukaguzi">Step 5 · Contact and review</p>
+            <h3 id="custom-step-contact-title" tabindex="-1" data-en="Where can we reach you?" data-sw="Tunaweza kukupata wapi?">Where can we reach you?</h3>
+            <div class="custom-detail-grid">
+              <div class="custom-field"><label for="custom-customer-name"><span data-en="Your name" data-sw="Jina lako">Your name</span> <b aria-hidden="true">*</b></label><input id="custom-customer-name" name="customerName" autocomplete="name" required maxlength="120"></div>
+              <div class="custom-field"><label for="custom-phone"><span data-en="WhatsApp or phone number" data-sw="Nambari ya WhatsApp au simu">WhatsApp or phone number</span> <b aria-hidden="true">*</b></label><input id="custom-phone" name="phone" type="tel" autocomplete="tel" required maxlength="40"></div>
+              <div class="custom-field"><label for="custom-email" data-en="Email (optional)" data-sw="Barua pepe (si lazima)">Email (optional)</label><input id="custom-email" name="email" type="email" autocomplete="email" maxlength="160"></div>
+              <div class="custom-field"><label for="custom-contact-method" data-en="Preferred contact method" data-sw="Njia unayopendelea ya mawasiliano">Preferred contact method</label><select id="custom-contact-method" name="preferredContact"><option value="WhatsApp">WhatsApp</option><option value="Phone" data-en="Phone call" data-sw="Simu">Phone call</option><option value="Email" data-en="Email" data-sw="Barua pepe">Email</option></select></div>
+            </div>
+            <div class="custom-field"><label for="custom-instructions" data-en="Anything else we should know? (optional)" data-sw="Kuna jambo lingine tunalopaswa kujua? (si lazima)">Anything else we should know? (optional)</label><textarea id="custom-instructions" name="instructions" rows="3" maxlength="500"></textarea></div>
+            <section class="custom-review" aria-labelledby="custom-review-title"><div class="custom-review-heading"><h4 id="custom-review-title" data-en="Your request summary" data-sw="Muhtasari wa ombi lako">Your request summary</h4><button class="custom-edit-link" type="button" data-edit-idea data-en="Edit idea" data-sw="Hariri wazo">Edit idea</button></div><dl class="custom-order-summary" id="custom-order-summary"></dl></section>
+            <p class="custom-whatsapp-disclosure" data-en="This opens a WhatsApp message draft to Æther Stitches. Review it and press Send in WhatsApp; your enquiry is not sent automatically and this does not place an order." data-sw="Hii itafungua rasimu ya ujumbe wa WhatsApp kwa Æther Stitches. Ikague na ubonyeze Tuma ndani ya WhatsApp; ombi halitumwi lenyewe na hili haliweki agizo.">This opens a WhatsApp message draft to Æther Stitches. Review it and press Send in WhatsApp; your enquiry is not sent automatically and this does not place an order.</p>
+            <div class="custom-step-actions"><button class="custom-back-button" type="button" data-back data-en="Back" data-sw="Rudi">Back</button><button class="custom-submit-button" type="submit" data-en="Open WhatsApp request" data-sw="Fungua ombi kwenye WhatsApp">Open WhatsApp request</button></div>
+            <div class="custom-submit-feedback" id="custom-submit-feedback" role="status" aria-live="polite" hidden></div>
+          </section>
+        </form>
+        <aside class="custom-sidebar">
+          <figure class="custom-sidebar-image"><img src="Assets/Aether%20Voyager%20J%20GREEN-BLACK.jpeg" alt="Æther Voyager Backpack in Jungle Green and Black" data-alt-en="Æther Voyager Backpack in Jungle Green and Black" data-alt-sw="Æther Voyager Backpack ya rangi ya kijani na nyeusi" loading="lazy" width="900" height="1125"></figure>
+          <div class="custom-sidebar-copy"><h3 data-en="A conversation before a creation." data-sw="Mazungumzo kabla ya utengenezaji.">A conversation before a creation.</h3><p data-en="Made in Siaya, Kenya, every custom request begins with a discussion. We’ll review your idea, materials and details before confirming a quote or production schedule." data-sw="Imetengenezwa Siaya, Kenya, kila ombi maalum huanza kwa mazungumzo. Tutapitia wazo lako, nyenzo na maelezo kabla ya kuthibitisha bei au ratiba ya uzalishaji.">Made in Siaya, Kenya, every custom request begins with a discussion. We’ll review your idea, materials and details before confirming a quote or production schedule.</p></div>
+          <ul class="custom-trust-list"><li><span>01</span><span data-en="A quote is shared before production starts." data-sw="Bei hutolewa kabla ya uzalishaji kuanza.">A quote is shared before production starts.</span></li><li><span>02</span><span data-en="Custom production takes 7 working days once it begins." data-sw="Uzalishaji maalum huchukua siku 7 za kazi unapoanza.">Custom production takes 7 working days once it begins.</span></li><li><span>03</span><span data-en="Transit time depends on the destination." data-sw="Muda wa usafirishaji hutegemea mahali pa kupeleka.">Transit time depends on the destination.</span></li></ul>
+        </aside>
       </div>
     </section>
   </main>

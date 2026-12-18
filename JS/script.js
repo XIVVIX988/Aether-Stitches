@@ -18,6 +18,14 @@
   const headerSearch = document.querySelector("#header-search");
   const searchPanel = document.querySelector("#header-search-panel");
   const productSearch = document.querySelector("#product-search");
+  const catalogSearch = document.querySelector("#catalog-search");
+  const catalogMaterial = document.querySelector("#catalog-material");
+  const catalogAvailability = document.querySelector("#catalog-availability");
+  const catalogPriceMin = document.querySelector("#catalog-price-min");
+  const catalogPriceMax = document.querySelector("#catalog-price-max");
+  const catalogSort = document.querySelector("#catalog-sort");
+  const catalogClearFilters = document.querySelector("#catalog-clear-filters");
+  const catalogResultsCount = document.querySelector("#catalog-results-count");
   const closeSearch = document.querySelector("#close-search");
   const headerToolMessage = document.querySelector("#header-tool-message");
   const heroMedia = document.querySelector(".hero-media");
@@ -25,12 +33,17 @@
   let activeHeroImage = heroImages[0];
   let nextHeroImage = heroImages[1];
   const catalogGrid = document.querySelector("#catalog-grid");
+  const shopRecommendations = document.querySelector("#shop-recommendations");
+  const shopRecommendationsGrid = document.querySelector("#shop-recommendations-grid");
   const catalogState = document.querySelector("#catalog-state");
   const catalogEmpty = document.querySelector("#catalog-empty");
   const catalogMessage = document.querySelector("#catalog-message");
   const catalogEmptyCopy = document.querySelector("#catalog-empty-copy");
   const productDialog = document.querySelector("#product-dialog");
   const productDetailContent = document.querySelector("#product-detail-content");
+  const productPageContent = document.querySelector("#product-page-content");
+  const productPageState = document.querySelector("#product-page-state");
+  const isProductPage = document.querySelector(".site-header")?.dataset.page === "product";
   const reviewsGrid = document.querySelector("#reviews-grid");
   const reviewsEmpty = document.querySelector("#reviews-empty");
   const reviewsSection = document.querySelector("#customer-reviews");
@@ -44,10 +57,20 @@
   let activeProduct = null;
   let activeVariantId = null;
   let activeImageIndex = 0;
+  let pageProduct = null;
+  let pageVariantId = null;
+  let pageImageIndex = 0;
+  let pageQuantity = 1;
   let catalogueLoadFailed = false;
   let catalogueLoading = true;
   let pageScrollState = null;
   let showAllProducts = isShopPage;
+  const initialSearchQuery = new URLSearchParams(window.location.search).get("search")?.trim() || "";
+  if (isShopPage && initialSearchQuery) {
+    productSearch.value = initialSearchQuery;
+    if (catalogSearch) catalogSearch.value = initialSearchQuery;
+    showAllProducts = true;
+  }
   const wishlistQueryActive = new URLSearchParams(window.location.search).get("wishlist") === "1";
   let showWishlistOnly = isShopPage && wishlistQueryActive;
   let revealObserver = null;
@@ -274,9 +297,13 @@
       : `Kikapu${count ? `, bidhaa ${count}` : ""}`);
   }
 
-  function addVariantToCart(product, variant) {
+  function addVariantToCart(product, variant, quantity = 1) {
     if (!isPublishable(product) || !variant || !isVerifiedStock(variant.stock) || variant.stock.quantity < 1) {
       notifyHeaderTool(language === "en" ? "This option is currently out of stock." : "Chaguo hili halipo kwa sasa.");
+      return false;
+    }
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      notifyHeaderTool(language === "en" ? "Choose a valid quantity." : "Chagua idadi sahihi.");
       return false;
     }
     if (!Number.isFinite(priceFor(product, variant))) {
@@ -285,12 +312,12 @@
     }
     const cart = readCart();
     const existing = cart.find((entry) => entry.productId === product.id && entry.variantId === variant.id);
-    if (existing && existing.quantity >= variant.stock.quantity) {
+    if ((existing?.quantity || 0) + quantity > variant.stock.quantity) {
       notifyHeaderTool(language === "en" ? "Your cart already contains all currently recorded units of this option." : "Kikapu chako tayari kina idadi yote iliyorekodiwa ya chaguo hili.");
       return false;
     }
-    if (existing) existing.quantity += 1;
-    else cart.push({ productId: product.id, variantId: variant.id, quantity: 1 });
+    if (existing) existing.quantity += quantity;
+    else cart.push({ productId: product.id, variantId: variant.id, quantity });
     try {
       localStorage.setItem("aether-cart", JSON.stringify(cart));
     } catch {
@@ -438,10 +465,7 @@
   }
 
   function cardPrice(product) {
-    const prices = verifiedVariants(product)
-      .filter((variant) => variant.stock.quantity > 0)
-      .map((variant) => priceFor(product, variant))
-      .filter((amount) => Number.isFinite(amount));
+    const prices = currentMarketPrices(product);
     if (!prices.length) return "";
     const uniquePrices = [...new Set(prices)];
     const lowest = Math.min(...uniquePrices);
@@ -449,6 +473,37 @@
     return uniquePrices.length > 1
       ? `${language === "en" ? "From" : "Kuanzia"} ${formatted}`
       : formatted;
+  }
+
+  function currentMarketPrices(product) {
+    return verifiedVariants(product)
+      .filter((variant) => variant.stock.quantity > 0)
+      .map((variant) => priceFor(product, variant))
+      .filter((amount) => Number.isFinite(amount));
+  }
+
+  function productMaterial(product) {
+    const material = product.specifications?.find((item) => item.label?.en?.toLowerCase() === "material");
+    return material?.value?.en || "";
+  }
+
+  function populateMaterialOptions() {
+    if (!catalogMaterial) return;
+    const selectedValue = catalogMaterial.value;
+    const allOption = catalogMaterial.options[0];
+    catalogMaterial.replaceChildren(allOption);
+    const materials = [...new Set(products.map(productMaterial).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    for (const material of materials) {
+      const option = document.createElement("option");
+      option.value = material;
+      const translation = products.map((product) => product.specifications?.find((item) => item.label?.en?.toLowerCase() === "material"
+        && item.value?.en === material)?.value?.sw).find(Boolean) || material;
+      option.dataset.en = material;
+      option.dataset.sw = translation;
+      option.textContent = language === "en" ? material : translation;
+      catalogMaterial.append(option);
+    }
+    if (materials.includes(selectedValue)) catalogMaterial.value = selectedValue;
   }
 
   function stockLabel(variant) {
@@ -502,13 +557,7 @@
     const heading = makeElement("div", "product-review-heading");
     heading.append(makeElement("h3", "product-section-title", language === "en" ? "Customer reviews" : "Maoni ya wateja"));
     const actualReviews = reviewsFor(product);
-    const showingSamples = actualReviews.length === 0;
-    const reviews = (showingSamples
-      ? sampleReviews.filter((review) => review.productId === product.id)
-      : actualReviews).slice(0, 8);
-    const sampleNotice = showingSamples ? makeElement("p", "review-sample-notice", language === "en"
-      ? "Fictional sample reviews for layout preview; these are not real customer ratings."
-      : "Maoni ya mfano yaliyobuniwa kwa mwonekano; haya si ukadiriaji halisi wa wateja.") : null;
+    const reviews = actualReviews.slice(0, 8);
 
     const list = makeElement("div", "product-review-list");
     const controls = makeElement("div", "product-review-controls");
@@ -527,7 +576,7 @@
     const renderPage = () => {
       list.replaceChildren();
       reviews.slice(page * 4, page * 4 + 4).forEach((review) => {
-        list.append(createReviewCard(review, products.find((item) => item.id === review.productId), showingSamples, "product"));
+        list.append(createReviewCard(review, products.find((item) => item.id === review.productId), false, "product"));
       });
       const pages = Math.ceil(reviews.length / 4);
       previous.disabled = page === 0;
@@ -543,9 +592,14 @@
       renderPage();
     });
     section.append(heading);
-    if (sampleNotice) section.append(sampleNotice);
-    section.append(list);
-    renderPage();
+    if (reviews.length) {
+      section.append(list);
+      renderPage();
+    } else {
+      section.append(makeElement("p", "product-review-empty", language === "en"
+        ? "No reviews yet. Customer feedback will appear here when it is available."
+        : "Bado hakuna maoni. Maoni ya wateja yataonekana hapa yatakapopatikana."));
+    }
     return section;
   }
 
@@ -570,9 +624,8 @@
     return card;
   }
 
-  function renderRelatedProducts(product) {
-    const preferences = {
-      backpacks: ["backpacks", "crossbody", "sling"],
+  const recommendationCategoryPreferences = {
+      backpacks: ["backpacks", "crossbody", "sling", "wallets", "travel"],
       travel: ["travel", "backpacks", "crossbody"],
       crossbody: ["crossbody", "sling", "backpacks"],
       sling: ["sling", "crossbody", "backpacks"],
@@ -581,18 +634,103 @@
       purses: ["purses", "handbags", "totes", "wallets"],
       wallets: ["wallets", "purses", "handbags", "backpacks"],
       caps: ["caps", "backpacks", "totes"],
-    };
-    const listings = visibleProducts("all").filter((candidate) => candidate.id !== product.id);
-    const categoryOrder = preferences[product.category] || [product.category];
-    const related = categoryOrder.flatMap((category) => listings.filter((candidate) => candidate.category === category))
+  };
+
+  function recommendationKeywords(product) {
+    const ignored = new Set(["a", "an", "and", "are", "as", "at", "by", "for", "from", "in", "into", "is", "it", "its", "of", "on", "or", "the", "to", "with", "your", "you", "bag", "bags", "made", "designed", "everyday", "Æther", "Stitches"]);
+    const text = [product.name?.en, product.description?.en, product.category, productMaterial(product)].filter(Boolean).join(" ");
+    return new Set(text.toLocaleLowerCase().match(/[a-z0-9]+/g)?.filter((word) => word.length > 2 && !ignored.has(word)) || []);
+  }
+
+  function isRecommendationAvailable(product) {
+    return visibleProducts("all").some((item) => item.id === product.id)
+      && currentMarketPrices(product).length > 0
+      && verifiedVariants(product).some((variant) => variant.stock.quantity > 0 && Number.isFinite(priceFor(product, variant)));
+  }
+
+  function getRecommendations(product, excludedIds = new Set(), limit = 4) {
+    if (!product) return [];
+    const categoryPreferences = recommendationCategoryPreferences[product.category] || [product.category];
+    const sourceMaterial = productMaterial(product).trim().toLocaleLowerCase();
+    const sourceKeywords = recommendationKeywords(product);
+    const recentlyViewedIds = new Set(readRecentlyViewed());
+    const candidates = visibleProducts("all").filter((candidate) => candidate.id !== product.id
+      && !excludedIds.has(candidate.id) && isRecommendationAvailable(candidate));
+    const ranked = candidates.map((candidate, index) => {
+      const candidateKeywords = recommendationKeywords(candidate);
+      const sharedKeywords = [...sourceKeywords].filter((word) => candidateKeywords.has(word)).length;
+      const sameMaterial = sourceMaterial && productMaterial(candidate).trim().toLocaleLowerCase() === sourceMaterial;
+      const categoryIndex = categoryPreferences.indexOf(candidate.category);
+      const score = (candidate.category === product.category ? 10 : 0)
+        + (categoryIndex > 0 ? Math.max(2, 6 - categoryIndex) : 0)
+        + (sameMaterial ? 4 : 0)
+        + Math.min(sharedKeywords, 4)
+        + (recentlyViewedIds.has(candidate.id) ? 3 : 0);
+      return { candidate, score, index };
+    }).filter((item) => item.score > 0);
+    const ordered = [];
+    const categoryCounts = new Map();
+    while (ranked.length && ordered.length < limit) {
+      ranked.sort((first, second) => {
+        const firstCount = categoryCounts.get(first.candidate.category) || 0;
+        const secondCount = categoryCounts.get(second.candidate.category) || 0;
+        const firstScore = first.score - firstCount * 5;
+        const secondScore = second.score - secondCount * 5;
+        return secondScore - firstScore || first.index - second.index;
+      });
+      const next = ranked.shift().candidate;
+      ordered.push(next);
+      categoryCounts.set(next.category, (categoryCounts.get(next.category) || 0) + 1);
+    }
+    const featuredFallbacks = featuredProductIds
+      .map((id) => candidates.find((candidate) => candidate.id === id))
+      .filter(Boolean);
+    const fallbackPool = [...featuredFallbacks, ...candidates];
+    return [...ordered, ...fallbackPool]
       .filter((candidate, index, all) => all.findIndex((item) => item.id === candidate.id) === index)
-      .slice(0, 3);
+      .slice(0, limit);
+  }
+
+  function renderRelatedProducts(product, standalone = false) {
+    const related = getRecommendations(product, new Set(), standalone ? 4 : 3);
     const section = makeElement("section", "product-detail-section related-products-section");
-    section.append(makeElement("h3", "product-section-title", language === "en" ? "Related products" : "Bidhaa zinazohusiana"));
+    section.dataset.productIds = JSON.stringify(related.map((candidate) => candidate.id));
+    section.append(makeElement("h2", "product-section-title", language === "en" ? "You Might Also Like" : "Unaweza pia kupenda"));
+    section.append(makeElement("p", "related-products-intro", language === "en"
+      ? "Discover more pieces selected with you in mind."
+      : "Gundua bidhaa nyingine zilizochaguliwa kwa ajili yako."));
     const grid = makeElement("div", "product-grid related-products-grid");
     related.forEach((candidate) => grid.append(createProductCard(candidate)));
-    section.append(grid);
+    if (related.length) section.append(grid);
     return section;
+  }
+
+  function renderShopRecommendations(listings = []) {
+    if (!shopRecommendations || !shopRecommendationsGrid) return;
+    shopRecommendationsGrid.querySelectorAll(".scroll-reveal").forEach((element) => revealObserver?.unobserve(element));
+    shopRecommendationsGrid.replaceChildren();
+    const available = visibleProducts("all").filter(isRecommendationAvailable);
+    const listedIds = new Set(listings.map((product) => product.id));
+    if (showWishlistOnly || !available.length || available.every((product) => listedIds.has(product.id))) {
+      shopRecommendations.hidden = true;
+      return;
+    }
+
+    const recentAnchor = readRecentlyViewed()
+      .map((id) => available.find((product) => product.id === id))
+      .find(Boolean);
+    const anchor = recentAnchor || listings.find((product) => isRecommendationAvailable(product));
+    const recommendations = anchor
+      ? getRecommendations(anchor, new Set([...listedIds, anchor.id]), 4)
+      : featuredProductIds.map((id) => available.find((product) => product.id === id)).filter(Boolean).slice(0, 4);
+    if (!recommendations.length) {
+      shopRecommendations.hidden = true;
+      return;
+    }
+    recommendations.forEach((product) => shopRecommendationsGrid.append(createProductCard(product)));
+    shopRecommendations.hidden = false;
+    observeScrollReveal([shopRecommendations], false);
+    observeScrollReveal(shopRecommendationsGrid.querySelectorAll(".product-card"), true);
   }
 
   function renderReviewCarousel() {
@@ -708,6 +846,89 @@
     return language === "en" ? `${total} in stock` : `${total} zinapatikana`;
   }
 
+  // Card badges come only from verified stock: sold out, or a low total across all options.
+  const lowStockLimit = 3;
+  function cardStockBadge(product) {
+    if (!allVariantsVerified(product)) return null;
+    const total = product.variants.reduce((sum, variant) => sum + variant.stock.quantity, 0);
+    if (total === 0) return { className: "is-sold-out", text: language === "en" ? "Sold out" : "Imeisha" };
+    if (total > lowStockLimit) return null;
+    return {
+      className: "is-low-stock",
+      text: language === "en" ? `Only ${total} left` : (total === 1 ? "Imebaki 1 tu" : `Zimebaki ${total} tu`),
+    };
+  }
+
+  function bagCountLabel(count) {
+    if (language === "en") return `${count} ${count === 1 ? "bag" : "bags"}`;
+    return count === 1 ? "Begi 1" : `Mifuko ${count}`;
+  }
+
+  // Homepage category tiles show live counts; other bag types with products appear as links below.
+  function renderHomeCategories() {
+    const countElements = [...document.querySelectorAll("[data-category-count]")];
+    const moreCategories = document.querySelector("#home-category-more");
+    if ((!countElements.length && !moreCategories) || catalogueLoading) return;
+    countElements.forEach((element) => {
+      const count = visibleProducts(element.dataset.categoryCount).length;
+      element.textContent = count ? bagCountLabel(count) : "";
+      const card = element.closest(".home-category-card");
+      if (card) card.hidden = count === 0;
+    });
+    if (!moreCategories) return;
+    const tileCategories = new Set(countElements.map((element) => element.dataset.categoryCount));
+    const others = Object.keys(categoryLabels)
+      .filter((category) => category !== "all" && !tileCategories.has(category))
+      .map((category) => [category, visibleProducts(category).length])
+      .filter(([, count]) => count > 0);
+    moreCategories.replaceChildren();
+    others.forEach(([category, count]) => {
+      const link = makeElement("a", "", capitalize(categoryLabels[category][language]));
+      link.href = `shop.html?category=${encodeURIComponent(category)}`;
+      const countLabel = makeElement("span", "", String(count));
+      countLabel.setAttribute("aria-label", bagCountLabel(count));
+      link.append(countLabel);
+      moreCategories.append(link);
+    });
+    moreCategories.hidden = others.length === 0;
+  }
+
+  // Order value for the complimentary-shipping note: other cart lines plus this selection.
+  function orderTotalWithSelection(product, variant, quantity) {
+    let total = 0;
+    let cartQuantityForSelection = 0;
+    for (const entry of readCart()) {
+      if (entry.productId === product.id && entry.variantId === variant.id) {
+        cartQuantityForSelection = entry.quantity;
+        continue;
+      }
+      const cartProduct = products.find((item) => item.id === entry.productId);
+      const cartVariant = cartProduct?.variants.find((item) => item.id === entry.variantId);
+      const linePrice = cartProduct && cartVariant ? priceFor(cartProduct, cartVariant) : null;
+      if (Number.isFinite(linePrice)) total += linePrice * entry.quantity;
+    }
+    return total + priceFor(product, variant) * Math.max(quantity, cartQuantityForSelection);
+  }
+
+  function complimentaryShippingNote(product, variant, quantity) {
+    const threshold = shippingThresholds[selectedMarket];
+    const thresholdText = formatPrice(threshold);
+    if (!variant || !Number.isFinite(priceFor(product, variant))) {
+      return language === "en"
+        ? `Orders above ${thresholdText} qualify for complimentary shipping.`
+        : `Oda zinazozidi ${thresholdText} hupata usafirishaji wa bure.`;
+    }
+    const total = orderTotalWithSelection(product, variant, quantity);
+    if (total > threshold) {
+      return language === "en"
+        ? `Your order with this bag comes to ${formatPrice(total)}, so it qualifies for complimentary shipping. We'll confirm delivery details with you.`
+        : `Oda yako pamoja na begi hili ni ${formatPrice(total)}, hivyo inastahili usafirishaji wa bure. Tutathibitisha maelezo ya usafirishaji nawe.`;
+    }
+    return language === "en"
+      ? `Orders above ${thresholdText} qualify for complimentary shipping. Your order with this bag comes to ${formatPrice(total)}; below that, delivery is charged by destination.`
+      : `Oda zinazozidi ${thresholdText} hupata usafirishaji wa bure. Oda yako pamoja na begi hili ni ${formatPrice(total)}; chini ya kiwango hicho, gharama ya usafirishaji hutegemea unakopelekewa.`;
+  }
+
   function productImage(product, imageIndex = 0, className = "") {
     return makeImage(product.images[imageIndex], language, className);
   }
@@ -750,11 +971,12 @@
     catalogGrid.querySelectorAll(".scroll-reveal").forEach((element) => revealObserver?.unobserve(element));
     catalogGrid.replaceChildren();
     if (catalogueLoading) {
+      if (shopRecommendations) shopRecommendations.hidden = true;
       renderCatalogueSkeletons();
       return;
     }
     catalogGrid.setAttribute("aria-busy", "false");
-    const searchTerm = productSearch.value.trim().toLocaleLowerCase();
+    const searchTerm = (catalogSearch?.value.trim() || productSearch.value.trim()).toLocaleLowerCase();
     let availableListings = visibleProducts(category);
     if (showWishlistOnly) {
       availableListings = availableListings.filter((product) => wishlistedProductIds.has(product.id));
@@ -770,10 +992,49 @@
         return searchableText.includes(searchTerm);
       });
     }
+    const materialFilter = catalogMaterial?.value || "";
+    if (materialFilter) availableListings = availableListings.filter((product) => productMaterial(product) === materialFilter);
+    const availabilityFilter = catalogAvailability?.value || "all";
+    if (availabilityFilter === "available") {
+      availableListings = availableListings.filter((product) => verifiedVariants(product).some((variant) => variant.stock.quantity > 0));
+    } else if (availabilityFilter === "unavailable") {
+      availableListings = availableListings.filter((product) => allVariantsVerified(product)
+        && product.variants.every((variant) => variant.stock.quantity === 0));
+    }
+    const minimumValue = catalogPriceMin?.value;
+    const maximumValue = catalogPriceMax?.value;
+    const minimum = minimumValue === undefined || minimumValue === "" ? null : Number(minimumValue);
+    const maximum = maximumValue === undefined || maximumValue === "" ? null : Number(maximumValue);
+    if (minimum !== null || maximum !== null) {
+      availableListings = availableListings.filter((product) => {
+        const prices = currentMarketPrices(product);
+        if (!prices.length) return false;
+        const lowest = Math.min(...prices);
+        const highest = Math.max(...prices);
+        return (minimum === null || highest >= minimum) && (maximum === null || lowest <= maximum);
+      });
+    }
+    const sortMode = catalogSort?.value || "featured";
+    if (sortMode === "name") {
+      availableListings.sort((a, b) => localized(a.name).localeCompare(localized(b.name), language));
+    } else if (sortMode === "price-asc" || sortMode === "price-desc") {
+      const direction = sortMode === "price-asc" ? 1 : -1;
+      availableListings.sort((a, b) => {
+        const first = currentMarketPrices(a);
+        const second = currentMarketPrices(b);
+        const firstPrice = first.length ? Math.min(...first) : Number.POSITIVE_INFINITY;
+        const secondPrice = second.length ? Math.min(...second) : Number.POSITIVE_INFINITY;
+        return (firstPrice - secondPrice) * direction;
+      });
+    }
     const listings = showAllProducts || showWishlistOnly || searchTerm
       ? availableListings
       : featuredProductIds.map((id) => availableListings.find((product) => product.id === id)).filter(Boolean);
+    renderShopRecommendations(listings);
     const listingCount = listings.length;
+    if (catalogResultsCount) catalogResultsCount.textContent = language === "en"
+      ? `${listingCount} ${listingCount === 1 ? "bag" : "bags"}`
+      : `${listingCount} ${listingCount === 1 ? "begi" : "mifuko"}`;
     catalogEmpty.hidden = listingCount > 0;
     catalogGrid.hidden = listingCount === 0;
     catalogState.hidden = listingCount > 0;
@@ -936,7 +1197,7 @@
       if (linkUrl.pathname.split("/").pop() === currentFile && linkUrl.search === window.location.search) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
-    const shopPageIsActive = currentFile === "shop.html" || currentFile === "custom-made.html";
+    const shopPageIsActive = currentFile === "shop.html" || currentFile === "custom-made.html" || currentFile === "product.html";
     if (shopPageIsActive) shopDropdownToggle?.setAttribute("aria-current", "page");
     else shopDropdownToggle?.removeAttribute("aria-current");
   }
@@ -994,15 +1255,18 @@
     wishlistButton.append(heartIcon);
     wishlistButton.addEventListener("click", () => toggleProductWishlist(product));
     media.append(openButton, wishlistButton);
+    const stockBadge = cardStockBadge(product);
+    if (stockBadge) media.append(makeElement("span", `product-card-badge ${stockBadge.className}`, stockBadge.text));
 
     const category = makeElement("p", "product-card-category", categoryLabels[product.category][language]);
     const name = makeElement("h3", "product-card-name", localized(product.name));
     const price = makeElement("p", "product-card-price", cardPrice(product));
     const priceRow = makeElement("div", "product-card-price-row");
     if (price.textContent) priceRow.append(price);
-    const stockTotal = makeElement("p", "product-card-stock-total", cardStockTotal(product));
+    // A badge already states low or zero stock, so the plain stock line would only repeat it.
+    const stockTotal = makeElement("p", "product-card-stock-total", stockBadge ? "" : cardStockTotal(product));
     if (stockTotal.textContent) priceRow.append(stockTotal);
-    const availability = makeElement("p", "product-card-availability", availabilityLabel(product));
+    const availability = makeElement("p", "product-card-availability", stockBadge?.className === "is-sold-out" ? "" : availabilityLabel(product));
     const addToCartButton = makeElement("button", "product-card-cart", language === "en" ? "Add to cart" : "Ongeza kwenye kikapu");
     addToCartButton.type = "button";
     const availableVariants = verifiedVariants(product).filter((variant) => variant.stock.quantity > 0
@@ -1053,7 +1317,7 @@
           const swatch = makeElement("span", "variant-swatch");
           swatch.setAttribute("aria-hidden", "true");
           swatch.style.background = swatchBackground(swatchColors[index]);
-          label.htmlFor = inputId;
+          label.htmlFor = input.id;
           label.append(input, swatch);
           input.addEventListener("change", () => {
             selectedCardVariant = selectableVariants.find((item) => item.id === input.value) || null;
@@ -1092,9 +1356,8 @@
     addToCartButton.title = language === "en" ? "Add the selected option to your cart." : "Ongeza chaguo lililochaguliwa kwenye kikapu.";
     addToCartButton.setAttribute("aria-label", (language === "en" ? "Add to cart " : "Ongeza kwenye kikapu ") + localized(product.name));
     addToCartButton.addEventListener("click", () => addVariantWithFeedback(product, selectedCardVariant, addToCartButton));
-    const detailButton = makeElement("button", "product-card-link", language === "en" ? "View bag" : "Tazama begi");
-    detailButton.type = "button";
-    detailButton.addEventListener("click", () => openProduct(product.id));
+    const detailButton = makeElement("a", "product-card-link", language === "en" ? "View bag" : "Tazama begi");
+    detailButton.href = `product.html?product=${encodeURIComponent(product.id)}`;
 
     const cardActions = makeElement("div", "product-card-actions");
     cardActions.append(addToCartButton, detailButton);
@@ -1163,12 +1426,11 @@
     activeProduct = matches.length === 1 ? matches[0] : null;
     if (!activeProduct) return;
     const variants = activeProduct.variants;
-    const availableVariants = verifiedVariants(activeProduct);
+    const availableVariants = variants.filter((variant) => isVerifiedStock(variant.stock)
+      && variant.stock.quantity > 0 && Number.isFinite(priceFor(activeProduct, variant)));
     const preferredVariant = variants.find((variant) => variant.id === preferredVariantId);
-    activeVariantId = (preferredVariant
-      || availableVariants.find((variant) => variant.stock.quantity > 0)
-      || availableVariants[0]
-      || variants[0])?.id || null;
+    activeVariantId = (preferredVariant && availableVariants.includes(preferredVariant)
+      ? preferredVariant : availableVariants[0])?.id || null;
     activeImageIndex = 0;
     renderProductDetail();
     if (!productDialog.open) {
@@ -1210,23 +1472,43 @@
     window.scrollTo(0, scrollY);
   }
 
-  // Build the modal from the selected record so image, price, stock, and labels stay in sync.
-  function renderProductDetail() {
-    if (!activeProduct) return;
-    const product = activeProduct;
-    const variants = product.variants;
-    const selectedVariant = variants.find((variant) => variant.id === activeVariantId) || null;
-    productDetailContent.replaceChildren();
+  // Build either the quick-view dialog or the full route from the same catalogue record.
+  function renderProductDetail(standalone = false) {
+    const product = standalone ? pageProduct : activeProduct;
+    if (!product) return;
+    const availableVariants = product.variants.filter((variant) => isVerifiedStock(variant.stock)
+      && variant.stock.quantity > 0 && Number.isFinite(priceFor(product, variant)));
+    const variants = availableVariants;
+    const variantId = standalone ? pageVariantId : activeVariantId;
+    const imageIndex = standalone ? pageImageIndex : activeImageIndex;
+    const selectedVariant = variants.find((variant) => variant.id === variantId) || null;
+    const target = standalone ? productPageContent : productDetailContent;
+    if (!target) return;
+    target.replaceChildren();
 
-    const topbar = makeElement("div", "product-dialog-topbar");
-    const backButton = makeElement("button", "product-back", language === "en" ? "← Back to bags" : "← Rudi kwenye mifuko");
-    backButton.type = "button";
-    backButton.addEventListener("click", () => productDialog.close());
-    const closeButton = makeElement("button", "product-close", language === "en" ? "Close" : "Funga");
-    closeButton.type = "button";
-    closeButton.setAttribute("aria-label", language === "en" ? "Close product details" : "Funga maelezo ya bidhaa");
-    closeButton.addEventListener("click", () => productDialog.close());
-    topbar.append(backButton, closeButton);
+    if (standalone) {
+      const breadcrumb = makeElement("nav", "product-breadcrumb");
+      breadcrumb.setAttribute("aria-label", language === "en" ? "Breadcrumb" : "Mahali ulipo");
+      const homeLink = makeElement("a", "", language === "en" ? "Home" : "Nyumbani");
+      homeLink.href = "index.html";
+      const shopLink = makeElement("a", "", language === "en" ? "Shop" : "Duka");
+      shopLink.href = "shop.html";
+      const categoryLink = makeElement("a", "", categoryLabels[product.category][language]);
+      categoryLink.href = `shop.html?category=${encodeURIComponent(product.category)}`;
+      breadcrumb.append(homeLink, makeElement("span", "", "/"), shopLink, makeElement("span", "", "/"), categoryLink, makeElement("span", "", "/"), makeElement("span", "product-breadcrumb-current", localized(product.name)));
+      target.append(breadcrumb);
+    } else {
+      const topbar = makeElement("div", "product-dialog-topbar");
+      const backButton = makeElement("button", "product-back", language === "en" ? "← Back to bags" : "← Rudi kwenye mifuko");
+      backButton.type = "button";
+      backButton.addEventListener("click", () => productDialog.close());
+      const closeButton = makeElement("button", "product-close", language === "en" ? "Close" : "Funga");
+      closeButton.type = "button";
+      closeButton.setAttribute("aria-label", language === "en" ? "Close product details" : "Funga maelezo ya bidhaa");
+      closeButton.addEventListener("click", () => productDialog.close());
+      topbar.append(backButton, closeButton);
+      target.append(topbar);
+    }
 
     const layout = makeElement("div", "product-detail-layout");
     layout.tabIndex = 0;
@@ -1239,7 +1521,7 @@
       ? "Zoom and pan product image. Hover to zoom or tap to toggle."
       : "Kuza na sogeza picha ya bidhaa. Elekeza kipanya au gusa ili kukuza.");
     mainImage.setAttribute("aria-pressed", "false");
-    mainImage.append(makeImage(galleryImages[activeImageIndex], language));
+    mainImage.append(makeImage(galleryImages[imageIndex], language));
     let lastZoomPointerType = null;
     const setZoomed = (zoomed) => {
       mainImage.classList.toggle("is-zoomed", zoomed);
@@ -1255,6 +1537,10 @@
     };
     mainImage.addEventListener("pointerdown", (event) => {
       lastZoomPointerType = event.pointerType;
+      if (standalone && event.pointerType === "touch") {
+        mainImage.dataset.touchStartX = String(event.clientX);
+        mainImage.dataset.touchStartY = String(event.clientY);
+      }
       if (event.pointerType === "touch" && mainImage.classList.contains("is-zoomed")) {
         mainImage.setPointerCapture(event.pointerId);
       }
@@ -1273,7 +1559,24 @@
     mainImage.addEventListener("pointerleave", (event) => {
       if (event.pointerType === "mouse") setZoomed(false);
     });
+    mainImage.addEventListener("pointerup", (event) => {
+      if (!standalone || event.pointerType !== "touch" || galleryImages.length < 2) return;
+      const startX = Number(mainImage.dataset.touchStartX);
+      const startY = Number(mainImage.dataset.touchStartY);
+      const deltaX = event.clientX - startX;
+      const deltaY = event.clientY - startY;
+      if (Math.abs(deltaX) < 44 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
+      event.preventDefault();
+      mainImage.dataset.swipeHandled = "true";
+      pageImageIndex = (pageImageIndex + (deltaX < 0 ? 1 : galleryImages.length - 1)) % galleryImages.length;
+      renderProductDetail(true);
+    });
     mainImage.addEventListener("click", () => {
+      if (mainImage.dataset.swipeHandled === "true") {
+        delete mainImage.dataset.swipeHandled;
+        lastZoomPointerType = null;
+        return;
+      }
       if (lastZoomPointerType === "mouse") {
         lastZoomPointerType = null;
         return;
@@ -1288,12 +1591,14 @@
         const thumbnail = makeElement("button", "product-gallery-thumb");
         thumbnail.type = "button";
         thumbnail.setAttribute("aria-label", language === "en" ? `Show product image ${index + 1}` : `Onyesha picha ya bidhaa ${index + 1}`);
-        thumbnail.setAttribute("aria-pressed", String(index === activeImageIndex));
+        thumbnail.setAttribute("aria-pressed", String(index === imageIndex));
         thumbnail.append(makeImage(image, language));
         thumbnail.addEventListener("click", () => {
-          activeImageIndex = index;
-          renderProductDetail();
-          productDialog.querySelectorAll(".product-gallery-thumb")[index]?.focus();
+          if (standalone) pageImageIndex = index;
+          else activeImageIndex = index;
+          renderProductDetail(standalone);
+          const root = standalone ? productPageContent : productDialog;
+          root.querySelectorAll(".product-gallery-thumb")[index]?.focus();
         });
         thumbnails.append(thumbnail);
       });
@@ -1303,8 +1608,8 @@
     const details = makeElement("div", "product-detail-copy");
     details.append(makeElement("p", "product-card-category", categoryLabels[product.category][language]));
     const titleRow = makeElement("div", "product-title-row");
-    const title = makeElement("h2", "product-detail-title", localized(product.name));
-    title.id = "product-dialog-title";
+    const title = makeElement(standalone ? "h1" : "h2", "product-detail-title", localized(product.name));
+    title.id = standalone ? "product-page-heading" : "product-dialog-title";
     title.tabIndex = -1;
     const detailWishlist = makeElement("button", "product-detail-wishlist");
     detailWishlist.type = "button";
@@ -1323,6 +1628,7 @@
     detailHeart.append(detailHeartPath);
     detailWishlist.append(detailHeart);
     updateWishlistButton(detailWishlist, product);
+    detailWishlist.classList.add("wishlist-toggle");
     detailWishlist.addEventListener("click", () => toggleProductWishlist(product));
     titleRow.append(title, detailWishlist);
     details.append(titleRow);
@@ -1332,14 +1638,36 @@
     if (Number.isFinite(price)) details.append(makeElement("p", "product-detail-price", formatPrice(price)));
     details.append(makeElement("p", "product-detail-description", localized(product.description)));
 
-    if (Array.isArray(product.specifications) && product.specifications.length) {
+    const specifications = (product.specifications || []).filter((specification) =>
+      localized(specification.label) && localized(specification.value));
+    const makeSpecificationList = (items) => {
       const list = makeElement("dl", "product-specifications");
-      for (const specification of product.specifications) {
-        if (!localized(specification.label) || !localized(specification.value)) continue;
-        list.append(makeElement("dt", "", localized(specification.label)), makeElement("dd", "", localized(specification.value)));
+      items.forEach((specification) => list.append(
+        makeElement("dt", "", localized(specification.label)),
+        makeElement("dd", "", localized(specification.value)),
+      ));
+      return list;
+    };
+    if (standalone) {
+      const materialSpecs = specifications.filter((specification) => /material/i.test(specification.label.en));
+      const detailSpecs = specifications.filter((specification) => !materialSpecs.includes(specification));
+      if (materialSpecs.length) {
+        const section = makeElement("details", "product-info-accordion");
+        section.append(
+          makeElement("summary", "", language === "en" ? "Materials & craftsmanship" : "Nyenzo na utengenezaji"),
+          makeSpecificationList(materialSpecs),
+        );
+        details.append(section);
       }
-      if (list.children.length) details.append(list);
-    }
+      if (detailSpecs.length) {
+        const section = makeElement("details", "product-info-accordion");
+        section.append(
+          makeElement("summary", "", language === "en" ? "Dimensions & specifications" : "Vipimo na maelezo"),
+          makeSpecificationList(detailSpecs),
+        );
+        details.append(section);
+      }
+    } else if (specifications.length) details.append(makeSpecificationList(specifications));
 
     if (selectedVariant) {
       details.append(makeElement("p", "product-stock", stockLabel(selectedVariant)));
@@ -1363,25 +1691,29 @@
           const input = makeElement("input", "variant-swatch-input");
           input.type = "radio";
           input.name = "product-variant";
-          input.id = inputId;
+          input.id = `${standalone ? "page" : "dialog"}-${inputId}`;
           input.value = variant.id;
-          input.checked = variant.id === activeVariantId;
+          input.checked = variant.id === variantId;
           input.setAttribute("aria-label", `${localized(variant.label)}, ${stockLabel(variant)}`);
           const swatch = makeElement("span", "variant-swatch");
           swatch.setAttribute("aria-hidden", "true");
           swatch.style.background = swatchBackground(swatchColors[index]);
-          label.htmlFor = inputId;
+          label.htmlFor = input.id;
           label.append(input, swatch);
           input.addEventListener("change", () => {
-            activeVariantId = input.value;
+            if (standalone) pageVariantId = input.value;
+            else activeVariantId = input.value;
+            if (standalone) pageQuantity = 1;
             // Each colour can have a different gallery; restart at its first mapped image.
-            activeImageIndex = 0;
-            renderProductDetail();
-            productDialog.querySelector(`#${inputId}`)?.focus();
+            if (standalone) pageImageIndex = 0;
+            else activeImageIndex = 0;
+            renderProductDetail(standalone);
+            const root = standalone ? productPageContent : productDialog;
+            root.querySelector(`#${standalone ? "page" : "dialog"}-${inputId}`)?.focus();
           });
           swatches.append(label);
         });
-        const selectedLabel = variants.find((variant) => variant.id === activeVariantId);
+        const selectedLabel = variants.find((variant) => variant.id === variantId);
         const selectedName = selectedLabel ? localized(selectedLabel.label) : "";
         const selectedCopy = language === "en" ? `Selected colour: ${selectedName}` : `Rangi iliyochaguliwa: ${selectedName}`;
         fieldset.append(swatches, makeElement("p", "variant-selected-name", selectedCopy));
@@ -1394,32 +1726,79 @@
         for (const variant of variants) {
           const option = makeElement("option", "", `${localized(variant.label)} — ${stockLabel(variant)}`);
           option.value = variant.id;
-          option.selected = variant.id === activeVariantId;
+          option.selected = variant.id === variantId;
           select.append(option);
         }
         select.addEventListener("change", () => {
-          activeVariantId = select.value;
-          activeImageIndex = 0;
-          renderProductDetail();
-          productDialog.querySelector("#product-variant-select")?.focus();
+          if (standalone) pageVariantId = select.value;
+          else activeVariantId = select.value;
+          if (standalone) pageQuantity = 1;
+          if (standalone) pageImageIndex = 0;
+          else activeImageIndex = 0;
+          renderProductDetail(standalone);
+          const root = standalone ? productPageContent : productDialog;
+          root.querySelector("#product-variant-select")?.focus();
         });
         details.append(label, select);
       }
     } else if (variants.length === 1) {
       details.append(makeElement("p", "product-variant-single", localized(variants[0].label)));
+    } else {
+      details.append(makeElement("p", "product-stock", language === "en"
+        ? "No ready-made options are currently available in this market."
+        : "Kwa sasa hakuna chaguo lililotengenezwa tayari katika soko hili."));
+    }
+
+    let refreshShippingNote = () => {};
+    if (standalone) {
+      const quantityGroup = makeElement("div", "product-quantity-group");
+      const quantityLabel = makeElement("label", "variant-label", language === "en" ? "Quantity" : "Idadi");
+      quantityLabel.htmlFor = "product-page-quantity";
+      const quantityControls = makeElement("div", "product-quantity-controls");
+      const decrease = makeElement("button", "product-quantity-step", "−");
+      decrease.type = "button";
+      decrease.setAttribute("aria-label", language === "en" ? "Decrease quantity" : "Punguza idadi");
+      const quantityInput = makeElement("input", "product-quantity-input");
+      quantityInput.id = "product-page-quantity";
+      quantityInput.type = "number";
+      quantityInput.inputMode = "numeric";
+      quantityInput.min = "1";
+      quantityInput.max = String(selectedVariant?.stock.quantity || 1);
+      quantityInput.value = String(Math.min(pageQuantity, selectedVariant?.stock.quantity || 1));
+      quantityInput.disabled = !selectedVariant;
+      quantityInput.setAttribute("aria-label", language === "en" ? "Quantity" : "Idadi");
+      const increase = makeElement("button", "product-quantity-step", "+");
+      increase.type = "button";
+      increase.setAttribute("aria-label", language === "en" ? "Increase quantity" : "Ongeza idadi");
+      const setQuantity = (nextQuantity) => {
+        const maximum = selectedVariant?.stock.quantity || 1;
+        pageQuantity = Math.max(1, Math.min(maximum, Number.parseInt(nextQuantity, 10) || 1));
+        quantityInput.value = String(pageQuantity);
+        refreshShippingNote();
+      };
+      decrease.addEventListener("click", () => setQuantity(pageQuantity - 1));
+      increase.addEventListener("click", () => setQuantity(pageQuantity + 1));
+      quantityInput.addEventListener("change", () => setQuantity(quantityInput.value));
+      quantityControls.append(decrease, quantityInput, increase);
+      quantityGroup.append(quantityLabel, quantityControls);
+      details.append(quantityGroup);
     }
 
     const purchaseActions = makeElement("div", "product-purchase-actions");
     const addToCartButton = makeElement("button", "button button-dark", language === "en" ? "Add to cart" : "Ongeza kwenye kikapu");
     addToCartButton.type = "button";
     addToCartButton.disabled = !selectedVariant || !isVerifiedStock(selectedVariant.stock) || selectedVariant.stock.quantity < 1 || !Number.isFinite(priceFor(product, selectedVariant));
-    addToCartButton.addEventListener("click", () => addVariantWithFeedback(product, selectedVariant, addToCartButton));
+    addToCartButton.addEventListener("click", () => {
+      if (standalone) {
+        if (addVariantToCart(product, selectedVariant, pageQuantity)) animateCartButton(addToCartButton);
+      } else addVariantWithFeedback(product, selectedVariant, addToCartButton);
+    });
     const buyNowButton = makeElement("button", "button button-outline", language === "en" ? "Buy now" : "Nunua sasa");
     buyNowButton.type = "button";
     buyNowButton.disabled = addToCartButton.disabled;
     buyNowButton.addEventListener("click", () => {
-      if (!addVariantToCart(product, selectedVariant)) return;
-      productDialog.close();
+      if (!addVariantToCart(product, selectedVariant, standalone ? pageQuantity : 1)) return;
+      if (!standalone) productDialog.close();
       window.location.assign(new URL("checkout.html", document.baseURI).href);
     });
     const purchaseNote = makeElement("p", "purchase-unavailable-note", language === "en"
@@ -1450,21 +1829,217 @@
         notifyHeaderTool(language === "en" ? "Choose an in-stock option before requesting it." : "Chagua chaguo lililo kwenye hisa kabla ya kulituma ombi.");
         return;
       }
-      addVariantToCart(product, selectedVariant);
+      addVariantToCart(product, selectedVariant, standalone ? pageQuantity : 1);
     });
     details.append(whatsappLink, purchaseNote);
+
+    // Timing, shipping, collection and aftercare sit beside the buying actions, before any policy page.
+    const deliverySummary = makeElement("ul", "product-delivery-summary");
+    deliverySummary.setAttribute("aria-label", language === "en" ? "Delivery and aftercare" : "Usafirishaji na huduma baada ya mauzo");
+    const addSummaryItem = (heading, copy) => {
+      const item = makeElement("li");
+      const text = makeElement("p", "", copy);
+      item.append(makeElement("strong", "", heading), text);
+      deliverySummary.append(item);
+      return text;
+    };
+    addSummaryItem(
+      language === "en" ? "Ready in 3 working days" : "Tayari ndani ya siku 3 za kazi",
+      language === "en" ? "Preparation starts once payment is confirmed. Delivery time is separate." : "Maandalizi huanza malipo yakithibitishwa. Muda wa usafirishaji ni tofauti.",
+    );
+    const shippingCopy = addSummaryItem(
+      language === "en" ? "Complimentary shipping" : "Usafirishaji wa bure",
+      complimentaryShippingNote(product, selectedVariant, standalone ? pageQuantity : 1),
+    );
+    refreshShippingNote = () => {
+      shippingCopy.textContent = complimentaryShippingNote(product, selectedVariant, standalone ? pageQuantity : 1);
+    };
+    addSummaryItem(
+      language === "en" ? "Collect in person" : "Chukua mwenyewe",
+      language === "en" ? "Arrange collection with us; no delivery charge is added." : "Panga kuchukua bidhaa nasi; hakuna gharama ya usafirishaji inayoongezwa.",
+    );
+    const aftercareCopy = addSummaryItem(
+      language === "en" ? "Returns and lifetime repairs" : "Marejesho na matengenezo ya maisha yote",
+      language === "en" ? "Return requests within 7 days. " : "Maombi ya kurejesha ndani ya siku 7. ",
+    );
+    const repairsLink = makeElement("a", "", language === "en" ? "How repairs work" : "Jinsi matengenezo yanavyofanyika");
+    repairsLink.href = "delivery-care.html#repairs";
+    aftercareCopy.append(repairsLink);
+    details.append(deliverySummary);
 
     if (product.customEnquiryAvailable === true) {
       const contact = makeElement("a", "button button-outline product-customize-link", language === "en" ? "Customize" : "Binafsisha");
       contact.href = "custom-made.html";
-      contact.addEventListener("click", () => productDialog.close());
+      if (!standalone) contact.addEventListener("click", () => productDialog.close());
       details.append(contact);
     }
 
     const extras = makeElement("div", "product-detail-extras");
-    extras.append(renderProductReviews(product), renderRelatedProducts(product));
+    if (standalone) {
+      extras.append(renderProductReviews(product), renderRelatedProducts(product, true));
+    } else {
+      extras.append(renderProductReviews(product), renderRelatedProducts(product));
+    }
     layout.append(gallery, details, extras);
-    productDetailContent.append(topbar, layout);
+    target.append(layout);
+    if (standalone) {
+      appendProductTrustDetails(details);
+      appendProductPageSections(target, product, extras);
+      rememberRecentlyViewed(product);
+      updateProductMetadata(product, variants);
+    }
+  }
+
+  function appendProductTrustDetails(details) {
+    const information = makeElement("section", "product-trust-details");
+    information.setAttribute("aria-label", language === "en" ? "Ordering information" : "Maelezo ya oda");
+    const delivery = makeElement("details", "product-info-accordion");
+    delivery.append(
+      makeElement("summary", "", language === "en" ? "Delivery & payment" : "Usafirishaji na malipo"),
+      makeElement("p", "", language === "en"
+        ? `Ready-made orders are prepared within 3 working days once payment is confirmed; delivery time is separate. Orders above ${formatPrice(shippingThresholds[selectedMarket])} qualify for complimentary shipping. Otherwise, delivery charges vary by destination, or you can arrange to collect in person. This website does not process payments: our team confirms payment and delivery details with you.`
+        : `Oda za bidhaa zilizo tayari huandaliwa ndani ya siku 3 za kazi baada ya malipo kuthibitishwa; muda wa usafirishaji ni tofauti. Oda zinazozidi ${formatPrice(shippingThresholds[selectedMarket])} hupata usafirishaji wa bure. Vinginevyo, gharama za usafirishaji hutofautiana kulingana na unakopelekewa, au unaweza kupanga kuchukua bidhaa mwenyewe. Tovuti hii haipokei malipo: timu yetu itathibitisha maelezo ya malipo na usafirishaji nawe.`),
+    );
+    const returns = makeElement("details", "product-info-accordion");
+    returns.append(
+      makeElement("summary", "", language === "en" ? "Returns & repairs" : "Marejesho na matengenezo"),
+      makeElement("p", "", language === "en"
+        ? "You may submit a return request within 7 calendar days. Lifetime repairs cover your bag except for damage caused intentionally. We assess each repair within 5 working days of receiving the bag. In Kenya, we pay to send the repaired bag back to you; in Uganda and Tanzania, repair shipping is paid by the customer."
+        : "Unaweza kuwasilisha ombi la kurejesha bidhaa ndani ya siku 7 za kalenda. Matengenezo ya maisha yote yanahusu begi lako isipokuwa uharibifu uliosababishwa kwa makusudi. Tunakagua kila ombi la matengenezo ndani ya siku 5 za kazi baada ya kupokea begi. Nchini Kenya, tunalipia kukurudishia begi lililotengenezwa; nchini Uganda na Tanzania, mteja hulipia usafirishaji wa matengenezo."),
+    );
+    const care = makeElement("p", "product-care-link");
+    const careLink = makeElement("a", "", language === "en" ? "See delivery and care information" : "Tazama maelezo ya usafirishaji na huduma");
+    careLink.href = "delivery-care.html";
+    care.append(careLink);
+    information.append(delivery, returns, care);
+    details.append(information);
+  }
+
+  function readRecentlyViewed() {
+    try {
+      const stored = JSON.parse(localStorage.getItem("aether-recently-viewed") || "[]");
+      return Array.isArray(stored) ? stored.filter((id) => isText(id)).slice(0, 8) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function rememberRecentlyViewed(product) {
+    const ids = [product.id, ...readRecentlyViewed().filter((id) => id !== product.id)].slice(0, 8);
+    try {
+      localStorage.setItem("aether-recently-viewed", JSON.stringify(ids));
+    } catch {
+      // Product browsing remains available if local storage is disabled.
+    }
+  }
+
+  function renderRecentlyViewed(currentProduct, relatedIds) {
+    const candidates = readRecentlyViewed()
+      .filter((id) => id !== currentProduct.id && !relatedIds.has(id))
+      .map((id) => visibleProducts("all").find((product) => product.id === id))
+      .filter((product) => product && verifiedVariants(product).some((variant) => variant.stock.quantity > 0))
+      .slice(0, 4);
+    if (!candidates.length) return null;
+    const section = makeElement("section", "product-recently-viewed");
+    section.append(makeElement("h2", "product-section-title", language === "en" ? "Recently Viewed" : "Uliyotazama Hivi Karibuni"));
+    const grid = makeElement("div", "product-grid related-products-grid");
+    candidates.forEach((product) => grid.append(createProductCard(product)));
+    section.append(grid);
+    return section;
+  }
+
+  function appendProductPageSections(target, product, extras) {
+    const relatedSection = extras.querySelector(".related-products-section");
+    const relatedIds = new Set(JSON.parse(relatedSection?.dataset.productIds || "[]"));
+    const custom = makeElement("section", "product-custom-editorial");
+    const customCopy = makeElement("div", "product-custom-editorial-copy");
+    customCopy.append(
+      makeElement("h2", "", language === "en" ? "Looking for something made just for you?" : "Unatafuta kitu kilichotengenezwa kwa ajili yako?"),
+      makeElement("p", "", language === "en"
+        ? "Create a bag around your personal style, your needs and your imagination."
+        : "Tengeneza begi linaloendana na mtindo wako, mahitaji yako na mawazo yako."),
+    );
+    const customLink = makeElement("a", "button button-dark", language === "en" ? "Design Your Custom Bag" : "Buni Begi Lako Maalum");
+    customLink.href = "custom-made.html";
+    customCopy.append(customLink);
+    custom.append(customCopy);
+    target.append(custom);
+    const recently = renderRecentlyViewed(product, relatedIds);
+    if (recently) target.append(recently);
+  }
+
+  function renderProductPage() {
+    if (!isProductPage || !productPageContent) return;
+    if (catalogueLoading) {
+      productPageContent.replaceChildren();
+      productPageState.hidden = false;
+      productPageState.textContent = language === "en" ? "Loading product details…" : "Inapakia maelezo ya bidhaa…";
+      return;
+    }
+    const requestedId = new URLSearchParams(window.location.search).get("product");
+    const matches = visibleProducts("all").filter((product) => product.id === requestedId);
+    if (matches.length !== 1) {
+      productPageContent.replaceChildren();
+      productPageState.hidden = false;
+      productPageState.textContent = language === "en"
+        ? "This product could not be found in the selected market. Browse all bags to see available products."
+        : "Bidhaa hii haikupatikana katika soko ulilochagua. Angalia mifuko yote kuona bidhaa zilizopo.";
+      const link = makeElement("a", "button button-dark product-page-return", language === "en" ? "Shop all bags" : "Nunua mifuko yote");
+      link.href = "shop.html";
+      productPageState.append(" ", link);
+      document.title = language === "en" ? "Product | Æther Stitches" : "Bidhaa | Æther Stitches";
+      return;
+    }
+    pageProduct = matches[0];
+    const eligibleVariants = pageProduct.variants.filter((variant) => isVerifiedStock(variant.stock)
+      && variant.stock.quantity > 0 && Number.isFinite(priceFor(pageProduct, variant)));
+    if (!eligibleVariants.some((variant) => variant.id === pageVariantId)) {
+      pageVariantId = eligibleVariants[0]?.id || null;
+      pageQuantity = 1;
+    }
+    productPageState.hidden = true;
+    renderProductDetail(true);
+    // The site-wide WhatsApp button (added by aria-offer.js) opens with this bag's name on product pages.
+    const floatingWhatsApp = document.querySelector(".floating-whatsapp-contact");
+    if (floatingWhatsApp) {
+      const question = language === "en"
+        ? `Hello Æther Stitches, I have a question about the ${localized(pageProduct.name)}.`
+        : `Habari Æther Stitches, nina swali kuhusu ${localized(pageProduct.name)}.`;
+      floatingWhatsApp.href = `https://wa.me/254792168578?text=${encodeURIComponent(question)}`;
+    }
+  }
+
+  function updateProductMetadata(product, variants) {
+    const titleElement = document.querySelector("title");
+    const description = document.querySelector('meta[name="description"]');
+    if (titleElement) document.title = `${localized(product.name)} | Æther Stitches`;
+    if (description) description.content = localized(product.description).slice(0, 300);
+    const canonical = document.querySelector("#product-canonical");
+    if (canonical) canonical.href = window.location.href;
+    const priorSchema = document.querySelector("#product-jsonld");
+    priorSchema?.remove();
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: localized(product.name),
+      description: localized(product.description),
+      image: product.images.map((image) => new URL(image.src, document.baseURI).href),
+      category: categoryLabels[product.category]?.en || product.category,
+      offers: variants.map((variant) => ({
+        "@type": "Offer",
+        sku: variant.id,
+        name: localized(variant.label),
+        priceCurrency: markets[selectedMarket].currency,
+        price: priceFor(product, variant),
+        availability: "https://schema.org/InStock",
+        url: window.location.href,
+      })),
+    };
+    const script = document.createElement("script");
+    script.id = "product-jsonld";
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify(schema).replace(/</g, "\\u003c");
+    document.head.append(script);
   }
 
   // Swap visible copy and accessibility labels without rebuilding the page shell.
@@ -1477,12 +2052,16 @@
     document.querySelectorAll("[data-aria-en][data-aria-sw]").forEach((element) => {
       element.setAttribute("aria-label", element.dataset[`aria${capitalize(language)}`]);
     });
+    document.querySelectorAll("[data-alt-en][data-alt-sw]").forEach((element) => {
+      element.alt = element.dataset[`alt${capitalize(language)}`];
+    });
     document.title = document.querySelector("title").dataset[language];
     const description = document.querySelector('meta[name="description"]');
     description.setAttribute("content", description.dataset[`content${capitalize(language)}`]);
     languageSelect.value = language;
     updateHeroImageAlt();
     if (productSearch) productSearch.placeholder = productSearch.dataset[`placeholder${capitalize(language)}`];
+    if (catalogSearch) catalogSearch.placeholder = catalogSearch.dataset[`placeholder${capitalize(language)}`];
     updateCatalogShopAllLabel();
     updateHeaderWishlistButton();
     updateHeaderSearchButton();
@@ -1494,7 +2073,9 @@
       ? (language === "en" ? "Close navigation" : "Funga menyu")
       : (language === "en" ? "Open navigation" : "Fungua menyu"));
     renderCatalogue();
+    renderHomeCategories();
     if (activeProduct && productDialog.open) renderProductDetail();
+    if (pageProduct) renderProductPage();
   }
 
   // Keep selected market in memory even when localStorage is unavailable, then refresh all dependent UI.
@@ -1507,6 +2088,7 @@
     }
     updateShippingPromo();
     renderCatalogue();
+    renderHomeCategories();
     if (activeProduct && productDialog.open) {
       if (!isPublishable(activeProduct)) {
         productDialog.close();
@@ -1515,6 +2097,7 @@
         renderProductDetail();
       }
     }
+    if (pageProduct) renderProductPage();
     marketChoiceDropdown?.refresh(language);
   });
 
@@ -1542,6 +2125,7 @@
 
   closeSearch.addEventListener("click", () => {
     productSearch.value = "";
+    if (catalogSearch) catalogSearch.value = "";
     searchPanel.hidden = true;
     showAllProducts = isShopPage || showWishlistOnly;
     categoryList.hidden = !showAllProducts;
@@ -1554,8 +2138,9 @@
   });
 
   productSearch.addEventListener("input", () => {
+    if (catalogSearch) catalogSearch.value = productSearch.value;
     showWishlistOnly = false;
-    showAllProducts = productSearch.value.trim().length > 0;
+    showAllProducts = isShopPage || productSearch.value.trim().length > 0;
     categoryList.hidden = !showAllProducts;
     if (showAllProducts) selectAllCategories();
     updateHeaderWishlistButton();
@@ -1563,7 +2148,44 @@
     renderCatalogue("all");
   });
 
-  searchPanel.addEventListener("submit", (event) => event.preventDefault());
+  catalogSearch?.addEventListener("input", () => {
+    productSearch.value = catalogSearch.value;
+    showWishlistOnly = false;
+    showAllProducts = true;
+    categoryList.hidden = false;
+    updateHeaderWishlistButton();
+    renderCatalogue();
+  });
+
+  [catalogMaterial, catalogAvailability, catalogPriceMin, catalogPriceMax, catalogSort].forEach((control) => {
+    control?.addEventListener("input", () => renderCatalogue());
+    control?.addEventListener("change", () => renderCatalogue());
+  });
+
+  catalogClearFilters?.addEventListener("click", () => {
+    if (catalogSearch) catalogSearch.value = "";
+    productSearch.value = "";
+    if (catalogMaterial) catalogMaterial.value = "";
+    if (catalogAvailability) catalogAvailability.value = "all";
+    if (catalogPriceMin) catalogPriceMin.value = "";
+    if (catalogPriceMax) catalogPriceMax.value = "";
+    if (catalogSort) catalogSort.value = "featured";
+    showWishlistOnly = false;
+    showAllProducts = true;
+    categoryList.hidden = false;
+    selectAllCategories();
+    updateHeaderWishlistButton();
+    updateCatalogShopAllLabel();
+    renderCatalogue("all");
+  });
+
+  searchPanel.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const query = productSearch.value.trim();
+    if (isProductPage && query) {
+      window.location.assign(`shop.html?search=${encodeURIComponent(query)}`);
+    }
+  });
 
   headerWishlist.addEventListener("click", () => {
     if (!isShopPage) {
@@ -1651,7 +2273,6 @@
     button.addEventListener("click", () => {
       showAllProducts = true;
       showWishlistOnly = false;
-      productSearch.value = "";
       categoryList.hidden = false;
       updateCatalogShopAllLabel();
       updateHeaderWishlistButton();
@@ -1673,6 +2294,12 @@
     showAllProducts = true;
     showWishlistOnly = false;
     productSearch.value = "";
+    if (catalogSearch) catalogSearch.value = "";
+    if (catalogMaterial) catalogMaterial.value = "";
+    if (catalogAvailability) catalogAvailability.value = "all";
+    if (catalogPriceMin) catalogPriceMin.value = "";
+    if (catalogPriceMax) catalogPriceMax.value = "";
+    if (catalogSort) catalogSort.value = "featured";
     searchPanel.hidden = true;
     categoryList.hidden = false;
     selectAllCategories();
@@ -1761,14 +2388,17 @@
       const data = await response.json();
       if (!data || !Array.isArray(data.products)) throw new Error("Catalogue data is invalid");
       products = data.products;
+      populateMaterialOptions();
     } catch {
       catalogueLoadFailed = true;
     } finally {
       catalogueLoading = false;
     }
     renderCatalogue();
+    renderHomeCategories();
     renderReviewCarousel();
     updateHeroImageAlt();
+    renderProductPage();
   }
 
   // Restore a saved market when available, then load product records for the current session.
