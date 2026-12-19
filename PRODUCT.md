@@ -33,6 +33,10 @@ Primary users are everyday consumers buying bags for personal use in Kenya, Ugan
 - No payment provider or integration is selected or implemented. Earlier references to M-Pesa and regional gateways are not authorization to connect a provider.
 - Return requests may be submitted within 7 calendar days.
 - Lifetime repairs are promised subject to conditions; intentionally inflicted damage is excluded. Confirmed 17 December 2026: assessment takes up to 5 working days after the bag is received; in Kenya the customer sends the bag in and Æther Stitches pays to return the repaired bag; in Uganda and Tanzania the customer pays repair shipping both ways. Parts, materials and labour coverage remain unconfirmed.
+- Response time: the site promises a reply within 24 hours (confirmed 18 December 2026; shown on Contact, the FAQ, the thank-you page and the privacy policy).
+- Customer reviews: none are shown until a real review exists (decided 18 December 2026). The homepage section is hidden and product pages show no rating line or empty review block. Never publish sample or invented reviews.
+- Analytics: none. Google Analytics was deliberately skipped (18 December 2026); the privacy policy states that no analytics or advertising tools are used. Adding any must update the privacy policy first.
+- Workshop location: Siaya, Kenya. The street address and opening hours have not been supplied, so the site has no map or directions yet.
 
 ## Capabilities and Constraints
 

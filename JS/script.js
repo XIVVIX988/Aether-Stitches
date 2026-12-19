@@ -534,8 +534,9 @@
   function renderProductRating(product) {
     const ratings = reviewsFor(product);
     const summary = makeElement("div", "product-rating-summary");
+    // No rating line until a real review exists (owner decision, 18 December 2026).
     if (!ratings.length) {
-      summary.append(makeElement("span", "rating-empty", language === "en" ? "No ratings yet" : "Bado hakuna ukadiriaji"));
+      summary.hidden = true;
       return summary;
     }
 
@@ -552,12 +553,15 @@
     return summary;
   }
 
-  function renderProductReviews(product) {
-    const section = makeElement("section", "product-detail-section product-review-section");
-    const heading = makeElement("div", "product-review-heading");
-    heading.append(makeElement("h3", "product-section-title", language === "en" ? "Customer reviews" : "Maoni ya wateja"));
+  // Returns null when the product has no real reviews: the section stays hidden until one exists
+  // (owner decision, 18 December 2026). On the product page the heading sits directly under the h1.
+  function renderProductReviews(product, standalone = false) {
     const actualReviews = reviewsFor(product);
     const reviews = actualReviews.slice(0, 8);
+    if (!reviews.length) return null;
+    const section = makeElement("section", "product-detail-section product-review-section");
+    const heading = makeElement("div", "product-review-heading");
+    heading.append(makeElement(standalone ? "h2" : "h3", "product-section-title", language === "en" ? "Customer reviews" : "Maoni ya wateja"));
 
     const list = makeElement("div", "product-review-list");
     const controls = makeElement("div", "product-review-controls");
@@ -591,15 +595,8 @@
       page = Math.min(Math.ceil(reviews.length / 4) - 1, page + 1);
       renderPage();
     });
-    section.append(heading);
-    if (reviews.length) {
-      section.append(list);
-      renderPage();
-    } else {
-      section.append(makeElement("p", "product-review-empty", language === "en"
-        ? "No reviews yet. Customer feedback will appear here when it is available."
-        : "Bado hakuna maoni. Maoni ya wateja yataonekana hapa yatakapopatikana."));
-    }
+    section.append(heading, list);
+    renderPage();
     return section;
   }
 
@@ -1258,7 +1255,7 @@
     const stockBadge = cardStockBadge(product);
     if (stockBadge) media.append(makeElement("span", `product-card-badge ${stockBadge.className}`, stockBadge.text));
 
-    const category = makeElement("p", "product-card-category", categoryLabels[product.category][language]);
+    const category = makeElement("p", "product-card-category", capitalize(categoryLabels[product.category][language]));
     const name = makeElement("h3", "product-card-name", localized(product.name));
     const price = makeElement("p", "product-card-price", cardPrice(product));
     const priceRow = makeElement("div", "product-card-price-row");
@@ -1493,7 +1490,7 @@
       homeLink.href = "index.html";
       const shopLink = makeElement("a", "", language === "en" ? "Shop" : "Duka");
       shopLink.href = "shop.html";
-      const categoryLink = makeElement("a", "", categoryLabels[product.category][language]);
+      const categoryLink = makeElement("a", "", capitalize(categoryLabels[product.category][language]));
       categoryLink.href = `shop.html?category=${encodeURIComponent(product.category)}`;
       breadcrumb.append(homeLink, makeElement("span", "", "/"), shopLink, makeElement("span", "", "/"), categoryLink, makeElement("span", "", "/"), makeElement("span", "product-breadcrumb-current", localized(product.name)));
       target.append(breadcrumb);
@@ -1606,7 +1603,7 @@
     }
 
     const details = makeElement("div", "product-detail-copy");
-    details.append(makeElement("p", "product-card-category", categoryLabels[product.category][language]));
+    details.append(makeElement("p", "product-card-category", capitalize(categoryLabels[product.category][language])));
     const titleRow = makeElement("div", "product-title-row");
     const title = makeElement(standalone ? "h1" : "h2", "product-detail-title", localized(product.name));
     title.id = standalone ? "product-page-heading" : "product-dialog-title";
@@ -1876,9 +1873,9 @@
 
     const extras = makeElement("div", "product-detail-extras");
     if (standalone) {
-      extras.append(renderProductReviews(product), renderRelatedProducts(product, true));
+      extras.append(...[renderProductReviews(product, true), renderRelatedProducts(product, true)].filter(Boolean));
     } else {
-      extras.append(renderProductReviews(product), renderRelatedProducts(product));
+      extras.append(...[renderProductReviews(product), renderRelatedProducts(product)].filter(Boolean));
     }
     layout.append(gallery, details, extras);
     target.append(layout);
@@ -2015,7 +2012,8 @@
     if (titleElement) document.title = `${localized(product.name)} | Æther Stitches`;
     if (description) description.content = localized(product.description).slice(0, 300);
     const canonical = document.querySelector("#product-canonical");
-    if (canonical) canonical.href = window.location.href;
+    // One address per product, whatever other parameters (market, tracking) the visitor arrived with.
+    if (canonical) canonical.href = new URL(`product.html?product=${encodeURIComponent(product.id)}`, window.location.href).href;
     const priorSchema = document.querySelector("#product-jsonld");
     priorSchema?.remove();
     const schema = {

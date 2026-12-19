@@ -150,6 +150,15 @@ The following prompt records the earlier project brief. Statements that product/
 >
 > Before production checkout, resolve the remaining decisions in section 8 and define observable behavior for checkout, quote approval, regional delivery, repairs, and returns. The approved first stage is a static homepage and catalog prototype; checkout and admin systems follow.
 
+## 9a. Site essentials added (18 December 2026)
+
+- New pages: `404.html` (served by GitHub Pages for missing addresses; sets its own base path so links work from any depth), `thank-you.html` (shown after the checkout or custom-request WhatsApp message opens; `?request=order|custom` picks the next steps), and `privacy.html` (describes current data handling; review before adding analytics, accounts or payments).
+- FAQ (10 questions, confirmed facts only) at `delivery-care.html#faq`, with FAQPage structured data.
+- Every page: share image and Open Graph/Twitter tags, favicon and app icons (`Assets/icons/`), `site.webmanifest`, canonical address, footer links to FAQ and Privacy. Inner pages have breadcrumbs with BreadcrumbList data. Checkout, thank-you and 404 are `noindex`.
+- Homepage carries Store structured data (Siaya, KE; phones; social profiles). Add streetAddress, geo and openingHours once the address is confirmed, and add a map and directions to Contact at the same time.
+- `robots.txt` and `sitemap.xml` are in the project root. robots.txt only takes effect at a domain root, so it starts working with a custom domain.
+- Copy follows plain-language rules: sentence-case headings, no all-caps labels, one name per action ("Request a custom bag").
+
 ## 10. Current next step
 
 The homepage and static catalogue browsing MVP are built. Resolve the remaining product-specific decisions and obtain explicit publication authorization before any product status changes. Rendered desktop/mobile, keyboard, screen-reader, and contrast verification remains outstanding. Before operational commerce, select payment handling and the eventual platform; define separately charged delivery, custom quotation exceptions, enquiry data retention, and precise repair/returns terms. Checkout, payment processing, operational contact/enquiry, backend, admin, and automatic inventory controls are not implemented. Transit remains destination/courier-specific without a fixed public promise.

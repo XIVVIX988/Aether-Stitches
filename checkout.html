@@ -5,7 +5,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171714">
-  <link rel="icon" type="image/png" href="Assets/Aether%20Stitches%20logo.png">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" sizes="32x32" href="Assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="Assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="canonical" href="https://xivvix988.github.io/Aether-Stitches/checkout.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Æther Stitches">
+  <meta property="og:title" content="Checkout | Æther Stitches">
+  <meta property="og:description" content="Review your bag selections and send an order request to Æther Stitches via WhatsApp.">
+  <meta property="og:url" content="https://xivvix988.github.io/Aether-Stitches/checkout.html">
+  <meta property="og:image" content="https://xivvix988.github.io/Aether-Stitches/Assets/share/aether-stitches-share.jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Æther Stitches: You dream it, we stitch it. Handmade bags from Siaya, Kenya.">
+  <meta property="og:locale" content="en_KE">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="Review your bag selections and send an order request to Æther Stitches via WhatsApp." data-content-en="Review your bag selections and send an order request to Æther Stitches via WhatsApp." data-content-sw="Kagua bidhaa ulizochagua na utume ombi la agizo kwa Æther Stitches kupitia WhatsApp.">
   <title data-en="Checkout | Æther Stitches" data-sw="Kamilisha Oda | Æther Stitches">Checkout | Æther Stitches</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +55,7 @@
 
   <!-- Shared header: brand, section links, market and language controls, and shopping-tool icons. -->
   <header class="site-header" data-page="checkout">
-    <a class="brand" href="index.html" aria-label="Æther Stitches home" data-aria-en="Æther Stitches home" data-aria-sw="Ukurasa wa mwanzo wa Æther Stitches">
+    <a class="brand" href="index.html">
       <span class="brand-wordmark">
         <span class="brand-name"><span class="brand-aether">ÆTHER</span><b>STITCHES</b></span>
         <small data-en="You dream it, we stitch it." data-sw="Unaota, tunashona.">You dream it, we stitch it.</small>
@@ -109,10 +124,9 @@
     <section class="checkout-page" aria-labelledby="checkout-title">
       <div class="checkout-return-row">
         <a class="checkout-back-link" href="shop.html"><span aria-hidden="true">←</span><span data-en="Back to shop" data-sw="Rudi dukani">Back to shop</span></a>
-        <span class="checkout-guest-note" data-en="Guest checkout · order request" data-sw="Malipo ya mgeni · ombi la oda">Guest checkout · order request</span>
+        <span class="checkout-guest-note" data-en="Guest checkout: no account needed" data-sw="Malipo ya mgeni: huhitaji akaunti">Guest checkout: no account needed</span>
       </div>
       <header class="checkout-heading">
-        <p class="checkout-kicker" data-en="ÆTHER STITCHES · GUEST CHECKOUT" data-sw="ÆTHER STITCHES · MALIPO YA MGENI">ÆTHER STITCHES · GUEST CHECKOUT</p>
         <h1 id="checkout-title" data-en="Checkout" data-sw="Kamilisha oda">Checkout</h1>
         <p data-en="Add your contact and delivery details, then review your request in WhatsApp. Our team will confirm availability, delivery charges and payment instructions." data-sw="Weka mawasiliano na maelezo ya usafirishaji, kisha kagua ombi lako kwenye WhatsApp. Timu yetu itathibitisha upatikanaji, gharama za usafirishaji na maelekezo ya malipo.">Add your contact and delivery details, then review your request in WhatsApp. Our team will confirm availability, delivery charges and payment instructions.</p>
       </header>
@@ -160,14 +174,6 @@
       </div>
     </section>
   </main>
-  <dialog class="checkout-dialog" id="checkout-account-dialog" aria-labelledby="checkout-account-title">
-    <form method="dialog" class="checkout-dialog-content">
-      <button class="checkout-dialog-close" type="submit" value="cancel" aria-label="Close" data-aria-en="Close" data-aria-sw="Funga">×</button>
-      <h2 id="checkout-account-title" data-en="Make your next order easier" data-sw="Rahisisha oda yako ijayo">Make your next order easier</h2>
-      <p data-en="Your order request is ready in WhatsApp. Send it there so our team can confirm availability, delivery and payment details. Customer accounts are not available yet; when they are, an account can make future orders easier." data-sw="Ombi lako la oda liko tayari kwenye WhatsApp. Litume ili timu yetu ithibitishe upatikanaji, usafirishaji na maelezo ya malipo. Akaunti za wateja bado hazipatikani; zitakapopatikana, akaunti inaweza kurahisisha oda zijazo.">Your order request is ready in WhatsApp. Send it there so our team can confirm availability, delivery and payment details. Customer accounts are not available yet; when they are, an account can make future orders easier.</p>
-      <button class="button button-outline" type="submit" value="cancel" data-en="Continue browsing" data-sw="Endelea kuvinjari">Continue browsing</button>
-    </form>
-  </dialog>
   <dialog class="checkout-dialog" id="checkout-remove-dialog" aria-labelledby="checkout-remove-title">
     <form method="dialog" class="checkout-dialog-content">
       <button class="checkout-dialog-close" type="submit" value="cancel" aria-label="Close" data-aria-en="Close" data-aria-sw="Funga">×</button>
@@ -190,6 +196,8 @@
         <a href="our-story.html" data-en="Our story" data-sw="Kuhusu sisi">Our story</a>
         <a href="collaborate.html" data-en="Collaborate" data-sw="Shirikiana nasi">Collaborate</a>
         <a href="delivery-care.html" data-en="Delivery &amp; care" data-sw="Usafirishaji na huduma">Delivery &amp; care</a>
+        <a href="delivery-care.html#faq" data-en="FAQ" data-sw="Maswali ya mara kwa mara">FAQ</a>
+        <a href="privacy.html" data-en="Privacy policy" data-sw="Sera ya faragha">Privacy policy</a>
       </nav>
     </div>
     <div class="footer-contact-column">

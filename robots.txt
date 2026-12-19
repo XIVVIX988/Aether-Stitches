@@ -1,0 +1,7 @@
+# Search engines only read robots.txt at the root of a domain, so this file takes effect
+# once the site has its own domain. Until then, the checkout, thank-you and 404 pages
+# keep themselves out of search results with a "noindex" tag.
+User-agent: *
+Allow: /
+
+Sitemap: https://xivvix988.github.io/Aether-Stitches/sitemap.xml

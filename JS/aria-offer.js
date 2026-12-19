@@ -9,7 +9,8 @@
   const localizeWhatsAppContact = () => {
     const isSwahili = document.documentElement.lang === "sw";
     whatsappLabel.textContent = isSwahili ? "Wasiliana nasi WhatsApp" : "WhatsApp us";
-    whatsappContact.setAttribute("aria-label", isSwahili ? "Wasiliana nasi kupitia WhatsApp" : "Contact us on WhatsApp");
+    // The spoken name starts with the visible words, so voice-control users can say what they see.
+    whatsappContact.setAttribute("aria-label", isSwahili ? "Wasiliana nasi WhatsApp (hufunguka katika kichupo kipya)" : "WhatsApp us (opens in a new tab)");
   };
   document.body.append(whatsappContact);
   localizeWhatsAppContact();

@@ -288,8 +288,15 @@
     fallback.rel = "noopener noreferrer";
     fallback.textContent = message().openWhatsApp;
     feedback.append(statusCopy, fallback);
-    const whatsappTab = window.open(url, "_blank", "noopener,noreferrer");
-    if (!whatsappTab) fallback.focus();
+    // Opened without "noopener" features so the call reports whether the tab opened; the opener link is cut right after.
+    const whatsappTab = window.open(url, "_blank");
+    if (!whatsappTab) {
+      // Pop-up blocked: keep the in-page link so the customer can open WhatsApp themselves.
+      fallback.focus();
+      return;
+    }
+    whatsappTab.opener = null;
+    window.location.assign("thank-you.html?request=custom");
   }
 
   // Once a draft has been opened, any edit makes it stale: clear the old link and allow a fresh draft.

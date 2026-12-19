@@ -10,7 +10,6 @@
   const orderForm = document.querySelector("#checkout-form");
   const sendButton = document.querySelector("#checkout-send");
   const marketSelect = document.querySelector("#market-select");
-  const accountDialog = document.querySelector("#checkout-account-dialog");
   const removeDialog = document.querySelector("#checkout-remove-dialog");
   const removeDialogCopy = document.querySelector("#checkout-remove-copy");
   const cartBadge = document.querySelector("#header-cart-count");
@@ -349,7 +348,8 @@
       return;
     }
     whatsappWindow.opener = null;
-    accountDialog?.showModal();
+    // WhatsApp opened in a new tab; this tab explains the last step (pressing Send) and what happens next.
+    window.location.assign("thank-you.html?request=order");
   }
 
   document.querySelector("#checkout-confirm-remove")?.addEventListener("click", () => {
@@ -378,9 +378,9 @@
     render();
   });
 
-  [accountDialog, removeDialog].forEach((dialog) => dialog?.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  }));
+  removeDialog?.addEventListener("click", (event) => {
+    if (event.target === removeDialog) removeDialog.close();
+  });
 
   const languageObserver = new MutationObserver(render);
   languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });

@@ -5,7 +5,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171714">
-  <link rel="icon" type="image/png" href="Assets/Aether%20Stitches%20logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="Assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="Assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="canonical" href="https://xivvix988.github.io/Aether-Stitches/shop.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Æther Stitches">
+  <meta property="og:title" content="Shop Bags | Æther Stitches">
+  <meta property="og:description" content="Browse backpacks, slings, totes and travel bags from Æther Stitches. Compare materials, colours and prices.">
+  <meta property="og:url" content="https://xivvix988.github.io/Aether-Stitches/shop.html">
+  <meta property="og:image" content="https://xivvix988.github.io/Aether-Stitches/Assets/share/aether-stitches-share.jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Æther Stitches: You dream it, we stitch it. Handmade bags from Siaya, Kenya.">
+  <meta property="og:locale" content="en_KE">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="Browse backpacks, slings, totes and travel bags from Æther Stitches. Compare materials, colours and prices." data-content-en="Browse backpacks, slings, totes and travel bags from Æther Stitches. Compare materials, colours and prices." data-content-sw="Angalia mikoba ya mgongoni, ya bega, tote na mifuko ya safari ya Æther Stitches. Linganisha nyenzo, rangi na bei.">
   <title data-en="Shop Bags | Æther Stitches" data-sw="Shop Bags | Æther Stitches">Shop Bags | Æther Stitches</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +54,7 @@
 
   <!-- Shared header: brand, section links, market and language controls, and shopping-tool icons. -->
   <header class="site-header" data-page="shop">
-    <a class="brand" href="index.html" aria-label="Æther Stitches home" data-aria-en="Æther Stitches home" data-aria-sw="Ukurasa wa mwanzo wa Æther Stitches">
+    <a class="brand" href="index.html">
       <span class="brand-wordmark">
         <span class="brand-name"><span class="brand-aether">ÆTHER</span><b>STITCHES</b></span>
         <small data-en="You dream it, we stitch it." data-sw="Unaota, tunashona.">You dream it, we stitch it.</small>
@@ -108,10 +122,17 @@
 
   <!-- This document contains the dedicated content for its navigation destination. -->
   <main id="main">
+    <nav class="page-breadcrumb page-breadcrumb-shop" aria-label="Breadcrumb" data-aria-en="Breadcrumb" data-aria-sw="Njia ya ukurasa">
+      <ol>
+        <li><a href="index.html" data-en="Home" data-sw="Nyumbani">Home</a></li>
+        <li><span aria-current="page" data-en="Shop" data-sw="Duka">Shop</span></li>
+      </ol>
+    </nav>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xivvix988.github.io/Aether-Stitches/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://xivvix988.github.io/Aether-Stitches/shop.html"}]}</script>
     <section class="shop-hero" aria-labelledby="shop-hero-title">
       <div class="shop-hero-copy">
         <h1 id="shop-hero-title" data-en="Find your everyday companion." data-sw="Pata begi la kuambatana nawe kila siku.">Find your everyday companion.</h1>
-        <p class="shop-hero-description" data-en="Thoughtfully crafted bags designed to move with you, wherever life takes you." data-sw="Mifuko iliyotengenezwa kwa umakini ili kuambatana nawe popote maisha yanapokupeleka.">Thoughtfully crafted bags designed to move with you, wherever life takes you.</p>
+        <p class="shop-hero-description" data-en="Backpacks, totes, sling and crossbody bags, travel duffels and wallets. Prices are shown in your currency." data-sw="Mikoba ya mgongoni, tote, mikoba ya bega na ya kuvuka kifua, mifuko ya safari na pochi. Bei zinaonyeshwa kwa sarafu yako.">Backpacks, totes, sling and crossbody bags, travel duffels and wallets. Prices are shown in your currency.</p>
         <p class="shop-hero-note" data-en="Designed in Kenya. Made by hand." data-sw="Imeundwa Kenya. Imetengenezwa kwa mikono.">Designed in Kenya. Made by hand.</p>
         <a class="shop-hero-link" href="#catalog-grid" data-en="Explore the bags" data-sw="Gundua mifuko">Explore the bags <span aria-hidden="true">↓</span></a>
       </div>
@@ -157,8 +178,8 @@
     <section class="section shop-recommendations" id="shop-recommendations" aria-labelledby="shop-recommendations-title" hidden>
       <div class="section-heading shop-recommendations-heading">
         <div>
-          <h2 id="shop-recommendations-title" class="product-section-title" data-en="You Might Also Like" data-sw="Unaweza pia kupenda">You Might Also Like</h2>
-          <p class="related-products-intro" data-en="Discover more pieces selected with you in mind." data-sw="Gundua bidhaa nyingine zilizochaguliwa kwa ajili yako.">Discover more pieces selected with you in mind.</p>
+          <h2 id="shop-recommendations-title" class="product-section-title" data-en="You might also like" data-sw="Unaweza pia kupenda">You might also like</h2>
+          <p class="related-products-intro" data-en="Other bags from the shop." data-sw="Mifuko mingine kutoka dukani.">Other bags from the shop.</p>
         </div>
       </div>
       <div id="shop-recommendations-grid" class="product-grid related-products-grid shop-recommendations-grid" aria-label="Recommended bags" data-aria-en="Recommended bags" data-aria-sw="Mifuko inayopendekezwa"></div>
@@ -166,9 +187,9 @@
 
     <section class="shop-story-band" aria-labelledby="shop-story-title">
       <img src="Assets/Workshop image.jpg" alt="A maker working in the Æther Stitches workshop" data-alt-en="A maker working in the Æther Stitches workshop" data-alt-sw="Mtengenezaji akifanya kazi katika karakana ya Æther Stitches" loading="lazy">
-      <div><h2 id="shop-story-title" data-en="Crafted with purpose. Made to be carried." data-sw="Imetengenezwa kwa kusudi. Tayari kuambatana nawe.">Crafted with purpose. Made to be carried.</h2><p data-en="Our work begins with an idea and takes shape through careful making. Learn about the people and process behind Æther Stitches." data-sw="Kazi yetu huanza na wazo na kukamilika kwa umakini. Fahamu watu na mchakato ulio nyuma ya Æther Stitches.">Our work begins with an idea and takes shape through careful making. Learn about the people and process behind Æther Stitches.</p><a href="our-story.html" data-en="Read our story" data-sw="Soma hadithi yetu">Read our story <span aria-hidden="true">↗</span></a></div>
+      <div><h2 id="shop-story-title" data-en="Made by hand in Siaya" data-sw="Imetengenezwa kwa mikono Siaya">Made by hand in Siaya</h2><p data-en="We choose the materials, then cut, join and stitch every bag in our workshop. Read how Æther Stitches started." data-sw="Tunachagua nyenzo, kisha tunakata, kuunganisha na kushona kila mfuko katika karakana yetu. Soma jinsi Æther Stitches ilivyoanza.">We choose the materials, then cut, join and stitch every bag in our workshop. Read how Æther Stitches started.</p><a href="our-story.html" data-en="Read our story" data-sw="Soma hadithi yetu">Read our story <span aria-hidden="true">↗</span></a></div>
     </section>
-    <section class="shop-custom-cta" aria-labelledby="shop-custom-title"><h2 id="shop-custom-title" data-en="Can't find exactly what you're looking for?" data-sw="Hujapata unachotafuta hasa?">Can't find exactly what you're looking for?</h2><p data-en="Tell us what you have in mind. We'll help shape it into a bag that suits your needs." data-sw="Tuambie unachofikiria. Tutakusaidia kukibadilisha kuwa begi linalokufaa.">Tell us what you have in mind. We'll help shape it into a bag that suits your needs.</p><a class="button button-dark" href="custom-made.html" data-en="Create your custom bag" data-sw="Tengeneza begi lako maalum">Create your custom bag</a></section>
+    <section class="shop-custom-cta" aria-labelledby="shop-custom-title"><h2 id="shop-custom-title" data-en="Can't find exactly what you're looking for?" data-sw="Hujapata unachotafuta hasa?">Can't find exactly what you're looking for?</h2><p data-en="Tell us what the bag needs to carry and how you’ll use it. We’ll design it with you and send a quote." data-sw="Tuambie mfuko unapaswa kubeba nini na utautumiaje. Tutaubuni pamoja nawe na kukutumia makadirio ya bei.">Tell us what the bag needs to carry and how you’ll use it. We’ll design it with you and send a quote.</p><a class="button button-dark" href="custom-made.html" data-en="Request a custom bag" data-sw="Omba begi maalum">Request a custom bag</a></section>
 
     <!-- The dialog shell is static; JavaScript inserts the selected product's detail content. -->
     <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
@@ -189,6 +210,8 @@
         <a href="our-story.html" data-en="Our story" data-sw="Kuhusu sisi">Our story</a>
         <a href="collaborate.html" data-en="Collaborate" data-sw="Shirikiana nasi">Collaborate</a>
         <a href="delivery-care.html" data-en="Delivery &amp; care" data-sw="Usafirishaji na huduma">Delivery &amp; care</a>
+        <a href="delivery-care.html#faq" data-en="FAQ" data-sw="Maswali ya mara kwa mara">FAQ</a>
+        <a href="privacy.html" data-en="Privacy policy" data-sw="Sera ya faragha">Privacy policy</a>
       </nav>
     </div>
     <div class="footer-contact-column">
